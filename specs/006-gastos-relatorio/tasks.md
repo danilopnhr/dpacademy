@@ -134,9 +134,9 @@ validadas pelo quickstart no Fabric (DAX pela API `executeQueries` e T-SQL no SQ
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T024 [P] Escrever `docs/adr-006-relatorio-pbir-titulo-conclusao.md` (PBIR criado pela API e versionado pela Git integration, religação ao modelo de prd pelo `fabric-cicd`, título-conclusão, nada escrito à mão com teste no CI, cores por medida, visuais nativos, qualidade no modelo e reenquadramento no caminho de falha)
-- [ ] T025 [P] Atualizar `README.md`: consumo com o relatório e as três páginas, estado do case
-- [ ] T026 [P] Atualizar `specs/005-gastos-gold/contracts/sm-gastos.md` com um ponteiro para o contrato de medidas da 006 (a lista de medidas do modelo passa a ter duas fontes)
+- [X] T024 [P] Escrever `docs/adr-006-relatorio-pbir-titulo-conclusao.md` (PBIR criado pela API e versionado pela Git integration, religação ao modelo de prd pelo `fabric-cicd`, título-conclusão, nada escrito à mão com teste no CI, cores por medida, visuais nativos, qualidade no modelo e reenquadramento no caminho de falha)
+- [X] T025 [P] Atualizar `README.md`: consumo com o relatório e as três páginas, estado do case
+- [X] T026 [P] Atualizar `specs/005-gastos-gold/contracts/sm-gastos.md` com um ponteiro para o contrato de medidas da 006 (a lista de medidas do modelo passa a ter duas fontes)
 
 ---
 
