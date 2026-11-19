@@ -94,3 +94,18 @@ por T-SQL na Gold de dev, com os recortes do contrato de medidas:
 Um só tipo de despesa contém "divulgação": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.". Em prd os
 números de fornecedores diferem enquanto a fila de prd não termina (77 sancionados e 19.621 não
 consultados em 19/11).
+
+### 2026-11-19: modelo em dev, §1 (T004, T005)
+
+- `sm-gastos` de dev com a tabela "Verificações de qualidade" (partição Direct Lake de
+  `ctl_quality_checks`) e as onze medidas comuns e de qualidade, por `updateDefinition`; refresh
+  `ViaEnhancedApi` `Completed` às 16:06 UTC. `refreshMetadata` não foi necessário: a
+  `ctl_quality_checks` já estava no SQL endpoint.
+- §1.1: o TMDL só ganhou linhas (167 inserções, nenhuma remoção, em `model.tmdl`, `Despesas.tmdl` e
+  na tabela nova); `[Gasto líquido]` total R$ 1.707.653.726,04 e `[% pago ligado a deputado]` 82,04%,
+  como antes.
+- §1.3: `[Texto da qualidade]` = "49 de 49", `[Data da última verificação]` = 19/11/2026 13:35, iguais
+  a `ctl_quality_checks` da última execução sem as linhas informativas.
+- §1.4: `[Data dos dados]` = 19/11/2026 13:24:09, igual ao maior `_carregado_em` de `fat_despesas`;
+  `[Nota do ano parcial]` = "2026 parcial, dados até nov"; último ano completo 2025, primeiro ano 2019.
+- Commit pela Git integration em `dev` (38284e7); o TMDL gravado é idêntico ao rascunho.
