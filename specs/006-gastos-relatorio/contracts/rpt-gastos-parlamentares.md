@@ -46,13 +46,13 @@ principal, números de apoio, notas e data dos dados de cada página são o cont
 
 | Peça | Visual | Campos | Observação |
 |---|---|---|---|
-| Título | cartão de texto | `[Título da confiança]` | dinâmico (FR-005) |
+| Título | texto dinâmico | `[Título da confiança]` | dinâmico (FR-005) |
 | Subtítulo | caixa de texto | "O valor pago está lá, mas a localidade vem como Múltiplo. Este relatório mostra o que o modelo responde e o que ainda não responde." | fixo |
 | Localidade | barras | eixo `Localidade[Nível localidade]`; valor `[% do pago por localidade]`; recorte `[Texto da janela de três anos]` no título do visual | "Múltiplo" em `accent`, demais em tons de `brand` |
-| Situação do fornecedor | barras | eixo `Fornecedor[Situação portal]`; valor `[% do gasto por situação]` | "Não encontrado" destacado; "Não consultado" some quando zerar |
+| Situação do fornecedor | barras | eixo `Fornecedor[Situação portal]`; valor `[% do gasto por situação]`; título "Cota por situação do fornecedor" | "Não encontrado" em `accent`; "Não consultado" some quando zerar |
 | Qualidade | cartão + cartão de texto | `[Texto da qualidade]`, rótulo "VERIFICAÇÕES DE QUALIDADE"; `[Data da última verificação]` | mostra reprovação quando houver (FR-010) |
-| Sanções | cartão + cartão de texto | `[% do gasto com fornecedor sancionado]` e `[Gasto com fornecedor sancionado]`, rótulo "FORNECEDORES COM SANÇÃO"; `[Texto das sanções]` | sem nome de empresa (FR-011, FR-012) |
-| Próximos passos | cartão de texto + caixa de texto | `[Texto da fila de fornecedores]`; frase fixa "A localidade Múltiplo pede uma fonte complementar com os repasses por município." | |
+| Sanções | cartão + texto dinâmico | `[% do gasto com fornecedor sancionado]`, rótulo "FORNECEDORES COM SANÇÃO"; `[Texto das sanções]` | sem nome de empresa (FR-011, FR-012) |
+| Próximos passos | texto dinâmico + caixa de texto | `[Texto da fila de fornecedores]`; frase fixa "A localidade Múltiplo pede uma fonte complementar com os repasses por município." | |
 
 ## Fora do contrato
 

@@ -201,3 +201,16 @@ fornecedores]` "A consulta de fornecedores ao Portal está concluída." (fila de
 Distribuições: localidade Múltiplo 85,1%, Estado 8,4%, Município 5,8%, Nacional 0,7%, Outro 0,1%;
 situação Encontrado 51,7%, Não encontrado 45,1%, Não se aplica 3,2%, somando 100%. Commit pela Git
 integration em `dev`, idêntico ao rascunho.
+
+### 2026-11-19: página "Confiança no dado" em dev (T015)
+
+Página montada e conferida em PDF em três rodadas: o título dinâmico com "DIN" saiu com serifa
+(passou à lista de fontes CSS e cai para Segoe UI, como nos cartões); os textos dinâmicos dentro dos
+blocos brancos herdaram o fundo da página (fundo do título passou a `surface`); título e rótulos do
+gráfico de situação cortavam (título encurtado e margem do eixo maior). Versão final: título "85% das
+emendas estão sem endereço"; barras de localidade (Múltiplo 85,1% em `accent`, recorte 2023–2025 no
+subtítulo do visual) e de situação (Não encontrado 45,1% em `accent`); cartões "49 de 49" com
+19/11/2026 13:35, sanções 1,2% com o texto sem nome de empresa e com a ressalva de data, e próximos
+passos com a fila concluída. Commit do relatório pela Git integration em `dev` (f1743dc); `pytest
+tests/unit -q` 161 passed; `validate_names.py workspace` 0 violações. O quickstart §4 e o §5 ficam
+para T017 e T018.
