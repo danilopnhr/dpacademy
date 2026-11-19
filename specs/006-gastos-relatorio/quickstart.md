@@ -149,3 +149,22 @@ partir de 2023, sem grupo "Outro". Commit pela Git integration em `dev`, idênti
 - §2.4: nenhum segmentador nem filtro de página.
 - Commit do relatório e do modelo pela Git integration em `dev` (f456dc4); `pytest tests/unit -q`
   161 passed sobre o relatório gravado; `validate_names.py workspace` 0 violações.
+
+### 2026-11-19: medidas da página "Calendário" em dev (T011)
+
+Doze medidas (as onze do contrato mais a auxiliar `[Faixa do mapa de calor]`); refresh `Completed`
+às 17:08 UTC. Por DAX:
+
+- `[Dezembro sobre janeiro]` +46,93% e `[Crescimento da divulgação]` +107,49% ("R$ 49 mi em 2019 →
+  R$ 102 mi em 2025"), iguais a T001.
+- `[Subtítulo do calendário]` sem filtro: "Dezembro gasta 47% mais que janeiro (2019–2025). A eleição
+  de 2022 zerou a divulgação por quatro meses, e a pandemia derrubou o gasto no segundo trimestre de
+  2020."; com o tipo "PASSAGEM AÉREA - SIGEPA": "Dezembro gasta 54% mais que janeiro (2019–2025).",
+  sem as frases de eleição e pandemia. O crescimento da divulgação não muda com o filtro.
+- Divulgação por mês: 2021 de R$ 4,0 a 7,7 mi; 2022 com R$ 0,6 mi em junho e R$ 0,1 mi de julho a
+  setembro, esses quatro meses em `accent`. Uma primeira versão da cor devolvia valor numa linha sem
+  mês: corrigida para vazio sem um mês só ou sem valor.
+- Mapa de calor (2020 e 2022 conferidos célula a célula): valores iguais à Gold; faixas coerentes
+  (setembro de 2022, R$ 8,5 mi, na faixa 1; dezembro de 2020, R$ 26,0 mi, na faixa 6), fonte branca
+  nas faixas 5 e 6; `[Marca de período]` 2 só em abr–jun de 2020 e 1 só em jun–set de 2022.
+- Commit pela Git integration em `dev`, idêntico ao rascunho.

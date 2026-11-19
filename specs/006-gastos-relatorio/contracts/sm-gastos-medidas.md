@@ -47,15 +47,16 @@ medida numérica de origem é vazia, e o cartão mostra "sem dados" (edge case d
 
 | Medida | Definição | Formato |
 |---|---|---|
-| Divulgação | `CALCULATE([Gasto líquido], KEEPFILTERS(CONTAINSSTRING('Tipo de despesa'[Tipo despesa], "divulgação")))` | R$ #,##0.00 |
+| Divulgação | `CALCULATE([Gasto líquido], REMOVEFILTERS('Tipo de despesa'), CONTAINSSTRING('Tipo de despesa'[Tipo despesa], "divulgação"))`: ignora o segmentador de tipo, para o gráfico e o cartão de divulgação continuarem sobre divulgação | R$ #,##0.00 |
 | Divulgação 2021 | `[Divulgação]` com `'Calendário'[Ano] = 2021` (só o ano é substituído; o mês do eixo continua) | R$ #,##0.00 |
 | Divulgação 2022 | idem para 2022 | R$ #,##0.00 |
-| Cor da divulgação 2022 | `accent` (`#b84a17`) quando o mês do eixo está entre 6 e 9; `brand` (`#1b5c70`) nos demais | texto (hex) |
-| Cor de fundo do mapa de calor | posição relativa de `[Gasto líquido]` entre o menor e o maior valor das células visíveis (`ALLSELECTED` de Ano e mês), em seis faixas: `#e3eef1`, `#c3d6dd`, `#8fb8c5`, `#5f9fb2`, `#2f7a90`, `#1b5c70` | texto (hex) |
-| Cor da fonte do mapa de calor | `#ffffff` nas duas faixas mais escuras, `#14202b` nas demais | texto (hex) |
+| Cor da divulgação 2022 | `accent` (`#b84a17`) quando o mês do eixo está entre 6 e 9; `brand` (`#1b5c70`) nos demais; vazio sem um mês só ou sem valor | texto (hex) |
+| Faixa do mapa de calor | auxiliar: 1 a 6 pela posição relativa de `[Gasto líquido]` entre o menor e o maior valor das células visíveis (`ALLSELECTED('Calendário')`) | 0 |
+| Cor de fundo do mapa de calor | pela `[Faixa do mapa de calor]`: posição relativa de `[Gasto líquido]` entre o menor e o maior valor das células visíveis (`ALLSELECTED` de Ano e mês), em seis faixas: `#e3eef1`, `#c3d6dd`, `#8fb8c5`, `#5f9fb2`, `#2f7a90`, `#1b5c70` | texto (hex) |
+| Cor da fonte do mapa de calor | `#ffffff` nas faixas 5 e 6, `#14202b` nas demais | texto (hex) |
 | Marca de período | 1 em jun–set de 2022 (período eleitoral), 2 em abr–jun de 2020 (pandemia), vazio nos demais | 0 |
 | Dezembro sobre janeiro | `DIVIDE([Gasto líquido]` de dezembro, `[Gasto líquido]` de janeiro`) - 1`, somando os anos de `[Primeiro ano]` a `[A]`; respeita o filtro de tipo de despesa | +0% |
-| Subtítulo do calendário | `"Dezembro gasta <x> mais que janeiro (<primeiro>–<A>). A eleição de 2022 zerou a divulgação por quatro meses, e a pandemia derrubou o gasto no segundo trimestre de 2020."` | texto |
+| Subtítulo do calendário | `"Dezembro gasta <x> mais que janeiro (<primeiro>–<A>)."` ("menos" se a diferença for negativa), seguido de `" A eleição de 2022 zerou a divulgação por quatro meses, e a pandemia derrubou o gasto no segundo trimestre de 2020."` só sem filtro de tipo de despesa (FR-005) | texto |
 | Crescimento da divulgação | `DIVIDE([Divulgação]` em `[A]`, `[Divulgação]` em `[Primeiro ano]`) - 1` | +0% |
 | Texto do crescimento da divulgação | `"R$ <x> mi em <primeiro> → R$ <y> mi em <A>"` | texto |
 
