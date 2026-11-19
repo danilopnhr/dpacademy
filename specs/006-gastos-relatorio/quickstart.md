@@ -109,3 +109,15 @@ consultados em 19/11).
 - §1.4: `[Data dos dados]` = 19/11/2026 13:24:09, igual ao maior `_carregado_em` de `fat_despesas`;
   `[Nota do ano parcial]` = "2026 parcial, dados até nov"; último ano completo 2025, primeiro ano 2019.
 - Commit pela Git integration em `dev` (38284e7); o TMDL gravado é idêntico ao rascunho.
+
+### 2026-11-19: relatório vazio em dev (T006, T007)
+
+- `rpt-gastos-parlamentares` criado no ws-dev pela API (`POST /reports`, PBIR com 17 arquivos):
+  tema `tema-dpacademy.json` registrado, três páginas de 1280 × 720 na ordem do contrato, cada uma
+  com o rótulo da seção, o cartão `[Texto da data dos dados]` e o rodapé técnico. A API do Power BI
+  confirma formato PBIR, as três páginas e o `datasetId` do `sm-gastos` de dev.
+- Commit pela Git integration em `dev` (2d99bd9). A Git integration gravou o `definition.pbir` com
+  `byPath` → `../sm-gastos.SemanticModel` (research R1): o `fabric-cicd` religa ao modelo de prd no
+  deploy, sem regra no `parameter.yml` (plano B não necessário).
+- `pytest tests/unit -q`: 161 passed (inclui `test_relatorio_gastos.py` sobre o relatório gravado);
+  `validate_names.py workspace`: 26 itens, 0 violações.
