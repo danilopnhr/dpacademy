@@ -115,7 +115,7 @@ validadas pelo quickstart no Fabric (DAX pela API `executeQueries` e T-SQL no SQ
 
 **Independent Test**: quickstart §6 e §7.
 
-- [ ] T019 [US5] Revisar as três páginas contra o design system (cores só da paleta, um destaque `accent` por bloco, hierarquia título/rótulo/número, sem sombra) e contra o contraste de 4,5:1 (3:1 em números de 24 px ou mais); conferir navegação por teclado e leitor de tela numa página; ajustar no rascunho PBIR, aplicar, commit pela Git integration e `pytest tests/unit -q` (quickstart §6)
+- [X] T019 [US5] Revisar as três páginas contra o design system (cores só da paleta, um destaque `accent` por bloco, hierarquia título/rótulo/número, sem sombra) e contra o contraste de 4,5:1 (3:1 em números de 24 px ou mais); conferir navegação por teclado e leitor de tela numa página; ajustar no rascunho PBIR, aplicar, commit pela Git integration e `pytest tests/unit -q` (quickstart §6)
 - [ ] T020 [US5] Revisão com uma pessoa que não conhece o case (quickstart §7, SC-007): a conclusão de cada página só pelo título e pelo visual principal; registrar no quickstart e ajustar títulos ou visuais se alguma página não passar (marco 2026-11-26)
 
 ---

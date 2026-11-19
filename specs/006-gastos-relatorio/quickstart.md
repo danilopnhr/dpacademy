@@ -239,3 +239,26 @@ para T017 e T018.
   números das páginas não mudam (ex.: título da confiança 85%, individuais +158%).
 - Commit do notebook pela Git integration em `dev` (ecddf13), idêntico ao rascunho; `pytest tests/unit
   -q` 161 passed. O modelo e o relatório não mudaram desde os commits de T014 e T015.
+
+### 2026-11-19: design e acessibilidade, §6 (T019)
+
+- Contraste (fórmula WCAG) de todos os pares de texto e fundo usados: todos passam de 4,5:1 (o mais
+  justo é a fonte branca na faixa 5 do mapa de calor, 4,88:1); laranja sobre branco 5,21:1; cinza
+  sobre a página 5,75:1.
+- Elementos gráficos contra o branco (referência de 3:1): séries claras abaixo do limite. Coluna de
+  2021 e barras não destacadas passaram de `#c3d6dd`/`#8fb8c5` para `#5f9fb2` (2,96:1, com rótulo de
+  valor ao lado); bancada passou de `#c3d6dd` (1,50:1) para `#8fb8c5` (2,14:1). Exceção aceita para
+  bancada e comissão: mais escuras se confundiriam entre si e com individual; a legenda as
+  identifica, e o elemento da história (relator, `accent`) tem 5,21:1.
+- Um destaque `accent` por bloco nas três páginas (relator e a anotação de dez/2022 contam a mesma
+  história no mesmo gráfico).
+- Ordem de foco conferida na definição: faixa, título, subtítulo, (segmentador), visual principal e
+  anotação, notas, blocos de apoio, rodapé. A anotação "período eleitoral" passou para logo depois do
+  gráfico de divulgação.
+- Cartão de qualidade com cor por medida `[Cor da qualidade]` (`accent` quando há reprovação): testado
+  com uma versão que sempre devolvia `accent` (o número saiu laranja no PDF) e publicado na versão
+  final (`ink` com 49 de 49).
+- Não conferido aqui: navegação real por teclado e leitor de tela no navegador (sem acesso a um
+  navegador nesta sessão); fica para a revisão com uma pessoa (T020).
+- Commit do relatório e do modelo pela Git integration em `dev` (c1b935c); `pytest tests/unit -q` 161
+  passed; `validate_names.py workspace` 0 violações.

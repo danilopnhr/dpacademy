@@ -91,6 +91,7 @@ medida, não numa caixa de texto.
 | Verificações aprovadas | Verificações de qualidade | idem com `status = "passed"` | #,##0 |
 | Texto da qualidade | Verificações de qualidade | `"<aprovadas> de <total>"` | texto |
 | Data da última verificação | Verificações de qualidade | maior `checked_at` | dd/mm/yyyy hh:mm |
+| Cor da qualidade | Verificações de qualidade | `accent` quando `[Verificações aprovadas]` < `[Verificações na última execução]`, `ink` nos demais (cor do número do cartão) | texto (hex) |
 
 ## Valores de referência (prd, 2026-11-19)
 
