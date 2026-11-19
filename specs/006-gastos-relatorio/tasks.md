@@ -103,7 +103,7 @@ validadas pelo quickstart no Fabric (DAX pela API `executeQueries` e T-SQL no SQ
 - [X] T015 [US3] Montar a página "Confiança no dado" no rascunho PBIR: título dinâmico, subtítulo fixo, barras de localidade com "Múltiplo" em `accent` e o recorte da janela no título do visual, barras de situação do fornecedor, cartões de qualidade, sanções (sem nome de empresa, com a ressalva de data) e próximos passos; texto alternativo e ordem de foco; aplicar
 - [X] T016 [US3] No rascunho do `nb-full-020-gold-gastos-modelo`, no caminho de falha das verificações, pedir `reenquadrar_modelo("sm-gastos", ...)` antes de levantar o erro, sem mudar o resultado nem gravar tabela de dados (research R7); aplicar por `updateDefinition`
 - [X] T017 [US3] Executar o quickstart §4 em dev (título, barras e cartões iguais à Gold)
-- [ ] T018 [US3] Executar o quickstart §5 em dev: Gold com `injetar_orfao_para_teste=true` falha sem nova versão Delta nas tabelas de dados e o cartão de qualidade mostra a reprovação; rodar de novo sem o parâmetro e conferir o cartão aprovado; commit do relatório, do modelo e do notebook pela Git integration, trazer `dev` e `pytest tests/unit -q`
+- [X] T018 [US3] Executar o quickstart §5 em dev: Gold com `injetar_orfao_para_teste=true` falha sem nova versão Delta nas tabelas de dados e o cartão de qualidade mostra a reprovação; rodar de novo sem o parâmetro e conferir o cartão aprovado; commit do relatório, do modelo e do notebook pela Git integration, trazer `dev` e `pytest tests/unit -q`
 
 **Checkpoint**: três páginas em dev (marco 2026-11-25).
 

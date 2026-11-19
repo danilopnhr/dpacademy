@@ -234,3 +234,8 @@ para T017 e T018.
   pediu o reenquadramento (`ViaEnhancedApi` `Completed` às 19:10:32), e o relatório passou a mostrar
   "46 de 48" com 19/11/2026 19:10 no cartão de qualidade, com os dados ainda de 13:24 (conferido em
   PDF). O total é 48 porque execução reprovada não registra a linha `reenquadramento`.
+- Gold de novo sem o parâmetro, 19:13–19:20 UTC: `Completed`; reenquadramento `Completed` às 19:19:57;
+  `[Texto da qualidade]` volta a "49 de 49" (19:20) e `[Data dos dados]` passa a 19/11 19:13:21; os
+  números das páginas não mudam (ex.: título da confiança 85%, individuais +158%).
+- Commit do notebook pela Git integration em `dev` (ecddf13), idêntico ao rascunho; `pytest tests/unit
+  -q` 161 passed. O modelo e o relatório não mudaram desde os commits de T014 e T015.
