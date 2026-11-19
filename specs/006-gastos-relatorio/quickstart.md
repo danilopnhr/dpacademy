@@ -189,3 +189,15 @@ Doze medidas (as onze do contrato mais a auxiliar `[Faixa do mapa de calor]`); r
 - Página "Emendas": a nota do ano parcial passou ao mesmo texto dinâmico alinhado à esquerda.
 - Commit do relatório e do modelo pela Git integration em `dev` (b3a7d74); `pytest tests/unit -q`
   161 passed; `validate_names.py workspace` 0 violações.
+
+### 2026-11-19: medidas da página "Confiança no dado" em dev (T014)
+
+Doze medidas (quatro em Emendas, oito em Despesas); refresh `Completed` às 18:06 UTC. Por DAX, iguais
+a T001: `[Emendas pago na janela]` R$ 84,85 bi (2023–2025); `[% sem localidade]` 85,09% e
+`[Título da confiança]` "85% das emendas estão sem endereço"; `[Gasto com fornecedor sancionado]`
+R$ 21,33 mi, 1,25% do gasto, 95 fornecedores, maior fornecedor 63%; `[Texto das sanções]` sem nome de
+empresa e com a ressalva de data; `[Fornecedores não consultados]` 0 e `[Texto da fila de
+fornecedores]` "A consulta de fornecedores ao Portal está concluída." (fila de dev completa).
+Distribuições: localidade Múltiplo 85,1%, Estado 8,4%, Município 5,8%, Nacional 0,7%, Outro 0,1%;
+situação Encontrado 51,7%, Não encontrado 45,1%, Não se aplica 3,2%, somando 100%. Commit pela Git
+integration em `dev`, idêntico ao rascunho.
