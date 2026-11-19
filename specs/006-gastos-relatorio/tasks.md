@@ -86,8 +86,8 @@ validadas pelo quickstart no Fabric (DAX pela API `executeQueries` e T-SQL no SQ
 **Independent Test**: quickstart §3 contra a Gold de dev.
 
 - [X] T011 [US2] Acrescentar as medidas da pasta "Página Calendário" (`Divulgação`, `Divulgação 2021`, `Divulgação 2022`, `Cor da divulgação 2022`, `Cor de fundo do mapa de calor`, `Cor da fonte do mapa de calor`, `Marca de período`, `Dezembro sobre janeiro`, `Subtítulo do calendário`, `Crescimento da divulgação`, `Texto do crescimento da divulgação`); aplicar e conferir contra T001 e por uma célula de cada faixa de cor
-- [ ] T012 [US2] Montar a página "Calendário" no rascunho PBIR: título fixo, subtítulo dinâmico, segmentador de tipo de despesa, matriz (Ano × Mês abreviado ordenado pelo número do mês, valor em milhões, fundo e fonte por valor de campo, ícones por `[Marca de período]`, sem totais), legenda dos períodos, nota do ano parcial e do último ano completo, colunas agrupadas de divulgação com a cor de 2022 por valor de campo (plano B da research R4 se não aplicar), cartão de crescimento; texto alternativo e ordem de foco; aplicar
-- [ ] T013 [US2] Executar o quickstart §3 em dev (células e barras iguais à Gold; ícones só nos dois períodos; segmentador recalcula matriz, cores e subtítulo com contraste mantido); commit pela Git integration, trazer `dev` e `pytest tests/unit -q`
+- [X] T012 [US2] Montar a página "Calendário" no rascunho PBIR: título fixo, subtítulo dinâmico, segmentador de tipo de despesa, matriz (Ano × Mês abreviado ordenado pelo número do mês, valor em milhões, fundo e fonte por valor de campo, ícones por `[Marca de período]`, sem totais), legenda dos períodos, nota do ano parcial e do último ano completo, colunas agrupadas de divulgação com a cor de 2022 por valor de campo (plano B da research R4 se não aplicar), cartão de crescimento; texto alternativo e ordem de foco; aplicar
+- [X] T013 [US2] Executar o quickstart §3 em dev (células e barras iguais à Gold; ícones só nos dois períodos; segmentador recalcula matriz, cores e subtítulo com contraste mantido); commit pela Git integration, trazer `dev` e `pytest tests/unit -q`
 
 **Checkpoint**: as duas páginas P1 prontas.
 

@@ -168,3 +168,24 @@ Doze medidas (as onze do contrato mais a auxiliar `[Faixa do mapa de calor]`); r
   (setembro de 2022, R$ 8,5 mi, na faixa 1; dezembro de 2020, R$ 26,0 mi, na faixa 6), fonte branca
   nas faixas 5 e 6; `[Marca de período]` 2 só em abr–jun de 2020 e 1 só em jun–set de 2022.
 - Commit pela Git integration em `dev`, idêntico ao rascunho.
+
+### 2026-11-19: página "Calendário" em dev, §3 (T012, T013)
+
+- Modelo: `'Calendário'[Mês abreviado]` ordenado por `[Nº do mês]`; subtítulo dividido em
+  `[Subtítulo do calendário]` e `[Fatos do calendário]`; nova `[Valor da célula do mapa de calor]`;
+  `[Cor da divulgação 2022]` removida (sem uso, R4).
+- Página conferida por exportação em PDF em três rodadas: a cor por medida não pegou nas colunas
+  agrupadas (trocada por anotação "período eleitoral"), o cartão de várias linhas ignorou fonte e cor
+  (textos dinâmicos passaram ao título de uma forma transparente), a matriz ganhou barra de rolagem
+  com espaçamento maior (reduzido).
+- §3.1: linha de 2022 da matriz igual à Gold de dev mês a mês (de R$ 15,5 a 24,4 mi, com R$ 8,5 mi em
+  setembro).
+- §3.2: "■" só em abr–jun de 2020 e "●" só em jun–set de 2022; legenda presente.
+- §3.3: com "PASSAGEM AÉREA - SIGEPA" filtrado, as seis faixas se redistribuem na escala do recorte
+  (de R$ 0 a 5,8 mi, 79 células), fonte branca só nas faixas 5 e 6; o subtítulo recalcula para 54% e
+  os fatos somem (T011).
+- §3.4: divulgação 2021 × 2022 igual à Gold por mês; jun–set de 2022 sob a anotação "período
+  eleitoral".
+- Página "Emendas": a nota do ano parcial passou ao mesmo texto dinâmico alinhado à esquerda.
+- Commit do relatório e do modelo pela Git integration em `dev` (b3a7d74); `pytest tests/unit -q`
+  161 passed; `validate_names.py workspace` 0 violações.

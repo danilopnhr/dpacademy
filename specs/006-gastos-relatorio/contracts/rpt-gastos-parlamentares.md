@@ -34,12 +34,12 @@ principal, números de apoio, notas e data dos dados de cada página são o cont
 | Peça | Visual | Campos | Observação |
 |---|---|---|---|
 | Título | caixa de texto | "O gasto tem calendário" | fixo |
-| Subtítulo | cartão de texto | `[Subtítulo do calendário]` | dinâmico |
+| Subtítulo | texto dinâmico | `[Subtítulo do calendário]` e, abaixo, `[Fatos do calendário]` | dinâmico; some a segunda frase com filtro de tipo |
 | Segmentador | segmentador suspenso | `'Tipo de despesa'[Tipo despesa]` | único filtro da página |
-| Visual principal | matriz | linhas `'Calendário'[Ano]`; colunas `'Calendário'[Mês abreviado]` ordenado por `'Calendário'[Nº do mês]`; valor `[Gasto líquido]` em milhões com uma casa | fundo `[Cor de fundo do mapa de calor]`, fonte `[Cor da fonte do mapa de calor]`, ícone por `[Marca de período]`; sem totais |
-| Legenda | caixa de texto | ícone 1 = "Jun–set 2022: período eleitoral"; ícone 2 = "Abr–jun 2020: pandemia" | sem algarismo além de anos |
+| Visual principal | matriz | linhas `'Calendário'[Ano]`; colunas `'Calendário'[Mês abreviado]`; valor `[Valor da célula do mapa de calor]` (milhões com uma casa e símbolo de período) | fundo `[Cor de fundo do mapa de calor]`, fonte `[Cor da fonte do mapa de calor]`; sem totais |
+| Legenda | caixa de texto | "● Jun–set 2022: período eleitoral" e "■ Abr–jun 2020: pandemia" | sem algarismo além de anos |
 | Nota | cartão | `[Nota do ano parcial]` e a frase fixa "O último ano completo ainda recebe lançamentos de novembro e dezembro." | |
-| Divulgação por mês | colunas agrupadas | eixo `'Calendário'[Mês abreviado]` (ordem por `'Calendário'[Nº do mês]`); valores `[Divulgação 2021]` (`#c3d6dd`) e `[Divulgação 2022]` (cor por `[Cor da divulgação 2022]`) | título "Divulgação por mês, 2021 × 2022"; plano B da R4 se a cor por valor de campo falhar |
+| Divulgação por mês | colunas agrupadas | eixo `'Calendário'[Mês abreviado]`; valores `[Divulgação 2021]` (`#c3d6dd`) e `[Divulgação 2022]` (`brand`) | título "Divulgação por mês, 2021 × 2022"; anotação "período eleitoral" em `accent` sobre jun–set |
 | Apoio | cartão + cartão de texto | `[Crescimento da divulgação]`, rótulo "DIVULGAÇÃO, PRIMEIRO → ÚLTIMO ANO COMPLETO"; `[Texto do crescimento da divulgação]` | único destaque `accent` da página |
 
 ## Página 3 · "Confiança no dado"

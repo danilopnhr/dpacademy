@@ -92,6 +92,14 @@ na formatação condicional "valor do campo":
 Plano B se a cor por valor de campo não se aplicar a uma série de colunas agrupadas com duas
 medidas: três medidas (2021, 2022 fora do período, 2022 no período) com cores fixas.
 
+**Na implementação (T012)**: fundo e fonte por medida funcionam na matriz; na série de colunas
+agrupadas a cor por medida não se aplicou. Como as barras de jun–set de 2022 são quase zero, a
+cor nem seria vista: em vez do plano B (que abriria vãos no gráfico), uma anotação "período
+eleitoral" em `accent` marca os quatro meses, e a medida de cor saiu do modelo. Na matriz, o
+ícone condicional deu lugar a um símbolo no próprio texto da célula (`[Valor da célula do mapa de
+calor]`). Textos dinâmicos alinhados à esquerda usam o título de uma forma transparente ligado à
+medida: o cartão clássico centraliza, e o de várias linhas ignora fonte e cor no PBIR gerado.
+
 **Motivo**: mantém a regra visual junto da regra de negócio, versionada no modelo, e funciona com
 os filtros da página.
 
