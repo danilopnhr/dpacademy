@@ -1,0 +1,74 @@
+# Quickstart: validar o `rpt-gastos-parlamentares`
+
+Roteiro de validação da feature 006. Consultas DAX pela API `executeQueries` do Power BI e T-SQL no
+SQL endpoint do `gold_gastos`, com o contexto `~/.azure-dpacademy` (como na 005). Medidas e
+referências: [contracts/sm-gastos-medidas.md](./contracts/sm-gastos-medidas.md); páginas:
+[contracts/rpt-gastos-parlamentares.md](./contracts/rpt-gastos-parlamentares.md).
+
+## 0. Pré-requisitos
+
+- Gold carregada no ambiente e `sm-gastos` enquadrado (`Completed` no histórico de refresh).
+- Nenhuma sessão Spark aberta só é exigida no §5 (teste de falha da Gold).
+
+## 1. Modelo em dev (FR-014, R9)
+
+1. As medidas e relacionamentos da 005 continuam iguais (comparar o TMDL antes e depois: só
+   acréscimos).
+2. Cada medida nova responde por `executeQueries`; as de referência batem com a tabela de valores de
+   referência do contrato, recalculada por T-SQL na Gold de dev.
+3. `[Texto da qualidade]` igual às contagens de `ctl_quality_checks` da última execução sem as
+   linhas `contagem` e `ligacao_autor`.
+4. `[Data dos dados]` igual ao maior `_carregado_em` de `fat_despesas`.
+
+## 2. Página "Emendas" (US1, SC-001)
+
+1. Total por ano e grupo de emenda do visual igual a `SUM(valor_pago)` por `ano` e `grupo_emenda`
+   na Gold.
+2. Relator presente de 2019 a 2022 e ausente a partir de 2023; anotação entre 2022 e 2023.
+3. Os três apoios iguais às consultas T-SQL equivalentes; recorte declarado em cada um.
+4. Sem segmentador nem filtro de página.
+
+## 3. Página "Calendário" (US2, SC-001)
+
+1. Cada célula da matriz igual ao valor líquido do mês e ano na Gold (conferir uma linha inteira e
+   as células de 2020 e 2022 destacadas).
+2. Ícones de período só em jun–set de 2022 e abr–jun de 2020; legenda presente.
+3. Escolher um tipo de despesa no segmentador: matriz, cores e subtítulo recalculam; a fonte das
+   células escuras continua branca.
+4. Barras de divulgação 2021 × 2022 iguais à Gold por mês; jun–set de 2022 em `accent`.
+
+## 4. Página "Confiança no dado" (US3, SC-001)
+
+1. `[Título da confiança]` igual à parcela "Múltiplo" do valor pago na janela de três anos (T-SQL).
+2. Barras de localidade e de situação somam 100% e batem com a Gold.
+3. Cartão de sanções sem nome de empresa e com a ressalva de data.
+4. Texto da fila de fornecedores coerente com a contagem de "Não consultado".
+
+## 5. Reprovação visível (FR-010, R7)
+
+Em dev, rodar a Gold com `injetar_orfao_para_teste=true`: a execução falha, nenhuma tabela de
+dados ganha versão nova, e depois do reenquadramento do caminho de falha o cartão de qualidade
+mostra a reprovação. Rodar de novo sem o parâmetro e conferir o cartão aprovado.
+
+## 6. Números escritos à mão, texto alternativo e ordem de foco (SC-002, SC-005)
+
+`pytest tests/unit -q`, com `test_relatorio_gastos.py` lendo os `visual.json` em `workspace/`.
+Conferir à mão o contraste das cores usadas fora da paleta do design system (nenhuma esperada).
+
+## 7. Identidade e leitura (US5, SC-007)
+
+Abrir as três páginas com uma pessoa que não conhece o case e pedir a conclusão de cada uma só pelo
+título e pelo visual principal; registrar o resultado. Navegar pelo teclado e com leitor de tela
+numa página.
+
+## 8. Produção (US4, SC-001, SC-003, SC-004, SC-006)
+
+1. PR `dev` → `main`, `deploy-prd` verde, relatório presente em `ws-prd-dpacademy`. Pela API
+   `getDefinition`, o `definition.pbir` de prd aponta para o `sm-gastos` de prd.
+2. Repetir §2.1, §3.1 e §4.1 com os números de produção.
+3. Abrir cada página três vezes e cronometrar: até 5 s com o modelo enquadrado.
+4. Na manhã seguinte: `[Texto da data dos dados]` mostra a carga da noite, sem ação manual.
+
+## Registro da validação
+
+(preenchido na implementação)
