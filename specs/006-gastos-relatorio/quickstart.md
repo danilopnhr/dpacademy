@@ -121,3 +121,12 @@ consultados em 19/11).
   deploy, sem regra no `parameter.yml` (plano B não necessário).
 - `pytest tests/unit -q`: 161 passed (inclui `test_relatorio_gastos.py` sobre o relatório gravado);
   `validate_names.py workspace`: 26 itens, 0 violações.
+
+### 2026-11-19: medidas da página "Emendas" em dev (T008)
+
+Refresh `Completed` às 16:47 UTC. Por DAX, iguais às referências de T001: `[Individuais 2022 para
+2023]` +158,43%; `[Deputados com emenda individual ligada]` 262; `[Emendas individuais por real de
+cota]` R$ 71,16; `[Texto do recorte por real de cota]` "Em 2025, entre os 262 deputados com emenda
+individual ligada."; `[Participação da Saúde]` 65,86%; `[Texto da janela de três anos]` "2023–2025".
+Série do visual principal (`[Emendas pago]` por ano e grupo) com relator de 2019 a 2022 e ausente a
+partir de 2023, sem grupo "Outro". Commit pela Git integration em `dev`, idêntico ao rascunho.

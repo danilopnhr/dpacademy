@@ -71,7 +71,7 @@ validadas pelo quickstart no Fabric (DAX pela API `executeQueries` e T-SQL no SQ
 
 **Independent Test**: quickstart §2 contra a Gold de dev.
 
-- [ ] T008 [US1] Acrescentar ao rascunho do TMDL as medidas da pasta "Página Emendas" (`Individuais 2022 para 2023`, `Deputados com emenda individual ligada`, `Emendas individuais por real de cota`, `Texto do recorte por real de cota`, `Participação da Saúde`, `Texto da janela de três anos`); aplicar e conferir cada uma contra a referência de T001
+- [X] T008 [US1] Acrescentar ao rascunho do TMDL as medidas da pasta "Página Emendas" (`Individuais 2022 para 2023`, `Deputados com emenda individual ligada`, `Emendas individuais por real de cota`, `Texto do recorte por real de cota`, `Participação da Saúde`, `Texto da janela de três anos`); aplicar e conferir cada uma contra a referência de T001
 - [ ] T009 [US1] Montar a página "Emendas" no rascunho PBIR conforme o contrato (título e subtítulo fixos, colunas empilhadas com as cores por série e rótulo de total, anotação e linha entre 2022 e 2023, `[Nota do ano parcial]`, três cartões com rótulo e textos de recorte, só um destaque `accent`), com texto alternativo e ordem de foco em cada visual; aplicar por `updateDefinition`
 - [ ] T010 [US1] Executar o quickstart §2 em dev (totais por ano e grupo iguais à Gold; relator só até 2022; apoios iguais às referências; nenhum filtro); fazer commit do modelo e do relatório pela Git integration, trazer `dev` para a branch e rodar `pytest tests/unit -q`
 
