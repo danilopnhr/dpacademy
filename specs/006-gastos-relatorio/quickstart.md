@@ -130,3 +130,22 @@ cota]` R$ 71,16; `[Texto do recorte por real de cota]` "Em 2025, entre os 262 de
 individual ligada."; `[Participação da Saúde]` 65,86%; `[Texto da janela de três anos]` "2023–2025".
 Série do visual principal (`[Emendas pago]` por ano e grupo) com relator de 2019 a 2022 e ausente a
 partir de 2023, sem grupo "Outro". Commit pela Git integration em `dev`, idêntico ao rascunho.
+
+### 2026-11-19: página "Emendas" em dev, §2 (T009, T010)
+
+- Página montada pelo gerador PBIR e aplicada por `updateDefinition`; conferida visualmente pela
+  exportação em PDF (API `ExportTo`, `pt-BR`; a exportação como imagem está desligada no tenant).
+- Primeira exportação revelou o recuo interno de 12 px do tema cortando caixas de texto e cartões
+  (rótulos sumindo, barras de rolagem, linha da anotação invisível) e o contorno padrão das formas:
+  recuo zerado no tema, mantido só nos gráficos e na matriz; linha das formas transparente. O texto
+  do recorte cortava no cartão (que não quebra linha): passou a "Em 2025, entre os 262 deputados com
+  emenda ligada.", com "individuais" no rótulo do bloco.
+- §2.1: totais do gráfico iguais à Gold de dev por ano (R$ 6,0; 17,6; 15,9; 17,0; 21,9; 31,4; 31,5 e
+  28,4 bi) e por grupo.
+- §2.2: relator de 2019 a 2022 e ausente a partir de 2023; a linha e a anotação de dez/2022 ficam no
+  vão entre as colunas de 2022 e 2023.
+- §2.3: apoios +158%, R$ 71 (recorte de 2025, 262 deputados) e 66% (2023–2025), iguais às
+  referências de T001; o único destaque `accent` é o +158%.
+- §2.4: nenhum segmentador nem filtro de página.
+- Commit do relatório e do modelo pela Git integration em `dev` (f456dc4); `pytest tests/unit -q`
+  161 passed sobre o relatório gravado; `validate_names.py workspace` 0 violações.

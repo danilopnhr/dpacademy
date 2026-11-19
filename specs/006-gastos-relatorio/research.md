@@ -153,7 +153,8 @@ RegisteredResources/`), gerado uma vez a partir do `tokens.json` do design syste
 `muted`, `dataColors` começando por `brand`, `#5f9fb2`, `#c3d6dd` e `accent`, sem sombra, sem
 borda, cantos de 6 px, títulos e rótulos com os tamanhos do design system. Fontes: as do design
 system não existem no serviço do Power BI; títulos e números em DIN (condensada, mais próxima da
-Big Shoulders Display), texto em Segoe UI, rodapés técnicos em Consolas.
+Big Shoulders Display), texto em Segoe UI, rodapés técnicos em Consolas. Na implementação, a DIN funciona em caixas de texto, mas nos
+cartões o serviço cai para Segoe UI; a hierarquia de tamanho e peso se mantém.
 
 **Motivo**: FR-015; um tema único evita formatação repetida visual a visual.
 

@@ -26,7 +26,7 @@ principal, números de apoio, notas e data dos dados de cada página são o cont
 | Anotação | caixa de texto + linha | "DEZ/2022 · O STF julga as emendas de relator inconstitucionais. Em 2023 elas somem da série." | posicionada entre 2022 e 2023 |
 | Nota do ano parcial | cartão | `[Nota do ano parcial]` | abaixo do eixo |
 | Apoio 1 | cartão | `[Individuais 2022 para 2023]`, rótulo "INDIVIDUAIS, 2022 → 2023" | único destaque `accent` da página |
-| Apoio 2 | cartão + cartão de texto | `[Emendas individuais por real de cota]`, rótulo "EMENDAS PARA CADA R$ 1 DE COTA"; `[Texto do recorte por real de cota]` | |
+| Apoio 2 | cartão + cartão de texto | `[Emendas individuais por real de cota]`, rótulo "EMENDAS INDIVIDUAIS POR R$ 1 DE COTA"; `[Texto do recorte por real de cota]` | |
 | Apoio 3 | cartão + cartão de texto | `[Participação da Saúde]`, rótulo "DESTINO DO VALOR PAGO"; `[Texto da janela de três anos]` | |
 
 ## Página 2 · "Calendário"

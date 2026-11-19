@@ -39,7 +39,7 @@ medida numérica de origem é vazia, e o cartão mostra "sem dados" (edge case d
 | Individuais 2022 para 2023 | `DIVIDE([Emendas individuais pago]` em 2023, `[Emendas individuais pago]` em 2022`) - 1`, com `REMOVEFILTERS('Calendário')` | +0%;-0% |
 | Deputados com emenda individual ligada | `DISTINCTCOUNT(Emendas[sk_deputado])` no ano `[A]`, grupo "Individual", `sk_deputado > 0` | #,##0 |
 | Emendas individuais por real de cota | para esses deputados no ano `[A]`: `DIVIDE([Emendas individuais pago], [Gasto líquido])`, os dois filtrados por `TREATAS` do conjunto de deputados | R$ #,##0 |
-| Texto do recorte por real de cota | `"Em <A>, entre os <n> deputados com emenda individual ligada."` | texto |
+| Texto do recorte por real de cota | `"Em <A>, entre os <n> deputados com emenda ligada."` (curto para caber no cartão; "individuais" está no rótulo) | texto |
 | Participação da Saúde | `DIVIDE([Emendas pago]` na janela de três anos com `'Função'[Função] = "Saúde"`, `[Emendas pago]` na janela`)` | 0% |
 | Texto da janela de três anos | `"<A−2>–<A>"` | texto |
 
