@@ -214,3 +214,23 @@ subtítulo do visual) e de situação (Não encontrado 45,1% em `accent`); cart�
 passos com a fila concluída. Commit do relatório pela Git integration em `dev` (f1743dc); `pytest
 tests/unit -q` 161 passed; `validate_names.py workspace` 0 violações. O quickstart §4 e o §5 ficam
 para T017 e T018.
+
+### 2026-11-19: página "Confiança no dado" em dev, §4 (T017)
+
+- §4.1: `[Título da confiança]` "85% das emendas estão sem endereço" = 85,09% de "Múltiplo" no pago de
+  2023–2025 por T-SQL.
+- §4.2: barras iguais à Gold de dev: localidade Múltiplo 85,09%, Estado 8,37%, Município 5,77%,
+  Nacional 0,70%, Outro 0,07%; situação Encontrado 51,66%, Não encontrado 45,11%, Não se aplica
+  3,23%; cada uma soma 100%.
+- §4.3: cartão de sanções sem nome de empresa e com a ressalva de data (PDF).
+- §4.4: "A consulta de fornecedores ao Portal está concluída." com 0 "Não consultado" na Gold de dev.
+
+### 2026-11-19: reprovação visível em dev, §5 (T018)
+
+- Antes: `[Data dos dados]` 19/11 13:24:09; `[Texto da qualidade]` "49 de 49" (13:35).
+- Gold com `injetar_orfao_para_teste=true`, 19:07–19:10 UTC: `Failed`. Na `ctl_quality_checks`,
+  `fat_despesas.integridade` (fornecedor 123) e `fat_despesas.conciliacao` (2019) `failed`;
+  `fat_despesas._carregado_em` continua 13:24:09, nenhuma tabela de dados gravada. O caminho de falha
+  pediu o reenquadramento (`ViaEnhancedApi` `Completed` às 19:10:32), e o relatório passou a mostrar
+  "46 de 48" com 19/11/2026 19:10 no cartão de qualidade, com os dados ainda de 13:24 (conferido em
+  PDF). O total é 48 porque execução reprovada não registra a linha `reenquadramento`.
