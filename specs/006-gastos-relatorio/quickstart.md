@@ -71,4 +71,26 @@ numa página.
 
 ## Registro da validação
 
-(preenchido na implementação)
+### 2026-11-19: referências de dev (T001)
+
+Base: Gold de dev da execução de 2026-11-19 13:24–13:35 UTC (`Completed`), `sm-gastos` enquadrado
+depois dela (`DirectLakeFraming` `Completed` às 13:35). Data dos dados 19/11/2026, então ano
+corrente 2026 (parcial, dados até novembro), último ano completo 2025, primeiro ano 2019. Valores
+por T-SQL na Gold de dev, com os recortes do contrato de medidas:
+
+| Medida | Referência em dev |
+|---|---|
+| Individuais 2022 para 2023 | +158,43% |
+| Deputados com emenda individual ligada (2025) | 262 |
+| Emendas individuais por real de cota (2025) | R$ 71,16 (R$ 8,12 bi em emendas; R$ 114,04 mi de cota) |
+| Participação da Saúde (2023–2025) | 65,86% |
+| Dezembro sobre janeiro (2019–2025, todos os tipos) | +46,93% |
+| Crescimento da divulgação (2019 → 2025) | +107,49% (R$ 49,19 mi → R$ 102,06 mi) |
+| % sem localidade (2023–2025) | 85,09% |
+| Fornecedores com sanção | 95; R$ 21,33 mi; 1,25% do gasto; maior fornecedor 62,88% do valor sancionado |
+| Fornecedores não consultados | 0 (fila de dev completa) |
+| Texto da qualidade (última execução, sem `contagem` e `ligacao_autor`) | 49 de 49, às 13:35 UTC |
+
+Um só tipo de despesa contém "divulgação": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.". Em prd os
+números de fornecedores diferem enquanto a fila de prd não termina (77 sancionados e 19.621 não
+consultados em 19/11).
