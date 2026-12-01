@@ -20,6 +20,11 @@
           "name": "tema-dpacademy.json",
           "path": "tema-dpacademy.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "logo-datapin.png",
+          "path": "logo-datapin.png",
+          "type": "Image"
         }
       ]
     }
@@ -28,6 +33,7 @@
     "useStylableVisualContainerHeader": true,
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
-    "useEnhancedTooltips": true
+    "useEnhancedTooltips": true,
+    "pagesPosition": "Bottom"
   }
 }

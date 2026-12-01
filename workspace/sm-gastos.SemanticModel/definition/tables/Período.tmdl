@@ -1,0 +1,75 @@
+/// Períodos de ano, trimestre e mês (2019–2030) para o seletor de periodicidade da página Variações. Desconectada: as medidas aplicam as datas de Início e Fim ao Calendário.
+table Período
+	lineageTag: eb24455d-2e56-44dc-823d-55ba0dcc9ddf
+
+	column Periodicidade
+		dataType: string
+		lineageTag: 1755dbdf-72c5-4b91-b844-e5022f224047
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Periodicidade]
+		sortByColumn: 'Ordem da periodicidade'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem da periodicidade'
+		dataType: int64
+		isHidden
+		lineageTag: 37694c02-d8ce-4e1c-89ee-f4ca230c50b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordem da periodicidade]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rótulo
+		dataType: string
+		lineageTag: 4144c009-b181-495d-8fbd-6fcdb7541ff6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rótulo]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: 871d306a-18df-4f68-bbd9-9f58d143ce9a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Início
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: ab52330c-6f59-4bec-a406-85f85ef7b14b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Início]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fim
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 2f29ae71-d1bf-4537-9ced-e64aa86af807
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fim]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Período = calculated
+		mode: import
+		source =
+				VAR anos = SELECTCOLUMNS(GENERATESERIES(2019, 2030), "a", [Value])
+				VAR ano = SELECTCOLUMNS(anos, "Periodicidade", "Ano", "Ordem da periodicidade", 1, "Rótulo", FORMAT([a], "0"), "Ordem", [a] * 100, "Início", DATE([a], 1, 1), "Fim", DATE([a], 12, 31))
+				VAR tri = SELECTCOLUMNS(CROSSJOIN(anos, SELECTCOLUMNS(GENERATESERIES(1, 4), "q", [Value])), "Periodicidade", "Trimestre", "Ordem da periodicidade", 2, "Rótulo", "T" & [q] & "/" & RIGHT(FORMAT([a], "0"), 2), "Ordem", [a] * 100 + [q] * 3, "Início", DATE([a], [q] * 3 - 2, 1), "Fim", EOMONTH(DATE([a], [q] * 3, 1), 0))
+				VAR mes = SELECTCOLUMNS(CROSSJOIN(anos, SELECTCOLUMNS(GENERATESERIES(1, 12), "m", [Value])), "Periodicidade", "Mês", "Ordem da periodicidade", 3, "Rótulo", FORMAT(DATE([a], [m], 1), "mmm/yy"), "Ordem", [a] * 100 + [m], "Início", DATE([a], [m], 1), "Fim", EOMONTH(DATE([a], [m], 1), 0))
+				RETURN UNION(ano, tri, mes)
+

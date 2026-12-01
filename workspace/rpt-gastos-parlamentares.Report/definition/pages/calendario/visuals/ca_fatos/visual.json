@@ -3,10 +3,10 @@
   "name": "ca_fatos",
   "position": {
     "x": 32,
-    "y": 130,
+    "y": 139,
     "z": 500,
     "width": 920,
-    "height": 26,
+    "height": 23,
     "tabOrder": 500
   },
   "visual": {
@@ -127,7 +127,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#56626f'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -143,7 +143,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'''Montserrat'', ''Segoe UI'', helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -166,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#f4f6f8'"
+                      "Value": "'#F5F5F5'"
                     }
                   }
                 }

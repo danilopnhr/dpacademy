@@ -3,10 +3,10 @@
   "name": "ca_tipo",
   "position": {
     "x": 980,
-    "y": 98,
+    "y": 102,
     "z": 600,
     "width": 268,
-    "height": 58,
+    "height": 56,
     "tabOrder": 600
   },
   "visual": {
@@ -70,7 +70,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#56626f'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -101,7 +101,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14202b'"
+                      "Value": "'#1A1A1A'"
                     }
                   }
                 }

@@ -3,7 +3,7 @@
   "name": "ca_eleicao",
   "position": {
     "x": 1012,
-    "y": 322,
+    "y": 300,
     "z": 1500,
     "width": 136,
     "height": 22,
@@ -21,9 +21,9 @@
                   {
                     "value": "período eleitoral",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#b84a17"
+                      "color": "#8A6514"
                     }
                   }
                 ],

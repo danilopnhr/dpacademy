@@ -3,10 +3,10 @@
   "name": "em_subtitulo",
   "position": {
     "x": 32,
-    "y": 104,
+    "y": 118,
     "z": 400,
-    "width": 880,
-    "height": 52,
+    "width": 1216,
+    "height": 40,
     "tabOrder": 400
   },
   "visual": {
@@ -21,9 +21,9 @@
                   {
                     "value": "As emendas de relator acabaram em dezembro de 2022. No ano seguinte, as individuais quase triplicaram, e em 2024 as de comissão ocuparam o espaço que sobrava.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "12pt",
-                      "color": "#56626f"
+                      "color": "#595959"
                     }
                   }
                 ]

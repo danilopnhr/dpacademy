@@ -3,7 +3,7 @@
   "name": "em_apoio3_rotulo",
   "position": {
     "x": 864,
-    "y": 474,
+    "y": 492,
     "z": 1400,
     "width": 372,
     "height": 22,
@@ -21,9 +21,9 @@
                   {
                     "value": "PARTICIPAÇÃO DA SAÚDE NO VALOR PAGO",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#56626f"
+                      "color": "#595959"
                     }
                   }
                 ]

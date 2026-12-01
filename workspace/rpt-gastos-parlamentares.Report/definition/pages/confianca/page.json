@@ -3,6 +3,7 @@
   "name": "confianca",
   "displayName": "Confiança no dado",
   "displayOption": "FitToPage",
+  "visibility": "HiddenInViewMode",
   "height": 720,
   "width": 1280
 }

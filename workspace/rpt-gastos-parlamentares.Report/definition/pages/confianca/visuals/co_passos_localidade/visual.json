@@ -3,10 +3,10 @@
   "name": "co_passos_localidade",
   "position": {
     "x": 864,
-    "y": 570,
+    "y": 574,
     "z": 1500,
     "width": 372,
-    "height": 40,
+    "height": 38,
     "tabOrder": 1500
   },
   "visual": {
@@ -21,9 +21,9 @@
                   {
                     "value": "A localidade Múltiplo pede uma fonte complementar com os repasses por município.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "10pt",
-                      "color": "#14202b"
+                      "color": "#1A1A1A"
                     }
                   }
                 ]

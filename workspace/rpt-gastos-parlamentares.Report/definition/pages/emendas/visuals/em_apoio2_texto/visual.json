@@ -3,7 +3,7 @@
   "name": "em_apoio2_texto",
   "position": {
     "x": 864,
-    "y": 398,
+    "y": 420,
     "z": 1300,
     "width": 372,
     "height": 42,
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#56626f'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'''Montserrat'', ''Segoe UI'', helvetica, arial, sans-serif'"
                 }
               }
             }

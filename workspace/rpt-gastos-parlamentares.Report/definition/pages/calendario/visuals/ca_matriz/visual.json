@@ -3,10 +3,10 @@
   "name": "ca_matriz",
   "position": {
     "x": 32,
-    "y": 164,
+    "y": 190,
     "z": 700,
     "width": 800,
-    "height": 452,
+    "height": 426,
     "tabOrder": 700
   },
   "visual": {
@@ -68,6 +68,24 @@
               "nativeQueryRef": "Valor da célula do mapa de calor"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Despesas"
+                    }
+                  },
+                  "Property": "Variação vs mesmo mês do ano anterior"
+                }
+              },
+              "queryRef": "Despesas.Variação vs mesmo mês do ano anterior",
+              "nativeQueryRef": "Variação vs mesmo mês do ano anterior"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -103,7 +121,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'''Montserrat'', ''Segoe UI'', helvetica, arial, sans-serif'"
                 }
               }
             }
@@ -200,7 +218,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#56626f'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -232,7 +250,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -249,7 +267,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#56626f'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -265,7 +283,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Consolas'"
+                  "Value": "'''Montserrat'', ''Segoe UI'', helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -281,7 +299,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -305,7 +323,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -330,7 +348,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -355,7 +373,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

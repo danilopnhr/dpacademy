@@ -3,6 +3,7 @@
   "name": "calendario",
   "displayName": "Calendário",
   "displayOption": "FitToPage",
+  "visibility": "HiddenInViewMode",
   "height": 720,
   "width": 1280
 }

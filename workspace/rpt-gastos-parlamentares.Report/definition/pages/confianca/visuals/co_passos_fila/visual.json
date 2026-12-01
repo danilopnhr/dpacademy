@@ -3,10 +3,10 @@
   "name": "co_passos_fila",
   "position": {
     "x": 864,
-    "y": 532,
+    "y": 540,
     "z": 1400,
     "width": 372,
-    "height": 36,
+    "height": 32,
     "tabOrder": 1400
   },
   "visual": {
@@ -127,7 +127,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14202b'"
+                      "Value": "'#1A1A1A'"
                     }
                   }
                 }
@@ -143,7 +143,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'''Montserrat'', ''Segoe UI'', helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -166,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

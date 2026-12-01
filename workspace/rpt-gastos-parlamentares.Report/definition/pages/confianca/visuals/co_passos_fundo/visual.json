@@ -3,10 +3,10 @@
   "name": "co_passos_fundo",
   "position": {
     "x": 852,
-    "y": 498,
+    "y": 510,
     "z": 10,
     "width": 396,
-    "height": 118,
+    "height": 106,
     "tabOrder": 1390
   },
   "visual": {
@@ -40,7 +40,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

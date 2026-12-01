@@ -3,7 +3,7 @@
   "name": "ca_apoio_numero",
   "position": {
     "x": 864,
-    "y": 516,
+    "y": 522,
     "z": 1300,
     "width": 372,
     "height": 50,
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#b84a17'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Despesas"
+                        }
+                      },
+                      "Property": "Cor do crescimento da divulgação"
                     }
                   }
                 }
@@ -58,7 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''DIN'', ''Segoe UI'', helvetica, arial, sans-serif'"
+                  "Value": "'''Montserrat SemiBold'', ''Segoe UI Semibold'', helvetica, arial, sans-serif'"
                 }
               }
             }

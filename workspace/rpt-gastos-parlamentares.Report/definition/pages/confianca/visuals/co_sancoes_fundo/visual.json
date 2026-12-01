@@ -3,10 +3,10 @@
   "name": "co_sancoes_fundo",
   "position": {
     "x": 852,
-    "y": 312,
+    "y": 336,
     "z": 10,
     "width": 396,
-    "height": 170,
+    "height": 160,
     "tabOrder": 1090
   },
   "visual": {
@@ -40,7 +40,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

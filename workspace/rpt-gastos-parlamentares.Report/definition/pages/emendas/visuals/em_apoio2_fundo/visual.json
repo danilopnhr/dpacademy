@@ -3,7 +3,7 @@
   "name": "em_apoio2_fundo",
   "position": {
     "x": 852,
-    "y": 314,
+    "y": 336,
     "z": 10,
     "width": 396,
     "height": 132,
@@ -40,7 +40,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

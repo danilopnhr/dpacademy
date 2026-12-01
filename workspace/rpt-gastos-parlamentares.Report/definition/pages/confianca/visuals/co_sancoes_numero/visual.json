@@ -3,7 +3,7 @@
   "name": "co_sancoes_numero",
   "position": {
     "x": 864,
-    "y": 344,
+    "y": 368,
     "z": 1100,
     "width": 372,
     "height": 50,
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14202b'"
+                      "Value": "'#1A1A1A'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''DIN'', ''Segoe UI'', helvetica, arial, sans-serif'"
+                  "Value": "'''Montserrat SemiBold'', ''Segoe UI Semibold'', helvetica, arial, sans-serif'"
                 }
               }
             }

@@ -3,7 +3,7 @@
   "name": "em_apoio1_rotulo",
   "position": {
     "x": 864,
-    "y": 174,
+    "y": 200,
     "z": 800,
     "width": 372,
     "height": 22,
@@ -21,9 +21,9 @@
                   {
                     "value": "INDIVIDUAIS, 2022 → 2023",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#56626f"
+                      "color": "#595959"
                     }
                   }
                 ]

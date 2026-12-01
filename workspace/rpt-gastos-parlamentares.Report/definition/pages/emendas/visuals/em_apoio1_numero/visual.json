@@ -3,7 +3,7 @@
   "name": "em_apoio1_numero",
   "position": {
     "x": 864,
-    "y": 196,
+    "y": 222,
     "z": 900,
     "width": 372,
     "height": 50,
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#b84a17'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Emendas"
+                        }
+                      },
+                      "Property": "Cor da variação das individuais"
                     }
                   }
                 }
@@ -58,7 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''DIN'', ''Segoe UI'', helvetica, arial, sans-serif'"
+                  "Value": "'''Montserrat SemiBold'', ''Segoe UI Semibold'', helvetica, arial, sans-serif'"
                 }
               }
             }
