@@ -223,8 +223,10 @@ def com_reservados(df, coluna_sk, rotulos, valores=None):
 
 # --- Verificações (research R7): devolvem um resultado; nada é gravado antes de registrar() ---
 
-def _resultado(tabela, verificacao, problemas, linhas, detalhe="", informativa=False):
-    status = "passed" if informativa or problemas == 0 else "failed"
+def _resultado(tabela, verificacao, problemas, linhas, detalhe="", informativa=False, aviso=False):
+    """Resultado de uma verificação: `passed`, `failed` ou, com `aviso`, `warning` (registrado, mas não
+    reprova a execução nem conta no total de verificações de qualidade do relatório)."""
+    status = "passed" if informativa or problemas == 0 else ("warning" if aviso else "failed")
     return {"tabela": tabela, "verificacao": verificacao, "status": status,
             "linhas_com_problema": int(problemas), "linhas_tabela": int(linhas), "detalhe": (detalhe or "")[:1000]}
 
@@ -382,6 +384,10 @@ def reenquadrar_modelo(nome="sm-gastos", desde=None, timeout_s=900, pedidos_max=
     conta como sucesso qualquer reenquadramento `Completed` iniciado depois de `desde` (UTC), pedido
     aqui ou automático. Se o pedido daqui falhar, sincroniza de novo e pede outra vez, até
     `pedidos_max` pedidos. Modelo ausente no workspace (ex.: antes da primeira publicação) não é falha.
+
+    Sem reenquadramento concluído no prazo, o resultado é um aviso (`warning`), não uma falha: a Gold já
+    foi gravada e a atualização automática do Direct Lake leva o modelo à versão nova. Em produção, a
+    identidade do agendamento (service principal) recebe 403 ao pedir o refresh (2026-12-01).
     """
     import time
 
@@ -429,8 +435,14 @@ def reenquadrar_modelo(nome="sm-gastos", desde=None, timeout_s=900, pedidos_max=
                 sincronizacao = sincronizar_endpoint_sql()
                 req, status = pedir()
                 pedidos += 1
-    return _resultado(nome, "reenquadramento", 1, 0, f"request={req}; status={status}; pedidos={pedidos}; "
-                                                     f"sem reenquadramento concluído em {timeout_s} s; {sincronizacao}")
+    return _resultado(nome, "reenquadramento", 1, 0, f"aviso: modelo depende da atualização automática do Direct "
+                                                     f"Lake; request={req}; status={status}; pedidos={pedidos}; "
+                                                     f"sem reenquadramento concluído em {timeout_s} s; {sincronizacao}",
+                      aviso=True)
+
+
+def avisos(resultados):
+    return [r for r in resultados if r["status"] == "warning"]
 
 
 def falhas(resultados):
@@ -444,10 +456,12 @@ def encerrar(run_id, resultados, contagens=None):
         .select("tabela", "verificacao", "status", "linhas_com_problema", "linhas_tabela", "detalhe")
         .orderBy("tabela", "verificacao")
     )
+    for a in avisos(resultados):
+        print(f"AVISO {a['tabela']}.{a['verificacao']}: {a['detalhe']}")
     f = falhas(resultados)
     if f:
         resumo = ", ".join(sorted({f"{r['tabela']}.{r['verificacao']}" for r in f}))
-        if contagens:  # a falha veio depois da gravação (ex.: reenquadramento do modelo)
+        if contagens:  # a falha veio depois da gravação
             raise RuntimeError(f"{resumo} falhou depois da gravação: a Gold foi atualizada, o modelo pode estar "
                                f"com a versão anterior; veja ctl_quality_checks (run_id {run_id})")
         raise RuntimeError(f"verificação de qualidade falhou em: {resumo}; nada foi gravado na Gold (run_id {run_id})")

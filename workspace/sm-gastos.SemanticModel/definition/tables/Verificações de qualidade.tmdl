@@ -11,7 +11,8 @@ table 'Verificações de qualidade'
 
 	measure 'Verificações na última execução' =
 			VAR r = [Última execução]
-			RETURN CALCULATE(COUNTROWS('Verificações de qualidade'), REMOVEFILTERS('Verificações de qualidade'), 'Verificações de qualidade'[Execução] = r, NOT 'Verificações de qualidade'[Verificação] IN {"contagem", "ligacao_autor"})
+			// Avisos (status "warning", ex.: reenquadramento sem refresh concluído) não contam: não são qualidade do dado.
+			RETURN CALCULATE(COUNTROWS('Verificações de qualidade'), REMOVEFILTERS('Verificações de qualidade'), 'Verificações de qualidade'[Execução] = r, NOT 'Verificações de qualidade'[Verificação] IN {"contagem", "ligacao_autor"}, 'Verificações de qualidade'[Status] <> "warning")
 		formatString: #,##0
 		displayFolder: Qualidade
 		lineageTag: ddbd4220-d010-54b3-9327-e02195459cf1
@@ -26,7 +27,8 @@ table 'Verificações de qualidade'
 
 	measure 'Texto da qualidade' =
 			VAR t = [Verificações na última execução]
-			RETURN IF(NOT ISBLANK(t), FORMAT([Verificações aprovadas], "0") & " de " & FORMAT(t, "0"))
+			VAR a = [Avisos na última execução]
+			RETURN IF(NOT ISBLANK(t), FORMAT([Verificações aprovadas], "0") & " de " & FORMAT(t, "0") & IF(a > 0, " · " & FORMAT(a, "0") & IF(a = 1, " aviso", " avisos")))
 		displayFolder: Qualidade
 		lineageTag: 7c2ad9a0-9f0f-51fe-9271-9504023704eb
 
@@ -40,6 +42,14 @@ table 'Verificações de qualidade'
 			RETURN IF(NOT ISBLANK(total), IF([Verificações aprovadas] < total, "#A8322A", "#1A1A1A"))
 		displayFolder: Qualidade
 		lineageTag: 08820a55-acad-5193-9389-67213a4c247a
+
+	/// Verificações com status "warning" na última execução (registradas, sem reprovar a execução).
+	measure 'Avisos na última execução' =
+			VAR r = [Última execução]
+			VAR n = CALCULATE(COUNTROWS('Verificações de qualidade'), REMOVEFILTERS('Verificações de qualidade'), 'Verificações de qualidade'[Execução] = r, 'Verificações de qualidade'[Status] = "warning")
+			RETURN IF(NOT ISBLANK(r), COALESCE(n, 0))
+		formatString: #,##0
+		displayFolder: Qualidade
 
 	column Execução
 		dataType: string

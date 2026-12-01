@@ -150,6 +150,15 @@ linhas. Validado em dev com o teste de falha provocada da 005 (`injetar_orfao_pa
 
 **Motivo**: FR-010 pede o resultado real da última tentativa, inclusive reprovado.
 
+**Atualização (2026-12-01): reenquadramento como aviso.** Em produção, o agendamento roda como a
+service principal do deploy, e o pedido de refresh do `sm-gastos` feito pelo notebook recebe 403. O
+`reenquadramento` reprovava toda noite: a Gold era gravada, o notebook terminava com erro, o
+orquestrador o repetia duas vezes e o modelo ficou sem reenquadramento de 19/11 a 01/12. Decisão: sem
+reenquadramento concluído no prazo, o resultado é `warning` (aviso), que não reprova a execução; o
+modelo de produção depende da atualização automática do Direct Lake, ligada nas configurações do
+modelo no serviço. No modelo, os avisos ficam fora do total do cartão e aparecem no texto ("48 de 48
+· 1 aviso"). A causa do 403 continua em aberto.
+
 **Alternativas rejeitadas**: contar todas as linhas (mistura informativa com verificação); um
 resumo gravado pela Gold numa tabela nova (mexe na Gold sem necessidade).
 
