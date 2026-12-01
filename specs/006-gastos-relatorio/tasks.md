@@ -152,6 +152,7 @@ original (FR-002, FR-011, FR-015, FR-020 a FR-022 alteradas ou novas; R8 e R12).
 - [X] T031 Medidas da pasta "Página Por deputado" no `sm-gastos` do ws-dev, conferidas por DAX (contrato de medidas)
 - [X] T032 Página "Por deputado": seletor de deputado com busca e seleção única (só deputados), seletor de ano, indicadores, cota mês a mês, tipos de despesa e emendas individuais (quickstart §4a.4)
 - [X] T033 Capa com as três seções, "← Capa" e pílula da data no cabeçalho, abas da seção no rodapé, páginas de conteúdo ocultas no painel e `pagesPosition` embaixo (R12); commit pela Git integration em `dev` (ea4e15c) e lista de páginas do `test_relatorio_gastos.py` com as oito páginas
+- [X] T035 Versionar o gerador do PBIR e os scripts de publicação e conferência em `tools/relatorio/` (sem GUID fixo: ws-dev de `ci/environments.json`, itens pelo nome); conferir que o gerador reproduz `workspace/rpt-gastos-parlamentares.Report`
 - [ ] T034 Em modo de visualização no serviço, conferir a navegação (quickstart §4b): botões da capa, abas de cada seção e "← Capa" em todas as páginas; registrar no quickstart
 
 ---

@@ -100,6 +100,9 @@ R12):
   esconder o painel inteiro.
 - **Nomes de deputados** só na visão por deputado, para o deputado que o usuário escolhe; continuam
   fora CPF, nomes de fornecedores sancionados e ranking nominal de deputados.
+- **Gerador versionado** em [`tools/relatorio/`](../tools/relatorio/README.md): `gerar_pbir.py` e
+  os scripts de publicação e conferência no ws-dev. Antes ele vivia só numa pasta de rascunho; o
+  gerador reproduz o relatório commitado arquivo a arquivo.
 - Mais armadilhas do PBIR, achadas na conferência em PDF: o botão ignora a formatação quando o
   `show` vem com seletor de estado; o canto arredondado do contorno do botão não aparece; uma
   seleção padrão de segmentador vai no `filter` do próprio segmentador (o `filterConfig` é um filtro
