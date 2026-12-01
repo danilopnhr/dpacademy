@@ -26,7 +26,7 @@ referências: [contracts/sm-gastos-medidas.md](./contracts/sm-gastos-medidas.md)
    na Gold.
 2. Relator presente de 2019 a 2022 e ausente a partir de 2023; anotação entre 2022 e 2023.
 3. Os três apoios iguais às consultas T-SQL equivalentes; recorte declarado em cada um.
-4. Sem segmentador nem filtro de página.
+4. Sem filtro de ano; o filtro de função do cabeçalho não muda os apoios 2 e 3.
 
 ## 3. Página "Calendário" (US2, SC-001)
 
@@ -35,7 +35,8 @@ referências: [contracts/sm-gastos-medidas.md](./contracts/sm-gastos-medidas.md)
 2. Ícones de período só em jun–set de 2022 e abr–jun de 2020; legenda presente.
 3. Escolher um tipo de despesa no segmentador: matriz, cores e subtítulo recalculam; a fonte das
    células escuras continua branca.
-4. Barras de divulgação 2021 × 2022 iguais à Gold por mês; jun–set de 2022 em `accent`.
+4. Barras de divulgação 2021 × 2022 iguais à Gold por mês; anotação "período eleitoral" sobre
+   jun–set.
 
 ## 4. Página "Confiança no dado" (US3, SC-001)
 
@@ -43,6 +44,23 @@ referências: [contracts/sm-gastos-medidas.md](./contracts/sm-gastos-medidas.md)
 2. Barras de localidade e de situação somam 100% e batem com a Gold.
 3. Cartão de sanções sem nome de empresa e com a ressalva de data.
 4. Texto da fila de fornecedores coerente com a contagem de "Não consultado".
+
+## 4a. Páginas da ampliação (FR-002, FR-011)
+
+1. "Variações": em Ano, as colunas batem com o gasto líquido anual na Gold; o ano corrente aparece
+   sem variação; em Trimestre e Mês, o último período incompleto também fica sem variação.
+2. "Quem gasta" (ano 2025): indicadores e os três rankings batem com a Gold, considerando só
+   deputados (sem lideranças); nenhum nome de deputado.
+3. "Para onde vai" (ano 2025): participação dos tipos e emendas individuais por partido atual batem
+   com a Gold; a cobertura declara a parcela ligada a um deputado.
+4. "Por deputado": a lista só traz deputados e abre no padrão do contrato; trocar o deputado e o
+   ano recalcula título, subtítulo, indicadores e gráficos; nenhum nome de fornecedor.
+
+## 4b. Capa e navegação (FR-021, FR-022, R12)
+
+Em modo de visualização no serviço: o relatório abre na capa; o painel de páginas, embaixo, mostra
+só a capa; cada botão da capa abre a primeira página da seção; as abas do rodapé mostram só as
+páginas da seção e abrem cada uma; "← Capa" volta à capa em todas as páginas.
 
 ## 5. Reprovação visível (FR-010, R7)
 
@@ -53,11 +71,11 @@ mostra a reprovação. Rodar de novo sem o parâmetro e conferir o cartão aprov
 ## 6. Números escritos à mão, texto alternativo e ordem de foco (SC-002, SC-005)
 
 `pytest tests/unit -q`, com `test_relatorio_gastos.py` lendo os `visual.json` em `workspace/`.
-Conferir à mão o contraste das cores usadas fora da paleta do design system (nenhuma esperada).
+Conferir à mão o contraste das cores usadas fora da paleta DataPin (nenhuma esperada).
 
 ## 7. Identidade e leitura (US5, SC-007)
 
-Abrir as três páginas com uma pessoa que não conhece o case e pedir a conclusão de cada uma só pelo
+Abrir as páginas com uma pessoa que não conhece o case e pedir a conclusão de cada uma só pelo
 título e pelo visual principal; registrar o resultado. Navegar pelo teclado e com leitor de tela
 numa página.
 
@@ -65,7 +83,7 @@ numa página.
 
 1. PR `dev` → `main`, `deploy-prd` verde, relatório presente em `ws-prd-dpacademy`. Pela API
    `getDefinition`, o `definition.pbir` de prd aponta para o `sm-gastos` de prd.
-2. Repetir §2.1, §3.1 e §4.1 com os números de produção.
+2. Repetir §2.1, §3.1, §4.1 e §4a com os números de produção, e §4b no relatório de produção.
 3. Abrir cada página três vezes e cronometrar: até 5 s com o modelo enquadrado.
 4. Na manhã seguinte: `[Texto da data dos dados]` mostra a carga da noite, sem ação manual.
 
@@ -262,3 +280,30 @@ para T017 e T018.
   navegador nesta sessão); fica para a revisão com uma pessoa (T020).
 - Commit do relatório e do modelo pela Git integration em `dev` (c1b935c); `pytest tests/unit -q` 161
   passed; `validate_names.py workspace` 0 violações.
+
+### 2026-11-23 a 2026-12-01: ampliação em dev (T027–T033)
+
+- Identidade DataPin aplicada ao tema, ao modelo (seis faixas do mapa de calor de `#F7F0DE` a
+  `#4D380B`, cor da qualidade reprovada `#A8322A`) e ao relatório (logo, cabeçalho, Georgia e
+  Montserrat). Contraste: texto em destaque `#8A6514` 5,31:1 no branco; dourado claro `#E6C76A`
+  sobre o preto da pílula de data, cerca de 11:1.
+- Página "Variações" e tabela `Período`, conferidas por DAX (dados de dev de 19/11): 2025 contra
+  2024 ▼ 4%; jan–out 2026 contra jan–out 2025 ▼ 23%; outubro de 2026 ▼ 22%; T3/26 ▼ 52% (eleição de
+  2026, divulgação some de junho a setembro).
+- "Quem gasta" e "Para onde vai" (2025): R$ 239,2 mi ▼ 4%, 562 deputados, R$ 426 mil por deputado ▼
+  1%, divulgação 43%; PL com o maior gasto (R$ 44,6 mi) e a maior bancada; emendas individuais por
+  autor de R$ 14,8 mi (PSOL) a R$ 35,8 mi (MDB); 80% do valor individual ligado a um deputado.
+- FR-011 alterada em 2026-12-01 para permitir nomes de deputados na visão por deputado. Medidas da
+  página "Por deputado" conferidas por DAX para Acácio Favacho (o primeiro em ordem alfabética entre
+  os em exercício com cota e emendas em 2025): R$ 486,6 mil ▼ 15% contra 2024 e 14% acima da média
+  (R$ 426 mil); divulgação 55%; R$ 35,7 mi em 5 emendas individuais ▲ 76%, 56% Saúde e 44%
+  Encargos especiais, 65% Múltiplo e 35% Estado. Sem deputado filtrado, o título pede a escolha; em
+  2026 vira "Em 2026, até out, …" e a variação das emendas fica vazia.
+- `[% das emendas individuais]` passou a ficar vazia quando o valor é zero, para a função sem valor
+  pago não aparecer como barra de 0%.
+- Capa e navegação: PDF da capa com os três botões (na primeira versão os botões saíram em branco;
+  ver R12); páginas de conteúdo com "← Capa", pílula da data e abas da seção no rodapé, conferidas
+  em PDF em uma página de cada seção. O clique nos botões não é testável pela exportação em PDF:
+  fica para §4b em modo de visualização (T034).
+- Commit do relatório e do modelo pela Git integration em `dev` (ea4e15c). `test_relatorio_gastos.py`
+  com as oito páginas: 15 passed sobre a definição commitada.

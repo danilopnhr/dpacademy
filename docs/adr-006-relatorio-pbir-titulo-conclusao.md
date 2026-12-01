@@ -84,3 +84,23 @@ Cinco pontos pediam decisão:
 - **Três séries para colorir o período eleitoral no gráfico de colunas:** abriria vãos entre as
   barras; como as barras de jun–set de 2022 são quase zero, uma anotação marca o período com mais
   clareza.
+
+## Atualização (2026-12-01)
+
+As decisões 1 a 4 continuam valendo. Mudaram a identidade e o escopo
+([spec](../specs/006-gastos-relatorio/spec.md) FR-002, FR-011, FR-015, FR-020 a FR-022; research R8 e
+R12):
+
+- **Identidade DataPin** no lugar do design system dpacademy (decisão 5): paleta preta, dourada e
+  neutra, logo no cabeçalho, títulos em Georgia e texto em Montserrat (Segoe UI no serviço). As cores
+  por medida (mapa de calor, qualidade, variações em verde ou vermelho) seguem a mesma regra.
+- **Capa e três seções**: visão geral (Emendas, Calendário, Variações, Confiança no dado), por
+  partido (Quem gasta, Para onde vai) e por deputado. A navegação é por botões nativos do relatório;
+  as páginas de conteúdo ficam ocultas no painel de páginas, porque o PBIR não tem configuração para
+  esconder o painel inteiro.
+- **Nomes de deputados** só na visão por deputado, para o deputado que o usuário escolhe; continuam
+  fora CPF, nomes de fornecedores sancionados e ranking nominal de deputados.
+- Mais armadilhas do PBIR, achadas na conferência em PDF: o botão ignora a formatação quando o
+  `show` vem com seletor de estado; o canto arredondado do contorno do botão não aparece; uma
+  seleção padrão de segmentador vai no `filter` do próprio segmentador (o `filterConfig` é um filtro
+  do visual e esconde as outras opções).

@@ -181,8 +181,11 @@ cada visual e a ordem de navegação por teclado em cada página.
 
 - **FR-001**: O case MUST ter o relatório `rpt-gastos-parlamentares`, lendo exclusivamente o
   modelo `sm-gastos`.
-- **FR-002**: O relatório MUST ter três páginas, nesta ordem: "Emendas", "Calendário" e "Confiança
-  no dado", com o conteúdo das User Stories 1 a 3.
+- **FR-002**: O relatório MUST ter as páginas "Emendas", "Calendário" e "Confiança no dado", com o
+  conteúdo das User Stories 1 a 3, e MAY ter as páginas "Variações", "Quem gasta", "Para onde vai"
+  e "Por deputado" descritas no contrato do relatório. Ordem: Capa, Emendas, Calendário, Variações,
+  Quem gasta, Para onde vai, Por deputado, Confiança no dado. *(Alterado em 2026-12-01: antes, só as
+  três primeiras.)*
 - **FR-003**: O título de cada página MUST afirmar uma conclusão que o visual principal da página
   prova.
 - **FR-004**: Nenhum número exibido em título, subtítulo, cartão ou rótulo MUST ser escrito à mão:
@@ -200,8 +203,10 @@ cada visual e a ordem de navegação por teclado em cada página.
 - **FR-009**: Toda página MUST mostrar a data dos dados que o modelo está lendo.
 - **FR-010**: A página "Confiança no dado" MUST mostrar o resultado da última execução da Gold
   registrado em `ctl_quality_checks` (aprovadas, total e data), inclusive quando houver reprovação.
-- **FR-011**: O relatório MUST NOT exibir CPF, nome de fornecedor com sanção, nem ranking nominal
-  de deputados nesta feature.
+- **FR-011**: O relatório MUST NOT exibir CPF nem nome de fornecedor com sanção. Nomes de
+  deputados MAY aparecer na visão por deputado (seletor, título e números do deputado escolhido,
+  escolhida na capa); ranking nominal de deputados continua fora desta feature. *(Alterado em
+  2026-12-01: antes, nenhum nome de deputado podia aparecer.)*
 - **FR-012**: O valor pago a fornecedores com sanção MUST vir acompanhado da ressalva de que a
   sanção é a registrada hoje no Portal, não necessariamente na data da despesa.
 - **FR-013**: Cada número de apoio MUST declarar seu recorte quando não for o total (ex.: "deputados
@@ -209,8 +214,10 @@ cada visual e a ordem de navegação por teclado em cada página.
 - **FR-014**: O modelo `sm-gastos` MUST ganhar as medidas e tabelas que as páginas exigem, sem
   quebrar as medidas e relacionamentos existentes; as novas seguem as regras de nome e formato do
   contrato do modelo.
-- **FR-015**: O relatório MUST seguir o design system dpacademy: cores dos tokens, hierarquia de
-  título, rótulo e número, sem sombras nem gradientes.
+- **FR-015**: O relatório MUST seguir a identidade DataPin (guia de identidade da marca): preto,
+  dourado e neutros da paleta, logo no cabeçalho, títulos em Georgia e texto em Montserrat (com
+  Segoe UI no serviço), hierarquia de título, rótulo e número, sem sombras nem gradientes.
+  *(Alterado em 2026-12-01: antes, design system dpacademy; a troca foi feita em 2026-11-23.)*
 - **FR-016**: Cada visual MUST ter texto alternativo, e a ordem de foco de cada página MUST seguir
   a leitura.
 - **FR-017**: O relatório MUST ser versionado no Git e publicado em produção pelo mesmo fluxo de
@@ -219,13 +226,20 @@ cada visual e a ordem de navegação por teclado em cada página.
 - **FR-018**: Os itens novos ou alterados MUST seguir o padrão de nomes da constituição e passar
   na validação de nomenclatura do CI.
 - **FR-019**: Textos do relatório MUST estar em português do Brasil.
-- **FR-020**: Páginas de deputado, partido, fornecedor (ranking e perfil) e a página "Dois
-  mandatos" (V3) estão fora do escopo desta feature.
+- **FR-020**: Página de fornecedor (ranking e perfil), ranking nominal de deputados e a página "Dois
+  mandatos" (V3) estão fora do escopo desta feature. *(Alterado em 2026-12-01: as páginas por
+  partido e por deputado entraram no escopo.)*
+- **FR-021**: O relatório MUST abrir numa capa que deixa o usuário escolher entre três visões:
+  visão geral (Emendas, Calendário, Variações e Confiança no dado), por partido (Quem gasta e Para
+  onde vai) e por deputado (Por deputado).
+- **FR-022**: A navegação MUST ser feita por botões do próprio relatório, sem depender do painel
+  de páginas do Power BI: cada página de conteúdo tem "← Capa" no cabeçalho e, no rodapé, uma aba
+  por página da sua seção; só a capa aparece no painel de páginas para quem visualiza.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Relatório `rpt-gastos-parlamentares`**: três páginas sobre o `sm-gastos`, publicado no
-  workspace de cada ambiente.
+- **Relatório `rpt-gastos-parlamentares`**: capa e sete páginas sobre o `sm-gastos`, em três
+  seções, publicado no workspace de cada ambiente.
 - **Página**: título-conclusão, visual principal, números de apoio, notas e data dos dados.
 - **Medida de apoio**: número calculado no modelo para um título, subtítulo ou cartão (variação de
   individuais, emendas por real de cota, participação de Saúde, diferença dezembro × janeiro,
@@ -238,7 +252,7 @@ cada visual e a ordem de navegação por teclado em cada página.
 
 ### Measurable Outcomes
 
-- **SC-001**: Em produção, 100% dos números exibidos nas três páginas são iguais aos obtidos por
+- **SC-001**: Em produção, 100% dos números exibidos nas páginas são iguais aos obtidos por
   consulta direta à Gold de produção no mesmo momento (zero divergência; diferenças só de
   arredondamento de exibição).
 - **SC-002**: Zero números escritos à mão em títulos, subtítulos e cartões (conferido na definição

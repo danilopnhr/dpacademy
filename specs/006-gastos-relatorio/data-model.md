@@ -15,13 +15,16 @@ Calendário ─┬─< Despesas >─┬─ Deputado ─< Emendas >─┬─ Auto
             └──────────────< Emendas (por ano)
 
 Verificações de qualidade   (sem relacionamento; só leitura da última execução)
+Período                     (calculada, sem relacionamento; datas aplicadas ao Calendário nas medidas)
 ```
 
-- Treze tabelas: as doze da 005 mais "Verificações de qualidade".
-- Medidas novas por página, em pastas de exibição: "Relatório" (comuns), "Página Emendas", "Página
-  Calendário" e "Página Confiança".
-- Medidas de cor devolvem hexadecimal da paleta do design system; medidas de texto devolvem
-  frases completas para títulos, subtítulos e recortes.
+- Catorze tabelas: as doze da 005, "Verificações de qualidade" e a calculada "Período" (seletor
+  de ano, trimestre ou mês da página "Variações").
+- Medidas novas por página, em pastas de exibição: "Relatório" (comuns e cores de variação),
+  "Página Emendas", "Página Calendário", "Página Variações", "Página Quem gasta", "Página Para
+  onde vai", "Página Por deputado" e "Página Confiança". Em 2026-12-01 o modelo tem 97 medidas.
+- Medidas de cor devolvem hexadecimal da paleta DataPin; medidas de texto devolvem frases
+  completas para títulos, subtítulos e recortes.
 
 ## Regras das medidas
 
@@ -35,11 +38,19 @@ Verificações de qualidade   (sem relacionamento; só leitura da última execu�
 
 ## Relatório
 
-| Página | Título | Visual principal | Filtro |
-|---|---|---|---|
-| Emendas | fixo, narrativo | colunas empilhadas por ano e grupo de emenda | nenhum |
-| Calendário | fixo, narrativo; subtítulo dinâmico | matriz mês × ano com cor por medida | tipo de despesa |
-| Confiança no dado | dinâmico (`[Título da confiança]`) | barras de localidade e de situação do fornecedor | nenhum |
+| Página | Seção | Título | Visual principal | Filtros |
+|---|---|---|---|---|
+| Capa | — | fixo | três cartões com botão para cada seção | nenhum |
+| Emendas | Visão geral | fixo, narrativo | colunas empilhadas por ano e grupo de emenda | função |
+| Calendário | Visão geral | fixo, narrativo; subtítulo dinâmico | matriz mês × ano com cor por medida | partido, UF, tipo de despesa |
+| Variações | Visão geral | fixo | colunas por período e linha da variação | tipo, partido, UF, periodicidade |
+| Quem gasta | Por partido | dinâmico (`[Título dos rankings]`) | indicadores do ano e rankings de partidos e UFs | tipo, região, ano |
+| Para onde vai | Por partido | dinâmico (`[Título de para onde vai]`) | tipos de despesa e emendas individuais por partido | partido e UF do deputado, ano |
+| Por deputado | Por deputado | dinâmico (`[Título do deputado]`) | indicadores, cota mês a mês, tipos e emendas do deputado | deputado (seleção única), ano |
+| Confiança no dado | Visão geral | dinâmico (`[Título da confiança]`) | barras de localidade e de situação do fornecedor | nenhum |
+
+Navegação: a capa leva a cada seção; o rodapé de cada página mostra as abas da sua seção, e o
+cabeçalho tem "← Capa". Só a capa aparece no painel de páginas do Power BI.
 
 ## Ciclo de atualização
 

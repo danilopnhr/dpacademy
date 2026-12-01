@@ -21,7 +21,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 RELATORIO = Path(
     os.environ.get("DPACADEMY_RELATORIO_DIR", RAIZ / "workspace" / "rpt-gastos-parlamentares.Report")
 )
-PAGINAS = ["Emendas", "Calendário", "Confiança no dado"]
+PAGINAS = ["Capa", "Emendas", "Calendário", "Variações", "Quem gasta", "Para onde vai", "Por deputado", "Confiança no dado"]
 LARGURA, ALTURA = 1280, 720
 # Visuais decorativos (linhas e formas) não precisam de texto alternativo.
 DECORATIVOS = {"shape", "basicShape"}

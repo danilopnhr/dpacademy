@@ -140,6 +140,22 @@ validadas pelo quickstart no Fabric (DAX pela API `executeQueries` e T-SQL no SQ
 
 ---
 
+## Phase 9: Ampliação (2026-11-23 a 2026-12-01)
+
+**Purpose**: identidade DataPin, quatro páginas novas, capa e navegação, decididas depois do plano
+original (FR-002, FR-011, FR-015, FR-020 a FR-022 alteradas ou novas; R8 e R12).
+
+- [X] T027 Trocar a identidade para DataPin: tema, cores das medidas do mapa de calor e da qualidade, logo e cabeçalho em todas as páginas, títulos em Georgia e texto em Montserrat (R8)
+- [X] T028 Página "Variações": tabela calculada `Período`, medidas da pasta "Página Variações" e cores de variação na pasta "Relatório"; seletor de periodicidade e gráfico de colunas e linha (quickstart §4a.1)
+- [X] T029 Páginas "Quem gasta" e "Para onde vai": medidas das pastas "Página Quem gasta" e "Página Para onde vai", filtros no cabeçalho, seletor de ano e rankings de partidos e UFs, sem nomes (quickstart §4a.2 e §4a.3)
+- [X] T030 Alterar FR-011 para permitir nomes de deputados na visão por deputado (spec e plano)
+- [X] T031 Medidas da pasta "Página Por deputado" no `sm-gastos` do ws-dev, conferidas por DAX (contrato de medidas)
+- [X] T032 Página "Por deputado": seletor de deputado com busca e seleção única (só deputados), seletor de ano, indicadores, cota mês a mês, tipos de despesa e emendas individuais (quickstart §4a.4)
+- [X] T033 Capa com as três seções, "← Capa" e pílula da data no cabeçalho, abas da seção no rodapé, páginas de conteúdo ocultas no painel e `pagesPosition` embaixo (R12); commit pela Git integration em `dev` (ea4e15c) e lista de páginas do `test_relatorio_gastos.py` com as oito páginas
+- [ ] T034 Em modo de visualização no serviço, conferir a navegação (quickstart §4b): botões da capa, abas de cada seção e "← Capa" em todas as páginas; registrar no quickstart
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

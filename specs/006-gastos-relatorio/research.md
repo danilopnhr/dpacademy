@@ -164,6 +164,14 @@ system não existem no serviço do Power BI; títulos e números em DIN (condens
 Big Shoulders Display), texto em Segoe UI, rodapés técnicos em Consolas. Na implementação, a DIN funciona em caixas de texto, mas nos
 cartões o serviço cai para Segoe UI; a hierarquia de tamanho e peso se mantém.
 
+**Atualização (2026-11-23)**: o relatório passou à identidade DataPin (guia de identidade da
+marca). O tema mantém o nome do arquivo, com `dataColors` `#B88A2E`, `#1A1A1A`, `#8C8C8C`,
+`#C89B3C`, `#595959`, `#A6A6A6`, `#E6C76A` e `#8A6514`, fundo da página `#F5F5F5` e visuais em
+branco. O dourado da marca (`#C89B3C`, 2,56:1 no branco) fica em elementos de marca; texto em
+destaque usa `#8A6514` (5,31:1) e marcas de dado em destaque `#B88A2E`. Títulos em Georgia (fonte
+do serviço: a Cinzel do guia só aparecia para quem a tinha instalada); texto em Montserrat, que cai
+para Segoe UI no serviço. Formas retas de 2 a 3 px não aparecem no serviço e foram tiradas.
+
 **Motivo**: FR-015; um tema único evita formatação repetida visual a visual.
 
 **Alternativas rejeitadas**: formatar cada visual à mão; fontes personalizadas (não suportadas no
@@ -197,3 +205,27 @@ medidas, comparados com T-SQL na Gold, como na 005. SC-007 com uma pessoa de for
 revisão com uma pessoa (SC-007) em 2026-11-26; release até 2026-11-27; validação em prd até
 2026-11-28; folga até 2026-12-01 (SC-006), antes do fim do Trial (~2026-12-04). Só a carga noturna
 usa Spark; o relatório não abre sessão Spark.
+
+## R12. Capa e navegação por botões (2026-12-01)
+
+**Decisão**: a capa é a primeira página (`activePageName`) e leva a cada uma das três seções por
+um botão nativo (`actionButton` com `visualLink` do tipo `PageNavigation` e `navigationSection` =
+nome interno da página). Cada página de conteúdo tem "← Capa" no cabeçalho e, no rodapé, uma aba
+por página da sua seção (a página atual é uma caixa de texto em destaque, não um botão). As páginas
+de conteúdo ficam com `visibility: HiddenInViewMode` e `report.json` com `settings.pagesPosition =
+"Bottom"`: o painel de páginas do serviço mostra só a capa, numa barra fina abaixo do relatório.
+
+**Motivo**: FR-021 e FR-022; o usuário escolhe a visão uma vez e navega sem o painel de páginas,
+que mistura as três seções. O schema do `report.json` (3.0.0) não tem configuração para esconder o
+painel inteiro: `pagesPosition` só muda a posição (`PagesPane` ou `Bottom`), e a visibilidade é por
+página.
+
+**Lições do PBIR**: o `actionButton` ignora toda a formatação quando as propriedades `show` vêm com
+seletor de estado; `show` vai sem seletor e texto, cor e transparência vão por estado (`{"id":
+"default"}` e `{"id": "hover"}`). O canto arredondado do contorno do botão (`roundEdge`) não
+apareceu no serviço; o do fundo de um cartão (`border.radius`) aparece. Páginas ocultas continuam
+aparecendo em modo de edição, esmaecidas.
+
+**Alternativas rejeitadas**: o visual de navegação de páginas nativo (mostra todas as páginas, sem
+separar as seções); uma barra única com as sete páginas em todas as páginas (o usuário pediu só as
+da seção); botões "anterior" e "próxima" (mais cliques para chegar a uma página).

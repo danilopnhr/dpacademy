@@ -17,6 +17,12 @@ PBIR, criado no ws-dev pela API, versionado pela Git integration e publicado em 
 tokens do design system dpacademy, só visuais nativos (R2, R8). A Gold ganha um ajuste: o caminho de
 falha passa a reenquadrar o modelo, para a página de confiança mostrar a reprovação (R7).
 
+**Ampliação (2026-11-23 a 2026-12-01)**: identidade DataPin no lugar do design system dpacademy
+(FR-015, R8); páginas "Variações" (com a tabela calculada `Período`), "Quem gasta", "Para onde vai"
+e "Por deputado" (FR-002, FR-011 alterada); capa com três seções e navegação por botões, com as
+páginas de conteúdo ocultas no painel de páginas (FR-021, FR-022, R12). Mesmo fluxo: rascunho
+gerado, `updateDefinition` no ws-dev, conferência em PDF e por DAX, commit pela Git integration.
+
 ## Technical Context
 
 **Language/Version**: DAX e TMDL no modelo; PBIR (JSON) no relatório; PySpark no ajuste do notebook
@@ -39,11 +45,14 @@ Power BI no serviço.
 
 **Performance Goals**: cada página em até 5 s em prd com o modelo enquadrado (SC-003).
 
-**Constraints**: só visuais nativos; fontes do serviço (DIN, Segoe UI, Consolas); custo zero; Trial
+**Constraints**: só visuais nativos; fontes do serviço (Georgia nos títulos; Montserrat, que cai
+para Segoe UI, no texto); custo zero; Trial
 até ~2026-12-04; prd até 2026-12-01 (SC-006); nenhum CPF, nome de fornecedor sancionado ou ranking
-nominal (FR-011).
+nominal; nome de deputado só na visão por deputado (FR-011, alterado em 2026-12-01).
 
-**Scale/Scope**: 3 páginas, ~25 visuais, ~40 medidas novas, 1 tabela nova no modelo.
+**Scale/Scope**: plano original: 3 páginas, ~25 visuais, ~40 medidas novas, 1 tabela nova no
+modelo. Depois da ampliação (2026-12-01): capa e 7 páginas, cerca de 260 arquivos de definição no relatório,
+97 medidas e 2 tabelas novas (Verificações de qualidade e Período).
 
 ## Constitution Check
 
