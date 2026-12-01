@@ -558,7 +558,8 @@ if not falhas(resultados):
         gravar(tabelas[nome], nome)
     finais = [contagem(nome) for nome in ordem]
     contagens = {r["tabela"]: r["linhas_tabela"] for r in finais}
-    # O modelo semântico passa a ler a versão nova (Direct Lake); falha aqui deixa a execução vermelha
+    # O modelo semântico passa a ler a versão nova (Direct Lake); sem reenquadramento, fica um aviso e a
+    # atualização automática do Direct Lake assume (a execução não reprova)
     reenquadramento = reenquadrar_modelo("sm-gastos", desde=inicio_gravacao)
     finais.append(reenquadramento)
     resultados.append(reenquadramento)
