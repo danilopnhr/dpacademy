@@ -151,7 +151,7 @@ por botões (FR-022).
 | Subtítulo | caixa de texto | "O valor pago está lá, mas a localidade vem como Múltiplo. Esta página mostra o que o modelo responde e o que ainda não responde." | fixo |
 | Localidade | barras | eixo `Localidade[Nível localidade]`; valor `[% do pago por localidade]`; subtítulo `[Texto da janela de três anos]` | "Múltiplo" em `#B88A2E`, demais `#8C8C8C` |
 | Situação do fornecedor | barras | eixo `Fornecedor[Situação portal]`; valor `[% do gasto por situação]` | "Não encontrado" em `#B88A2E`; "Não consultado" some quando zerar |
-| Qualidade | cartão + cartão de texto | `[Texto da qualidade]` com cor `[Cor da qualidade]`, rótulo "VERIFICAÇÕES DE QUALIDADE DA ÚLTIMA CARGA"; `[Data da última verificação]` | mostra reprovação quando houver (FR-010) |
+| Qualidade | cartão + cartão de texto | `[Texto da qualidade]` com cor `[Cor da qualidade]`, rótulo "VERIFICAÇÕES DE QUALIDADE DA ÚLTIMA CARGA"; `[Data da última verificação]` | mostra reprovação quando houver (FR-010); avisos aparecem no texto ("48 de 48 · 1 aviso") sem marcar reprovação |
 | Sanções | cartão + texto dinâmico | `[% do gasto com fornecedor sancionado]`, rótulo "FORNECEDORES COM SANÇÃO"; `[Texto das sanções]` | sem nome de empresa (FR-011, FR-012) |
 | Próximos passos | texto dinâmico + caixa de texto | `[Texto da fila de fornecedores]`; "A localidade Múltiplo pede uma fonte complementar com os repasses por município." | |
 
