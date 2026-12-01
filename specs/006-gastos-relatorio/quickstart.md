@@ -307,3 +307,17 @@ para T017 e T018.
   fica para §4b em modo de visualização (T034).
 - Commit do relatório e do modelo pela Git integration em `dev` (ea4e15c). `test_relatorio_gastos.py`
   com as oito páginas: 15 passed sobre a definição commitada.
+
+### 2026-12-01: produção e reenquadramento como aviso (T022, T036)
+
+- Release (#13) e `deploy-prd` verde às 18:29 UTC; `definition.pbir` de produção aponta para o
+  `sm-gastos` de produção; refresh do modelo concluído (tabela `Período` com 204 linhas); medidas das
+  páginas respondem em produção com os números da carga de 01/12 (ex.: acumulado jan–out 2026 ▼ 21%,
+  título da confiança 85%, Acácio Favacho 2025 igual a dev).
+- Encontrado em produção: o orquestrador terminava `Failed` toda noite desde pelo menos 24/11. O
+  `reenquadramento` recebia 403 da API de refresh (agendamento e modelo da service principal), o
+  notebook da Gold falhava depois de gravar e era repetido duas vezes; o modelo não teve nenhum
+  reenquadramento entre 19/11 12:57 e 01/12 18:28. Cartão de qualidade: "48 de 49".
+- Correção (ede4b4f): reenquadramento sem refresh concluído vira `warning`, sem reprovar a execução;
+  medidas de qualidade sem avisos no total e `[Avisos na última execução]`. Em dev: "49 de 49" (sem
+  aviso). Simulação por DAX sobre a carga de produção de 01/12: de "48 de 49" para "48 de 48 · 1 aviso".

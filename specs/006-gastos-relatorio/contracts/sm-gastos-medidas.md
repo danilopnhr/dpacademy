@@ -97,9 +97,10 @@ medida, não numa caixa de texto.
 | Fornecedores não consultados | Despesas | `CALCULATE(DISTINCTCOUNT(Despesas[sk_fornecedor]), Fornecedor[Situação portal] = "Não consultado")` | #,##0 |
 | Texto da fila de fornecedores | Despesas | com fila: `"A consulta de fornecedores ao Portal ainda tem <n> CNPJs na fila."`; sem fila: `"A consulta de fornecedores ao Portal está concluída."` | texto |
 | Última execução | Verificações de qualidade | `run_id` da linha com o maior `checked_at` | texto |
-| Verificações na última execução | Verificações de qualidade | linhas da última execução, exceto `verificacao` em {"contagem", "ligacao_autor"} (informativas) | #,##0 |
+| Verificações na última execução | Verificações de qualidade | linhas da última execução, exceto `verificacao` em {"contagem", "ligacao_autor"} (informativas) e status `warning` (avisos, 2026-12-01) | #,##0 |
 | Verificações aprovadas | Verificações de qualidade | idem com `status = "passed"` | #,##0 |
-| Texto da qualidade | Verificações de qualidade | `"<aprovadas> de <total>"` | texto |
+| Texto da qualidade | Verificações de qualidade | `"<aprovadas> de <total>"`, mais `" · <n> aviso(s)"` quando há avisos | texto |
+| Avisos na última execução | Verificações de qualidade | linhas da última execução com status `warning` (ex.: `reenquadramento` sem refresh concluído) | #,##0 |
 | Data da última verificação | Verificações de qualidade | maior `checked_at` | dd/mm/yyyy hh:mm |
 | Cor da qualidade | Verificações de qualidade | `#A8322A` quando `[Verificações aprovadas]` < `[Verificações na última execução]`, `#1A1A1A` nos demais (cor do número do cartão) | texto (hex) |
 

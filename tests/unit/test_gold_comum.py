@@ -144,3 +144,28 @@ def test_mascarar_cpf_em_texto(gold, texto, esperado):
         import re
 
         assert re.search(gold.CPF_SEM_MASCARA, resultado) is None
+
+
+@pytest.mark.parametrize(
+    ("problemas", "informativa", "aviso", "esperado"),
+    [
+        (0, False, False, "passed"),
+        (3, False, False, "failed"),
+        (3, True, False, "passed"),
+        (1, False, True, "warning"),
+        (0, False, True, "passed"),
+    ],
+)
+def test_resultado_status(gold, problemas, informativa, aviso, esperado):
+    r = gold._resultado("sm-gastos", "reenquadramento", problemas, 0, informativa=informativa, aviso=aviso)
+    assert r["status"] == esperado
+
+
+def test_aviso_nao_reprova(gold):
+    # Reenquadramento sem refresh concluído vira aviso: não entra em falhas(), entra em avisos().
+    resultados = [
+        gold._resultado("fat_despesas", "unicidade", 0, 10),
+        gold._resultado("sm-gastos", "reenquadramento", 1, 0, aviso=True),
+    ]
+    assert gold.falhas(resultados) == []
+    assert [r["verificacao"] for r in gold.avisos(resultados)] == ["reenquadramento"]

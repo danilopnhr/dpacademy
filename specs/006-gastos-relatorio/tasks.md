@@ -126,7 +126,7 @@ validadas pelo quickstart no Fabric (DAX pela API `executeQueries` e T-SQL no SQ
 
 **Independent Test**: quickstart §8 em produção.
 
-- [ ] T021 [US4] Trazer `dev` para `006-gastos-relatorio`, rodar `pytest tests/unit -q` e `python ci/validate_names.py workspace` (zero violações), abrir o PR para `dev` e, concluído, o PR `dev` → `main` descrevendo o que muda em cada camada; antes, trazer `main` para `dev` com `merge -s ours` se o squash do release anterior não estiver no histórico (marco 2026-11-27)
+- [X] T021 [US4] Trazer `dev` para `006-gastos-relatorio`, rodar `pytest tests/unit -q` e `python ci/validate_names.py workspace` (zero violações), abrir o PR para `dev` e, concluído, o PR `dev` → `main` descrevendo o que muda em cada camada; antes, trazer `main` para `dev` com `merge -s ours` se o squash do release anterior não estiver no histórico (marco 2026-11-27)
 - [ ] T022 [US4] Depois do `deploy-prd` verde, executar o quickstart §8.1 a §8.3: relatório em `ws-prd-dpacademy`, `definition.pbir` de prd apontando para o `sm-gastos` de prd (`getDefinition`), §2.1, §3.1 e §4.1 com os números de prd, três aberturas cronometradas por página (até 5 s); sincronizar `main` em `dev` com `merge -s ours` (marco 2026-11-28)
 - [ ] T023 [US4] Na manhã seguinte à publicação, executar o quickstart §8.4 (data dos dados = carga da noite, sem ação manual; SC-004) e registrar a validação de dev e de prd no quickstart por um PR pequeno de docs
 
@@ -153,7 +153,8 @@ original (FR-002, FR-011, FR-015, FR-020 a FR-022 alteradas ou novas; R8 e R12).
 - [X] T032 Página "Por deputado": seletor de deputado com busca e seleção única (só deputados), seletor de ano, indicadores, cota mês a mês, tipos de despesa e emendas individuais (quickstart §4a.4)
 - [X] T033 Capa com as três seções, "← Capa" e pílula da data no cabeçalho, abas da seção no rodapé, páginas de conteúdo ocultas no painel e `pagesPosition` embaixo (R12); commit pela Git integration em `dev` (ea4e15c) e lista de páginas do `test_relatorio_gastos.py` com as oito páginas
 - [X] T035 Versionar o gerador do PBIR e os scripts de publicação e conferência em `tools/relatorio/` (sem GUID fixo: ws-dev de `ci/environments.json`, itens pelo nome); conferir que o gerador reproduz `workspace/rpt-gastos-parlamentares.Report`
-- [ ] T034 Em modo de visualização no serviço, conferir a navegação (quickstart §4b): botões da capa, abas de cada seção e "← Capa" em todas as páginas; registrar no quickstart
+- [X] T036 Reenquadramento sem refresh concluído como aviso (`warning`) na Gold, sem reprovar a execução; medidas de qualidade sem avisos no total e com `[Avisos na última execução]` (research R7)
+- [X] T034 Em modo de visualização no serviço, conferir a navegação (quickstart §4b): botões da capa, abas de cada seção e "← Capa" em todas as páginas; registrar no quickstart
 
 ---
 
