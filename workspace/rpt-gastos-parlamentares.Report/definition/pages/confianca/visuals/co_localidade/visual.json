@@ -3,10 +3,10 @@
   "name": "co_localidade",
   "position": {
     "x": 32,
-    "y": 164,
+    "y": 190,
     "z": 500,
     "width": 400,
-    "height": 452,
+    "height": 426,
     "tabOrder": 500
   },
   "visual": {
@@ -86,7 +86,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14202b'"
+                      "Value": "'#1A1A1A'"
                     }
                   }
                 }
@@ -144,7 +144,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14202b'"
+                      "Value": "'#1A1A1A'"
                     }
                   }
                 }
@@ -181,7 +181,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5f9fb2'"
+                      "Value": "'#8C8C8C'"
                     }
                   }
                 }
@@ -196,7 +196,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#b84a17'"
+                      "Value": "'#B88A2E'"
                     }
                   }
                 }
@@ -306,7 +306,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#56626f'"
+                      "Value": "'#595959'"
                     }
                   }
                 }

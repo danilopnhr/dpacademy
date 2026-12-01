@@ -90,13 +90,13 @@ table Despesas
 
 	measure 'Cor de fundo do mapa de calor' =
 			VAR f = [Faixa do mapa de calor]
-			RETURN IF(NOT ISBLANK(f), SWITCH(f, 1, "#e3eef1", 2, "#c3d6dd", 3, "#8fb8c5", 4, "#5f9fb2", 5, "#2f7a90", 6, "#1b5c70"))
+			RETURN IF(NOT ISBLANK(f), SWITCH(f, 1, "#F7F0DE", 2, "#EAD49A", 3, "#DDB861", 4, "#C89B3C", 5, "#8A6514", 6, "#4D380B"))
 		displayFolder: Página Calendário
 		lineageTag: 72c1ce1b-d61f-5e9f-9788-588627406fe6
 
 	measure 'Cor da fonte do mapa de calor' =
 			VAR f = [Faixa do mapa de calor]
-			RETURN IF(NOT ISBLANK(f), IF(f >= 5, "#ffffff", "#14202b"))
+			RETURN IF(NOT ISBLANK(f), IF(f >= 5, "#FFFFFF", "#1A1A1A"))
 		displayFolder: Página Calendário
 		lineageTag: 1aabad3f-86f8-55fa-bdb1-c6d36c4ddcfb
 
@@ -115,7 +115,7 @@ table Despesas
 			VAR dez = CALCULATE([Gasto líquido], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] >= p && 'Calendário'[Ano] <= a, 'Calendário'[Nº do mês] = 12)
 			VAR jan = CALCULATE([Gasto líquido], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] >= p && 'Calendário'[Ano] <= a, 'Calendário'[Nº do mês] = 1)
 			RETURN IF(NOT ISBLANK(jan), DIVIDE(dez, jan) - 1)
-		formatString: +0%;-0%;0%
+		formatString: ▲ 0%;▼ 0%;0%
 		displayFolder: Página Calendário
 		lineageTag: 773930ae-5528-5c9a-8122-ad607af09ddd
 
@@ -133,7 +133,7 @@ table Despesas
 			VAR antes = CALCULATE([Divulgação], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = p)
 			VAR depois = CALCULATE([Divulgação], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a)
 			RETURN IF(NOT ISBLANK(antes), DIVIDE(depois, antes) - 1)
-		formatString: +0%;-0%;0%
+		formatString: ▲ 0%;▼ 0%;0%
 		displayFolder: Página Calendário
 		lineageTag: 76c9c7d3-f8c7-57bc-8baf-8b35510a3380
 
@@ -201,6 +201,328 @@ table Despesas
 			RETURN IF(n > 0, "A consulta de fornecedores ao Portal ainda tem " & FORMAT(n, "#,##0") & " CNPJs na fila.", "A consulta de fornecedores ao Portal está concluída.")
 		displayFolder: Página Confiança
 		lineageTag: e4caccbd-0880-5d1d-8e4f-0faeb1e0b64d
+
+	measure 'Último dia de mês completo' =
+			VAR a = [Ano corrente]
+			VAR m = CALCULATE(MAX(Despesas[Mês]), REMOVEFILTERS(), Despesas[Ano] = a)
+			RETURN IF(NOT ISBLANK(m), EOMONTH(DATE(a, m, 1), -1))
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Relatório
+		lineageTag: f5eba4c0-3df4-4f31-abf6-0aeeca8b5590
+
+	measure 'Periodicidade selecionada' =
+			VAR s = CALCULATETABLE(VALUES('Período'[Periodicidade]), ALLSELECTED('Período'))
+			RETURN IF(COUNTROWS(s) = 1, MAXX(s, 'Período'[Periodicidade]), "Ano")
+		displayFolder: Página Variações
+		lineageTag: ff39ad31-dabd-4e5b-b097-1e33a931c0ed
+
+	measure 'Gasto no período' =
+			VAR ini = MIN('Período'[Início])
+			VAR fim = MAX('Período'[Fim])
+			RETURN IF(HASONEVALUE('Período'[Rótulo]) && SELECTEDVALUE('Período'[Periodicidade]) = [Periodicidade selecionada] && ini <= [Data dos dados],
+			    CALCULATE([Gasto líquido], DATESBETWEEN('Calendário'[Data], ini, fim)))
+		formatString: R$ #,##0
+		displayFolder: Página Variações
+		lineageTag: 76b81646-2308-4046-a186-46aa9d2018b7
+
+	measure 'Gasto no mesmo período do ano anterior' =
+			VAR ini = MIN('Período'[Início])
+			VAR fim = MAX('Período'[Fim])
+			RETURN IF(NOT ISBLANK([Gasto no período]), CALCULATE([Gasto líquido], DATESBETWEEN('Calendário'[Data], EDATE(ini, -12), EDATE(fim, -12))))
+		formatString: R$ #,##0
+		displayFolder: Página Variações
+		lineageTag: ab686285-1493-49d0-b779-905a0b3d4606
+
+	measure 'Variação vs ano anterior' =
+			// Em branco no período ainda em andamento: não compara período parcial com período cheio.
+			VAR ant = [Gasto no mesmo período do ano anterior]
+			RETURN IF(MAX('Período'[Fim]) <= [Último dia de mês completo] && ant > 0, DIVIDE([Gasto no período] - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Variações
+		lineageTag: 9fbd7935-18d2-4a8f-a4d0-0e4e570f1164
+
+	measure 'Último período completo, variação' =
+			VAR sel = [Periodicidade selecionada]
+			VAR u = [Último dia de mês completo]
+			VAR fim = CALCULATE(MAX('Período'[Fim]), REMOVEFILTERS('Período'), 'Período'[Periodicidade] = sel, 'Período'[Fim] <= u)
+			VAR ini = CALCULATE(MIN('Período'[Início]), REMOVEFILTERS('Período'), 'Período'[Periodicidade] = sel, 'Período'[Fim] = fim)
+			VAR atual = CALCULATE([Gasto líquido], DATESBETWEEN('Calendário'[Data], ini, fim))
+			VAR ant = CALCULATE([Gasto líquido], DATESBETWEEN('Calendário'[Data], EDATE(ini, -12), EDATE(fim, -12)))
+			RETURN IF(ant > 0, DIVIDE(atual - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Variações
+		lineageTag: 51e481fa-d72b-4572-9fb8-46b192d7af28
+
+	measure 'Texto do último período completo' =
+			VAR sel = [Periodicidade selecionada]
+			VAR u = [Último dia de mês completo]
+			VAR fim = CALCULATE(MAX('Período'[Fim]), REMOVEFILTERS('Período'), 'Período'[Periodicidade] = sel, 'Período'[Fim] <= u)
+			VAR rot = CALCULATE(MAX('Período'[Rótulo]), REMOVEFILTERS('Período'), 'Período'[Periodicidade] = sel, 'Período'[Fim] = fim)
+			VAR rotAnt = CALCULATE(MAX('Período'[Rótulo]), REMOVEFILTERS('Período'), 'Período'[Periodicidade] = sel, 'Período'[Fim] = EOMONTH(fim, -12))
+			RETURN IF(NOT ISBLANK(fim), rot & " contra " & rotAnt & ", gasto líquido da cota.")
+		displayFolder: Página Variações
+		lineageTag: 9c25c9b5-c5ef-4802-84fd-4447183f7b5c
+
+	measure 'Acumulado no ano, variação' =
+			VAR u = [Último dia de mês completo]
+			VAR ini = DATE(YEAR(u), 1, 1)
+			VAR atual = CALCULATE([Gasto líquido], DATESBETWEEN('Calendário'[Data], ini, u))
+			VAR ant = CALCULATE([Gasto líquido], DATESBETWEEN('Calendário'[Data], EDATE(ini, -12), EDATE(u, -12)))
+			RETURN IF(ant > 0, DIVIDE(atual - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Variações
+		lineageTag: c4015273-edfa-41f0-bcc2-8e69159c14e9
+
+	measure 'Texto do acumulado no ano' =
+			VAR u = [Último dia de mês completo]
+			VAR intervalo = IF(MONTH(u) = 1, "jan", "jan–" & FORMAT(u, "mmm"))
+			RETURN IF(NOT ISBLANK(u), intervalo & " " & FORMAT(YEAR(u), "0") & " contra " & intervalo & " " & FORMAT(YEAR(u) - 1, "0") & ".")
+		displayFolder: Página Variações
+		lineageTag: fccc3e9b-f601-42f3-9b73-19108c409261
+
+	measure 'Variação vs mesmo mês do ano anterior' =
+			VAR ant = CALCULATE([Gasto líquido], DATEADD('Calendário'[Data], -1, YEAR))
+			RETURN IF(MAX('Calendário'[Data]) <= [Último dia de mês completo] && ant > 0, DIVIDE([Gasto líquido] - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Calendário
+		lineageTag: 3029a8c8-240b-4efe-b7f0-185973773cae
+
+	measure 'Gasto dos deputados' =
+			// Exclui as linhas de liderança, que não são gasto de um deputado.
+			CALCULATE([Gasto líquido], Deputado[Tipo membro] = "Deputado")
+		formatString: R$ #,##0
+		displayFolder: Página Quem gasta
+		lineageTag: 08b4b1e2-2f98-4a46-b15f-7a49c79a89cb
+
+	measure 'Ano selecionado' = IF(HASONEVALUE('Calendário'[Ano]), VALUES('Calendário'[Ano]), [Último ano completo])
+		formatString: 0
+		displayFolder: Página Quem gasta
+		lineageTag: 8fc1d225-c0b4-4647-b807-ebc9dfdb6955
+
+	measure 'Texto do ano selecionado' =
+			VAR a = [Ano selecionado]
+			RETURN IF(NOT ISBLANK(a), "Ano " & FORMAT(a, "0") & IF(a = [Ano corrente], ", parcial", ""))
+		displayFolder: Página Quem gasta
+		lineageTag: 246bf734-b833-4db0-bc6d-6a266671cb30
+
+	measure 'Variação do gasto no ano' =
+			VAR u = [Último dia de mês completo]
+			VAR ini = MIN('Calendário'[Data])
+			VAR fim = MIN(MAX('Calendário'[Data]), u)
+			VAR atual = CALCULATE([Gasto dos deputados], DATESBETWEEN('Calendário'[Data], ini, fim))
+			VAR ant = CALCULATE([Gasto dos deputados], DATESBETWEEN('Calendário'[Data], EDATE(ini, -12), EDATE(fim, -12)))
+			RETURN IF(ant > 0 && fim >= ini, DIVIDE(atual - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Quem gasta
+		lineageTag: 8129a742-a78b-4282-9b25-121563ab38e7
+
+	measure 'Variação do gasto médio por deputado' =
+			VAR u = [Último dia de mês completo]
+			VAR ini = MIN('Calendário'[Data])
+			VAR fim = MIN(MAX('Calendário'[Data]), u)
+			VAR atual = CALCULATE([Gasto médio por deputado], DATESBETWEEN('Calendário'[Data], ini, fim))
+			VAR ant = CALCULATE([Gasto médio por deputado], DATESBETWEEN('Calendário'[Data], EDATE(ini, -12), EDATE(fim, -12)))
+			RETURN IF(ant > 0 && fim >= ini, DIVIDE(atual - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Quem gasta
+		lineageTag: e470cd42-f477-461b-8387-66c3b6c28268
+
+	measure 'Texto da comparação anual' =
+			// Ano parcial compara o mesmo intervalo (jan até o último mês completo) do ano anterior.
+			VAR a = [Ano selecionado]
+			VAR u = [Último dia de mês completo]
+			RETURN IF(NOT ISBLANK(a), IF(a = YEAR(u) && MONTH(u) < 12, "jan–" & FORMAT(u, "mmm") & ", contra o mesmo intervalo de " & FORMAT(a - 1, "0"), "contra " & FORMAT(a - 1, "0")))
+		displayFolder: Página Quem gasta
+		lineageTag: 1ca47543-c48d-4e09-816b-35d2190228d0
+
+	measure 'Texto da variação do gasto no ano' =
+			VAR v = [Variação do gasto no ano]
+			RETURN IF(NOT ISBLANK(v), FORMAT(v, "▲ 0%;▼ 0%;0%") & " " & [Texto da comparação anual])
+		displayFolder: Página Quem gasta
+		lineageTag: fc3b5a1c-ae32-4fbf-b391-3c108b5f9137
+
+	measure 'Texto da variação do gasto médio' =
+			VAR v = [Variação do gasto médio por deputado]
+			RETURN IF(NOT ISBLANK(v), FORMAT(v, "▲ 0%;▼ 0%;0%") & " " & [Texto da comparação anual])
+		displayFolder: Página Quem gasta
+		lineageTag: 85b66e4c-d943-4b4f-a1d8-caba082b5347
+
+	measure 'Texto dos deputados com despesa' = IF(NOT ISBLANK([Deputados com despesa]), "Inclui suplentes que exerceram mandato no ano.")
+		displayFolder: Página Quem gasta
+		lineageTag: 338c446b-52d9-4f96-be2e-156dcdb2a6a2
+
+	measure 'Participação do maior tipo de despesa' =
+			VAR t = TOPN(1, VALUES('Tipo de despesa'[Tipo despesa]), [Gasto dos deputados], DESC)
+			RETURN DIVIDE(SUMX(t, [Gasto dos deputados]), CALCULATE([Gasto dos deputados], REMOVEFILTERS('Tipo de despesa')))
+		formatString: 0%
+		displayFolder: Página Quem gasta
+		lineageTag: a8bf338a-58ea-42da-938e-3b812ededed5
+
+	measure 'Maior tipo de despesa' =
+			VAR n = MAXX(TOPN(1, VALUES('Tipo de despesa'[Tipo despesa]), [Gasto dos deputados], DESC), 'Tipo de despesa'[Tipo despesa])
+			VAR t = IF(RIGHT(n, 1) = ".", LEFT(n, LEN(n) - 1), n)
+			RETURN IF(NOT ISBLANK(n), UPPER(LEFT(t, 1)) & LOWER(MID(t, 2, 200)))
+		displayFolder: Página Quem gasta
+		lineageTag: 1fc7cd41-9126-499e-8fef-4d3b40198f79
+
+	measure 'Gasto, top 10 partidos' =
+			VAR v = [Gasto dos deputados]
+			RETURN IF(ISINSCOPE(Partido[Partido]) && v > 0 && RANKX(ALLSELECTED(Partido[Partido]), [Gasto dos deputados], , DESC) <= 10, v)
+		formatString: R$ #,##0
+		displayFolder: Página Quem gasta
+		lineageTag: 34778669-70d9-496b-a35f-d04a83fc8b9c
+
+	measure 'Gasto por deputado, top 10 partidos' =
+			// Só partidos com dez deputados ou mais: bancadas pequenas, com suplentes de poucos meses, distorcem a média.
+			VAR ok = [Deputados com despesa] >= 10
+			VAR r = RANKX(FILTER(ALLSELECTED(Partido[Partido]), [Deputados com despesa] >= 10), [Gasto médio por deputado], , DESC)
+			RETURN IF(ISINSCOPE(Partido[Partido]) && ok && r <= 10, [Gasto médio por deputado])
+		formatString: R$ #,##0
+		displayFolder: Página Quem gasta
+		lineageTag: b80ac876-ca42-40b3-ae7b-3f479c2874ec
+
+	measure 'Gasto por deputado, top 10 UFs' =
+			VAR v = [Gasto médio por deputado]
+			RETURN IF(ISINSCOPE(UF[Nome UF]) && v > 0 && RANKX(ALLSELECTED(UF[Nome UF]), [Gasto médio por deputado], , DESC) <= 10, v)
+		formatString: R$ #,##0
+		displayFolder: Página Quem gasta
+		lineageTag: 01477e9c-3353-47da-a9e4-faed4372420d
+
+	measure 'Título dos rankings' =
+			VAR p = MAXX(TOPN(1, VALUES(Partido[Partido]), [Gasto dos deputados], DESC), Partido[Partido])
+			VAR b = MAXX(TOPN(1, VALUES(Partido[Partido]), [Deputados com despesa], DESC), Partido[Partido])
+			RETURN IF(NOT ISBLANK(p), "Em " & FORMAT([Ano selecionado], "0") & ", o " & p & " liderou o gasto da cota" & IF(p = b, " porque tem a maior bancada", ""))
+		displayFolder: Página Quem gasta
+		lineageTag: 2b360e16-04ce-4ebb-9828-1f944c499da6
+
+	measure 'Subtítulo dos rankings' =
+			VAR tp = FILTER(VALUES(Partido[Partido]), [Deputados com despesa] >= 10)
+			VAR tu = FILTER(VALUES(UF[UF]), [Deputados com despesa] > 0)
+			RETURN IF(COUNTROWS(tp) > 0,
+			    "Por deputado, o gasto vai de R$ " & FORMAT(MINX(tp, [Gasto médio por deputado]) / 1000, "#,##0") & " mil a R$ " & FORMAT(MAXX(tp, [Gasto médio por deputado]) / 1000, "#,##0")
+			    & " mil nos partidos com dez deputados ou mais e de R$ " & FORMAT(MINX(tu, [Gasto médio por deputado]) / 1000, "#,##0") & " mil a R$ " & FORMAT(MAXX(tu, [Gasto médio por deputado]) / 1000, "#,##0") & " mil entre as UFs.")
+		displayFolder: Página Quem gasta
+		lineageTag: bcc6cf90-c555-4fb8-8c3a-bb5f81c45195
+
+	measure 'Cor da variação do último período' =
+			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
+			VAR v = [Último período completo, variação]
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+		displayFolder: Relatório
+		lineageTag: 6ceba16c-7c51-4ec0-9f4a-d48bdb9f003a
+
+	measure 'Cor da variação do acumulado' =
+			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
+			VAR v = [Acumulado no ano, variação]
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+		displayFolder: Relatório
+		lineageTag: aaffb948-744a-4e33-8242-4cc2124caac0
+
+	measure 'Cor da variação do gasto no ano' =
+			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
+			VAR v = [Variação do gasto no ano]
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+		displayFolder: Relatório
+		lineageTag: fa3586dc-156c-46f1-ba0c-0621941c49bb
+
+	measure 'Cor da variação do gasto médio' =
+			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
+			VAR v = [Variação do gasto médio por deputado]
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+		displayFolder: Relatório
+		lineageTag: 35ead460-11cb-4bbb-ad24-685876097bb7
+
+	measure 'Cor do crescimento da divulgação' =
+			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
+			VAR v = [Crescimento da divulgação]
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+		displayFolder: Relatório
+		lineageTag: e15e0668-cc02-4bc7-8946-68877c8a066e
+
+	measure 'Participação no gasto, top 10 tipos' =
+			VAR v = [Gasto dos deputados]
+			VAR total = CALCULATE([Gasto dos deputados], REMOVEFILTERS('Tipo de despesa'))
+			RETURN IF(ISINSCOPE('Tipo de despesa'[Tipo despesa]) && v > 0 && RANKX(ALLSELECTED('Tipo de despesa'[Tipo despesa]), [Gasto dos deputados], , DESC) <= 10, DIVIDE(v, total))
+		formatString: 0.0%
+		displayFolder: Página Para onde vai
+		lineageTag: ce968941-2507-4352-a759-c7dd3c4dfcaa
+
+	measure 'Título de para onde vai' =
+			VAR a = [Ano selecionado]
+			RETURN IF(NOT ISBLANK([Maior tipo de despesa]), "Em " & FORMAT(a, "0") & ", " & LOWER([Maior tipo de despesa]) & " levou " & FORMAT([Participação do maior tipo de despesa], "0%") & " da cota")
+		displayFolder: Página Para onde vai
+		lineageTag: ca338712-3e3c-473f-834e-a8f8fb51846d
+
+	/// Nome parlamentar quando um único deputado está filtrado; vazio caso contrário.
+	measure 'Deputado selecionado' = IF(HASONEVALUE(Deputado[sk_deputado]), VALUES(Deputado[Nome parlamentar]))
+		displayFolder: Página Por deputado
+
+	/// Partido e UF atuais e situação no cadastro, ex.: MDB · AP · Em exercício.
+	measure 'Perfil do deputado' =
+			VAR s = SELECTEDVALUE(Deputado[Situação])
+			RETURN IF(HASONEVALUE(Deputado[sk_deputado]),
+			    SELECTEDVALUE(Deputado[Sigla partido atual]) & " · " & SELECTEDVALUE(Deputado[Sigla UF atual])
+			        & IF(NOT ISBLANK(s), " · " & IF(s = "Exercício", "Em exercício", s)))
+		displayFolder: Página Por deputado
+
+	/// Primeira letra do primeiro e do último nome, para o selo do perfil.
+	measure 'Iniciais do deputado' =
+			VAR n = TRIM([Deputado selecionado])
+			VAR k = LEN(n) - LEN(SUBSTITUTE(n, " ", ""))
+			VAR p = IF(k > 0, FIND("§", SUBSTITUTE(n, " ", "§", k)), 0)
+			RETURN IF(NOT ISBLANK(n), UPPER(LEFT(n, 1) & IF(p > 0, MID(n, p + 1, 1))))
+		displayFolder: Página Por deputado
+
+	/// Gasto líquido do ano filtrado; nome próprio para a legenda do gráfico mês a mês.
+	measure 'Gasto da cota no ano' = [Gasto dos deputados]
+		formatString: R$ #,##0
+		displayFolder: Página Por deputado
+
+	/// Mesmo período, um ano antes, para comparar mês a mês.
+	measure 'Gasto da cota no ano anterior' = CALCULATE([Gasto dos deputados], SAMEPERIODLASTYEAR('Calendário'[Data]))
+		formatString: R$ #,##0
+		displayFolder: Página Por deputado
+
+	/// Gasto médio por deputado no período, ignorando o deputado escolhido.
+	measure 'Média dos deputados no ano' = CALCULATE([Gasto médio por deputado], REMOVEFILTERS(Deputado))
+		formatString: R$ #,##0
+		displayFolder: Página Por deputado
+
+	/// Quanto o deputado escolhido gastou acima ou abaixo da média.
+	measure 'Gasto contra a média' =
+			VAR g = [Gasto dos deputados]
+			VAR m = [Média dos deputados no ano]
+			RETURN IF(HASONEVALUE(Deputado[sk_deputado]) && m > 0 && NOT ISBLANK(g), DIVIDE(g, m) - 1)
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Por deputado
+
+	measure 'Texto da média dos deputados' =
+			VAR m = [Média dos deputados no ano]
+			RETURN IF(NOT ISBLANK(m), "Média de " & FORMAT([Ano selecionado], "0") & ": R$ " & FORMAT(m / 1000, "#,##0") & " mil")
+		displayFolder: Página Por deputado
+
+	/// Participação de cada tipo de despesa no gasto do recorte.
+	measure '% do gasto do deputado por tipo' = DIVIDE([Gasto dos deputados], CALCULATE([Gasto dos deputados], REMOVEFILTERS('Tipo de despesa')))
+		formatString: 0.0%
+		displayFolder: Página Por deputado
+
+	/// Título dinâmico da página: nome escolhido, gasto do ano e comparação com a média.
+	measure 'Título do deputado' =
+			VAR n = [Deputado selecionado]
+			VAR a = [Ano selecionado]
+			VAR u = [Último dia de mês completo]
+			VAR g = [Gasto dos deputados]
+			VAR v = [Gasto contra a média]
+			VAR quando = "Em " & FORMAT(a, "0") & IF(a = YEAR(u) && MONTH(u) < 12, ", até " & FORMAT(u, "mmm"), "")
+			VAR valor = IF(g >= 1000000, FORMAT(g / 1000000, "#,##0.0") & " mi", FORMAT(g / 1000, "#,##0.0") & " mil")
+			VAR comp = SWITCH(TRUE(), ISBLANK(v), "", ABS(v) < 0.005, ", na média dos deputados",
+			    ", " & FORMAT(ABS(v), "0%") & IF(v > 0, " acima", " abaixo") & " da média dos deputados")
+			RETURN SWITCH(TRUE(),
+			    ISBLANK(n), "Escolha um deputado para ver o gasto da cota e as emendas individuais",
+			    ISBLANK(g), quando & ", " & n & " não tem gasto da cota registrado",
+			    quando & ", " & n & " gastou R$ " & valor & " da cota" & comp)
+		displayFolder: Página Por deputado
 
 	column chave_despesa
 		dataType: string

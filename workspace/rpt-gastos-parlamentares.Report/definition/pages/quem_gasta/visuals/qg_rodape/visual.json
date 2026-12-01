@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "qg_rodape",
+  "position": {
+    "x": 334,
+    "y": 686,
+    "z": 9900,
+    "width": 914,
+    "height": 30,
+    "tabOrder": 9900
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "sm-gastos · Despesas × Partido × UF × Tipo de despesa (deputados, sem lideranças) · relatório rpt-gastos-parlamentares",
+                    "textStyle": {
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontSize": "7pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'sm-gastos · Despesas × Partido × UF × Tipo de despesa (deputados, sem lideranças) · relatório rpt-gastos-parlamentares'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

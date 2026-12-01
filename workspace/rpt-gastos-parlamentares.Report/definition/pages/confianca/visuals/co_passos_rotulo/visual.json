@@ -3,7 +3,7 @@
   "name": "co_passos_rotulo",
   "position": {
     "x": 864,
-    "y": 508,
+    "y": 518,
     "z": 1300,
     "width": 372,
     "height": 22,
@@ -21,9 +21,9 @@
                   {
                     "value": "PRÓXIMOS PASSOS DO PIPELINE",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#56626f"
+                      "color": "#595959"
                     }
                   }
                 ]

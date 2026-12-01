@@ -3,7 +3,7 @@
   "name": "em_apoio2_rotulo",
   "position": {
     "x": 864,
-    "y": 324,
+    "y": 346,
     "z": 1100,
     "width": 372,
     "height": 22,
@@ -21,9 +21,9 @@
                   {
                     "value": "EMENDAS INDIVIDUAIS POR R$ 1 DE COTA",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#56626f"
+                      "color": "#595959"
                     }
                   }
                 ]

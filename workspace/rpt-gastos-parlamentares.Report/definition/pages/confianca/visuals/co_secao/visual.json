@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "co_secao",
   "position": {
-    "x": 32,
-    "y": 16,
-    "z": 100,
-    "width": 700,
-    "height": 28,
-    "tabOrder": 100
+    "x": 208,
+    "y": 11,
+    "z": 200,
+    "width": 740,
+    "height": 50,
+    "tabOrder": 200
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "RELATÓRIO GASTOS · CONFIANÇA NO DADO",
+                    "value": "RELATÓRIO GASTOS PARLAMENTARES",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#56626f"
+                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+                      "fontSize": "8pt",
+                      "color": "#8A6514"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Confiança no dado",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "17pt",
+                      "color": "#1A1A1A"
                     }
                   }
                 ]
@@ -40,7 +52,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'RELATÓRIO GASTOS · CONFIANÇA NO DADO'"
+                  "Value": "'RELATÓRIO GASTOS PARLAMENTARES Confiança no dado'"
                 }
               }
             }

@@ -31,7 +31,7 @@ table Emendas
 			VAR antes = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = 2022)
 			VAR depois = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = 2023)
 			RETURN IF(NOT ISBLANK(antes), DIVIDE(depois, antes) - 1)
-		formatString: +0%;-0%;0%
+		formatString: ▲ 0%;▼ 0%;0%
 		displayFolder: Página Emendas
 		lineageTag: 28fbc20a-aa26-5bc9-bafa-52b4a850ad70
 
@@ -96,6 +96,118 @@ table Emendas
 			RETURN IF(NOT ISBLANK(p), FORMAT(p, "0%") & " das emendas estão sem endereço")
 		displayFolder: Página Confiança
 		lineageTag: fe5e1899-ddb7-5fc0-bd35-645204a7ccaa
+
+	measure 'Emendas pago, variação vs ano anterior' =
+			// Emendas são anuais (ligadas ao 1º de janeiro); em branco no ano corrente, que é parcial.
+			VAR ant = CALCULATE([Emendas pago], DATEADD('Calendário'[Data], -1, YEAR))
+			RETURN IF(MAX('Calendário'[Data]) <= [Último dia de mês completo] && ant > 0, DIVIDE([Emendas pago] - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Emendas
+		lineageTag: c4372a10-d4bf-46de-813e-290bf3e56499
+
+	measure 'Cor da variação das individuais' =
+			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
+			VAR v = [Individuais 2022 para 2023]
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+		displayFolder: Relatório
+		lineageTag: 8c0ed95d-d06a-4da0-8165-4efda3e51d0c
+
+	measure 'Emendas individuais ligadas' = CALCULATE([Emendas individuais pago], 'Autor da emenda'[Ligado a deputado] = TRUE())
+		formatString: R$ #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 1dd98e02-05fe-40a6-8ddc-5f55f53f5df4
+
+	measure 'Autores de emenda individual' = CALCULATE(DISTINCTCOUNT(Emendas[sk_deputado]), 'Tipo de emenda'[Grupo emenda] = "Individual", 'Autor da emenda'[Ligado a deputado] = TRUE())
+		formatString: #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 22b2b683-ff19-4401-9bfc-55faa8b3b644
+
+	measure 'Emendas individuais por autor' = DIVIDE([Emendas individuais ligadas], [Autores de emenda individual])
+		formatString: R$ #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 7b11fc33-90aa-4959-9edd-3d0972a6af1a
+
+	measure 'Emendas individuais, top 10 partidos' =
+			VAR v = [Emendas individuais ligadas]
+			RETURN IF(ISINSCOPE(Deputado[Sigla partido atual]) && v > 0 && RANKX(ALLSELECTED(Deputado[Sigla partido atual]), [Emendas individuais ligadas], , DESC) <= 10, v)
+		formatString: R$ #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 8c728c7d-5461-428b-8b86-ac17ec3f092c
+
+	measure 'Emendas por autor, partidos com dez autores' =
+			// Todos os partidos com dez autores ou mais (inclui a ponta de baixo, que o top 10 esconderia).
+			IF(ISINSCOPE(Deputado[Sigla partido atual]) && [Autores de emenda individual] >= 10, [Emendas individuais por autor])
+		formatString: R$ #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 6350682d-89e8-41e6-8da2-aa91d739a441
+
+	measure 'Subtítulo de para onde vai' =
+			VAR t = FILTER(VALUES(Deputado[Sigla partido atual]), [Autores de emenda individual] >= 10)
+			VAR mn = MINX(t, [Emendas individuais por autor])
+			VAR mx = MAXX(t, [Emendas individuais por autor])
+			VAR mi = (FORMAT(mn / 1e6, "#,##0.0"))
+			RETURN SWITCH(TRUE(),
+			    COUNTROWS(t) = 1, "Nas emendas individuais, o valor pago por deputado do " & MAXX(t, Deputado[Sigla partido atual]) & " foi de R$ " & mi & " mi.",
+			    COUNTROWS(t) > 1, "Nas emendas individuais, o valor pago por deputado vai de R$ " & mi & " mi a R$ " & FORMAT(mx / 1e6, "#,##0.0") & " mi entre os partidos com dez autores ou mais.",
+			    "Nas emendas individuais, nenhum partido da seleção tem dez autores ou mais.")
+		displayFolder: Página Para onde vai
+		lineageTag: 32690bf3-a8c6-46bb-96f7-80a4d7603a92
+
+	measure 'Texto da cobertura das emendas' =
+			// Cobertura de todas as individuais do ano, sem os filtros de partido e UF do deputado.
+			VAR c = CALCULATE([% pago ligado a deputado], REMOVEFILTERS(Deputado))
+			RETURN IF(NOT ISBLANK(c), "Partido atual do autor no cadastro da Câmara. " & FORMAT(c, "0%") & " do valor pago em emendas individuais no ano está ligado a um deputado; o restante fica fora destes rankings.")
+		displayFolder: Página Para onde vai
+		lineageTag: 7baecd77-7c02-4e60-af3b-aea8f6d5c79e
+
+	/// Linhas de emenda individual (emenda e ano) no recorte.
+	measure 'Emendas individuais, quantidade' = CALCULATE([Quantidade de emendas], 'Tipo de emenda'[Grupo emenda] = "Individual")
+		formatString: #,##0
+		displayFolder: Página Por deputado
+
+	/// Valor pago no ano contra o ano anterior; vazio no ano corrente, que ainda está parcial.
+	measure 'Variação das emendas individuais' =
+			VAR a = [Ano selecionado]
+			VAR atual = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a)
+			VAR ant = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a - 1)
+			RETURN IF(ant > 0 && a <> [Ano corrente], DIVIDE(atual - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Por deputado
+
+	measure 'Texto das emendas do deputado' =
+			VAR q = [Emendas individuais, quantidade]
+			VAR v = [Variação das emendas individuais]
+			RETURN IF(NOT ISBLANK(q), FORMAT(q, "#,##0") & IF(q = 1, " emenda", " emendas")
+			    & IF(NOT ISBLANK(v), " · " & FORMAT(v, "▲ 0%;▼ 0%;0%") & " contra " & FORMAT([Ano selecionado] - 1, "0")),
+			    "Nenhuma emenda individual ligada no ano")
+		displayFolder: Página Por deputado
+
+	/// Formatação condicional: verde quando sobe, vermelho quando cai.
+	measure 'Cor da variação das emendas' =
+			VAR v = [Variação das emendas individuais]
+			RETURN SWITCH(TRUE(), ISBLANK(v), "#595959", v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+		displayFolder: Página Por deputado
+
+	/// Participação de cada função ou localidade no valor pago em emendas individuais.
+	measure '% das emendas individuais' =
+			VAR v = [Emendas individuais pago]
+			RETURN IF(v > 0, DIVIDE(v, CALCULATE([Emendas individuais pago], REMOVEFILTERS('Função'), REMOVEFILTERS(Localidade))))
+		formatString: 0%
+		displayFolder: Página Por deputado
+
+	/// Subtítulo dinâmico: maior tipo de despesa da cota e resumo das emendas individuais.
+	measure 'Subtítulo do deputado' =
+			VAR tipo = [Maior tipo de despesa]
+			VAR pt = [Participação do maior tipo de despesa]
+			VAR em = [Emendas individuais pago]
+			VAR f = MAXX(TOPN(1, VALUES('Função'[Função]), [Emendas individuais pago], DESC), 'Função'[Função])
+			VAR pf = DIVIDE(CALCULATE([Emendas individuais pago], 'Função'[Função] = f), em)
+			VAR cota = IF(NOT ISBLANK(tipo), "O maior tipo de despesa foi " & LOWER(LEFT(tipo, 1)) & MID(tipo, 2, 200) & " (" & FORMAT(pt, "0%") & ").")
+			VAR emendas = IF(em > 0,
+			    " Em emendas individuais, foram R$ " & FORMAT(em / 1000000, "#,##0.0") & " mi pagos no ano, " & FORMAT(pf, "0%") & " para " & f & ".",
+			    " Não há emenda individual paga ligada a este deputado no ano.")
+			RETURN IF(HASONEVALUE(Deputado[sk_deputado]), TRIM(cota & emendas))
+		displayFolder: Página Por deputado
 
 	column chave_emenda
 		dataType: string

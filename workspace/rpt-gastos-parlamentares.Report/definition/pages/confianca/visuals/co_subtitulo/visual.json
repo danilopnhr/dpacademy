@@ -3,10 +3,10 @@
   "name": "co_subtitulo",
   "position": {
     "x": 32,
-    "y": 112,
+    "y": 118,
     "z": 400,
-    "width": 900,
-    "height": 46,
+    "width": 1216,
+    "height": 40,
     "tabOrder": 400
   },
   "visual": {
@@ -21,9 +21,9 @@
                   {
                     "value": "O valor pago está lá, mas a localidade vem como Múltiplo. Esta página mostra o que o modelo responde e o que ainda não responde.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "12pt",
-                      "color": "#56626f"
+                      "color": "#595959"
                     }
                   }
                 ]

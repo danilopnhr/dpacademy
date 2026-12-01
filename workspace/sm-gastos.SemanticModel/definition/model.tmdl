@@ -21,6 +21,7 @@ ref table 'Tipo de emenda'
 ref table Função
 ref table Localidade
 ref table 'Verificações de qualidade'
+ref table Período
 
 ref cultureInfo pt-BR
 

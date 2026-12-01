@@ -3,7 +3,7 @@
   "name": "co_qualidade_numero",
   "position": {
     "x": 864,
-    "y": 196,
+    "y": 222,
     "z": 800,
     "width": 372,
     "height": 50,
@@ -63,7 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''DIN'', ''Segoe UI'', helvetica, arial, sans-serif'"
+                  "Value": "'''Montserrat SemiBold'', ''Segoe UI Semibold'', helvetica, arial, sans-serif'"
                 }
               }
             }

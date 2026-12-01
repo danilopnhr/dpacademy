@@ -3,6 +3,29 @@
   "name": "emendas",
   "displayName": "Emendas",
   "displayOption": "FitToPage",
+  "visibility": "HiddenInViewMode",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "em_filtro_0",
+      "target": "em_apoio2_numero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "em_filtro_0",
+      "target": "em_apoio2_texto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "em_filtro_0",
+      "target": "em_apoio3_numero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "em_filtro_0",
+      "target": "em_apoio3_texto",
+      "type": "NoFilter"
+    }
+  ]
 }

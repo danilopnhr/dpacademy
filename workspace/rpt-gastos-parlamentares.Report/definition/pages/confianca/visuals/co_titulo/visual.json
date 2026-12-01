@@ -3,10 +3,10 @@
   "name": "co_titulo",
   "position": {
     "x": 32,
-    "y": 44,
+    "y": 72,
     "z": 300,
     "width": 1216,
-    "height": 60,
+    "height": 38,
     "tabOrder": 300
   },
   "visual": {
@@ -127,7 +127,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14202b'"
+                      "Value": "'#1A1A1A'"
                     }
                   }
                 }
@@ -136,14 +136,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "34D"
+                  "Value": "17D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''DIN'', ''Segoe UI'', helvetica, arial, sans-serif'"
+                  "Value": "'Georgia'"
                 }
               }
             },
@@ -166,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#f4f6f8'"
+                      "Value": "'#F5F5F5'"
                     }
                   }
                 }

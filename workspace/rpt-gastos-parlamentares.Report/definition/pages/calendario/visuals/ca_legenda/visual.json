@@ -21,33 +21,33 @@
                   {
                     "value": "●  ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#14202b"
+                      "color": "#1A1A1A"
                     }
                   },
                   {
                     "value": "Jun–set 2022: período eleitoral",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#56626f"
+                      "color": "#595959"
                     }
                   },
                   {
                     "value": "        ■  ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#14202b"
+                      "color": "#1A1A1A"
                     }
                   },
                   {
                     "value": "Abr–jun 2020: pandemia",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#56626f"
+                      "color": "#595959"
                     }
                   }
                 ]
