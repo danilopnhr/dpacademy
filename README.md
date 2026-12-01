@@ -1,7 +1,7 @@
 # dpacademy
 
-Case de engenharia de dados de ponta a ponta no Microsoft Fabric, da ingestão à camada Gold, com
-versionamento no GitHub e CI/CD com GitHub Actions.
+Case de engenharia de dados de ponta a ponta no Microsoft Fabric, da ingestão ao relatório Power BI,
+com versionamento no GitHub e CI/CD com GitHub Actions.
 
 ## Fontes de dados
 
@@ -23,13 +23,14 @@ fornecedores e quanto destina em emendas. As fontes só se cruzam na Gold.
 | Silver | Tipagem, nomes em português, deduplicação por chave e carga incremental (`MERGE`), com verificações de qualidade registradas em `ctl_quality_checks`; despesas só pelo arquivo anual ([ADR-004](docs/adr-004-silver-despesas-arquivo-e-chave-hash.md)) | `silver_camara` (`legislaturas`, `partidos`, `deputados`, `despesas`): `nb-util-010-silver-camara-comum`, `nb-full-020-silver-camara-cadastros`, `nb-incr-030-silver-camara-despesas`. `silver_transparencia` (`emendas`, `pessoa_juridica`): `nb-util-010-silver-transparencia-comum`, `nb-incr-020-silver-transparencia-emendas`, `nb-incr-030-silver-transparencia-fornecedores` |
 | Orquestração | Rotina diária às 04:00, só em produção: Bronze da Câmara, Bronze do Portal, Silver das duas fontes e Gold, em sequência | `pl-010-orq-gastos-diario` (os pipelines por fonte ficam sem agenda, para disparo manual) |
 | Gold | Star schema do case, reconstruído a cada noite com verificações antes de gravar (unicidade, obrigatórias, integridade, conciliação com a Silver, privacidade); CPF de fornecedor mascarado ([ADR-005](docs/adr-005-gold-reconstruida-e-direct-lake.md)) | `gold_gastos`: `fat_despesas` (uma linha por despesa), `fat_emendas` (uma linha por emenda, tipo e localidade) e as dimensões `dim_data`, `dim_deputado`, `dim_partido`, `dim_uf`, `dim_tipo_despesa`, `dim_fornecedor`, `dim_autor_emenda`, `dim_tipo_emenda`, `dim_funcao`, `dim_localidade`; `nb-util-010-gold-gastos-comum`, `nb-full-020-gold-gastos-modelo` |
-| Consumo | Modelo semântico Direct Lake sobre o SQL endpoint da Gold, com medidas de cota e emendas e o deputado comum aos dois fatos; relatório na próxima feature | `sm-gastos` (relatório: `rpt-gastos-parlamentares`) |
+| Consumo | Modelo semântico Direct Lake sobre o SQL endpoint da Gold, com medidas de cota, emendas e qualidade e o deputado comum aos dois fatos. Relatório com identidade DataPin, cujo título de cada página é a conclusão e cujos números vêm todos de medidas. Uma capa leva a três seções, com navegação por botões: visão geral ("Emendas", o dinheiro mudou de rótulo depois do fim das emendas de relator; "Calendário", dezembro, eleição e pandemia no gasto da cota; "Variações", cada período contra o mesmo período do ano anterior; "Confiança no dado", localidade e fornecedores ainda sem resposta, e as verificações da última carga), por partido ("Quem gasta" e "Para onde vai") e por deputado ([ADR-006](docs/adr-006-relatorio-pbir-titulo-conclusao.md)) | `sm-gastos`, `rpt-gastos-parlamentares` |
 
 Bronze e Silver são organizadas por fonte e compartilhadas entre os cases. Cada case tem a sua
 Gold, o seu modelo semântico e os seus relatórios. Especificações: ingestão em
 [specs/003-gastos-bronze-ingestion](specs/003-gastos-bronze-ingestion/spec.md), Silver em
-[specs/004-gastos-silver](specs/004-gastos-silver/spec.md) e Gold e modelo semântico em
-[specs/005-gastos-gold](specs/005-gastos-gold/spec.md).
+[specs/004-gastos-silver](specs/004-gastos-silver/spec.md), Gold e modelo semântico em
+[specs/005-gastos-gold](specs/005-gastos-gold/spec.md) e relatório em
+[specs/006-gastos-relatorio](specs/006-gastos-relatorio/spec.md).
 
 ## Ambientes e branches
 

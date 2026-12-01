@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ca_legenda",
+  "position": {
+    "x": 32,
+    "y": 620,
+    "z": 800,
+    "width": 800,
+    "height": 22,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontSize": "9pt",
+                      "color": "#1A1A1A"
+                    }
+                  },
+                  {
+                    "value": "Jun–set 2022: período eleitoral",
+                    "textStyle": {
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontSize": "9pt",
+                      "color": "#595959"
+                    }
+                  },
+                  {
+                    "value": "        ■  ",
+                    "textStyle": {
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontSize": "9pt",
+                      "color": "#1A1A1A"
+                    }
+                  },
+                  {
+                    "value": "Abr–jun 2020: pandemia",
+                    "textStyle": {
+                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontSize": "9pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'●   Jun–set 2022: período eleitoral         ■   Abr–jun 2020: pandemia'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -72,6 +72,11 @@ Emendas só têm sentido no nível de Ano (descrição da tabela Emendas avisa).
 
 Sem colunas calculadas nem tabelas calculadas (Direct Lake). Sem segurança em nível de linha.
 
+A feature 006 acrescentou ao modelo a tabela "Verificações de qualidade", a ordenação de
+`'Calendário'[Mês abreviado]` por `[Nº do mês]` e as medidas do relatório, sem mudar nada acima:
+ver [contracts/sm-gastos-medidas.md da 006](../../006-gastos-relatorio/contracts/sm-gastos-medidas.md).
+A lista completa de medidas do modelo é a soma das duas.
+
 ## Ambiente
 
 - `expressions.tmdl`: `DatabaseQuery` = `Sql.Database("<servidor SQL>", "<id do SQL endpoint>")`
