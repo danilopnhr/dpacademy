@@ -22,7 +22,7 @@ TMDL em `workspace/sm-gastos.SemanticModel`); nenhuma coluna de deputado ou forn
 
 | Campo | Valor |
 |---|---|
-| `name` | `smGastos` |
+| `name` | `smgastos` (normalizado pela CLI) |
 | `type` | `fabric-semanticmodel` |
 | `config.workspaceId` / `config.itemId` | ws-dev / `sm-gastos` de dev |
 | `operations` | `executeQuery` |

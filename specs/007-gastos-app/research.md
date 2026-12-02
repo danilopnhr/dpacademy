@@ -30,8 +30,13 @@ tema, estados de carregamento e uma validação com Playwright, que cobrem as tr
 `executeQueries` (não é Fabric App, perde o ponto da comparação); Power BI embedded (outra
 tecnologia, com licenciamento próprio).
 
-**Pontos que a documentação não responde** e que a tarefa de viabilidade (T002) resolve antes de
-qualquer página: framework e biblioteca de gráficos do `dataapp`; quais itens filhos o `rayfin up`
+**Resultado da viabilidade (2026-12-02, quickstart Registro)**: o app foi criado, publicado no
+ws-dev e consultou o modelo. O `dataapp` é React 19 + Vite + Tailwind 4, com os visuais da
+Microsoft (`@microsoft/fabric-visuals`, `fabric-slicers`, `fabric-datagrid`,
+`fabric-interaction-manager`). O `rayfin up` cria o item `AppBackend` e uma User Data Function
+para o conector; banco e storage ficam desligados. O `AppBackend` aparece na Git integration.
+
+**Pontos que a documentação não respondia** (resolvidos acima pela tarefa de viabilidade, T002): framework e biblioteca de gráficos do `dataapp`; quais itens filhos o `rayfin up`
 cria (a página de preço cita banco SQL, GraphQL, funções e OneLake); se dá para publicar só o
 frontend com o conector, sem banco; formato da URL publicada; se o item App aparece na Git
 integration do ws-dev. Critério de parada: se o app não for criado ou não consultar o modelo na
@@ -82,8 +87,10 @@ workspace separado (exigiria justificativa de capacidade e duplicaria permissõe
 ## R5. Nomenclatura do item
 
 **Decision**: regra `app-<case>-<assunto>`, item `app-gastos-parlamentares`, registrada em
-`docs/padrao-nomenclatura.md`. O `validate_names.py` ganha a regra para o tipo do item quando a
-tarefa de viabilidade confirmar o nome do tipo (se o item aparecer na Git integration).
+`docs/padrao-nomenclatura.md`. A viabilidade mostrou o tipo `AppBackend` na Git integration, então o
+`validate_names.py` ganha a regra para `AppBackend`. A User Data Function do conector
+(`app_<projeto>_connector`) tem o nome gerado pela CLI e fica como exceção documentada, junto com a
+decisão de versionar ou não o `AppBackend` pela Git integration (T006).
 
 **Rationale**: Princípio IV pede a regra de um tipo novo na feature que o cria. O par
 `rpt-gastos-parlamentares` / `app-gastos-parlamentares` deixa claro que são duas versões do mesmo

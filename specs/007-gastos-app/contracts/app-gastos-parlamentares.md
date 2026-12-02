@@ -49,7 +49,7 @@ Visual principal: matriz ano × mês com fundo e fonte vindos das medidas de cor
 
 ## Configuração versionada
 
-- `apps/app-gastos-parlamentares/rayfin/rayfin.yml`: conector `smGastos` do tipo
+- `apps/app-gastos-parlamentares/rayfin/rayfin.yml`: conector `smgastos` (a CLI normaliza o nome para minúsculas) do tipo
   `fabric-semanticmodel`, operação `executeQuery`, `auth.type: delegated`, `workspaceId` e `itemId`
   do ws-dev (identificadores, não segredos; o repositório já versiona ids de workspace em
   `ci/environments.json`).

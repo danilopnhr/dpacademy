@@ -62,4 +62,42 @@ visuais, leitura com o Narrador.
 
 ## Registro
 
-(preenchido durante a implementação)
+### 2026-12-02: pré-requisitos e viabilidade (T001–T003)
+
+- **T001**: Node 24.18.0 e npm 11.16.0; usuário `dpacademy` Admin no `ws-dev-dpacademy`;
+  `DatasetExecuteQueries` ligada; `sm-gastos` de dev (`3339942b…`) enquadrado às 12:35 UTC; o
+  `rpt-gastos-parlamentares` de dev aponta para o mesmo modelo; DAX: "Dados de 02/12/2026", "49 de 49".
+- **CLI**: `@microsoft/rayfin-cli` 2.1.0 (build de 2026-11-20). A instalação levou 11 min e o npm 11
+  bloqueia três scripts de instalação necessários (`esbuild`, `keytar`, `protobufjs`): liberar com
+  `npm approve-scripts esbuild keytar protobufjs`. Telemetria desligada com
+  `RAYFIN_TELEMETRY_OPTOUT=1`.
+- **Template `dataapp`**: React 19, Vite e Tailwind 4; gráficos, segmentadores e grade das
+  bibliotecas da Microsoft `@microsoft/fabric-visuals`, `fabric-slicers`, `fabric-datagrid` e
+  `fabric-interaction-manager` (filtro cruzado); hook `useSemanticModelQuery` com cache de consultas;
+  scripts `semantic-model-query.mjs` e `validate-visual.mjs` (Playwright); arquivos para agentes
+  (`AGENTS.md`, `.mcp.json`, `.agents/skills/`). `rayfin.yml` só com `auth` (Fabric SSO) e
+  `staticHosting` (`assetAccess: protected`); `data` e `storage` desligados.
+- **Login**: `npx rayfin login --tenant <tenant>` abre o navegador (MSAL); não funciona num processo
+  sem área de trabalho (o do agente), então o engenheiro roda no próprio terminal. O token fica no
+  cofre do Windows (`keytar`) e vale para as chamadas seguintes da CLI (expira em algumas horas).
+- **Conector**: `rayfin connector add … --name smGastos` normaliza o nome para `smgastos`; gera
+  `rayfin/connectors/smgastos/schema.ts` e a ligação em `src/lib/connectors.ts`.
+  `rayfin connector invoke smgastos executeQuery --file <json>` devolveu "Dados de 02/12/2026" e
+  "49 de 49" (37 s com a inicialização da CLI).
+- **Build**: `npm run build:fabric` em 15 s; bundle de 2,35 MB (738 KB com gzip), aviso de bloco
+  acima de 500 kB.
+- **Publicação**: `npx rayfin up --workspace-id <ws-dev> --item-name app-gastos-parlamentares -y`
+  em 1 min 55 s. Itens criados no ws-dev: `app-gastos-parlamentares` do tipo **`AppBackend`** e a
+  **User Data Function `app_gastos_parlamentares_connector`** (o conector roda como função; nome
+  gerado pela CLI, fora do padrão de nomes). Sem banco SQL nem GraphQL. URL publicada gerada
+  automaticamente (`https://<nome-aleatório>-brazilsouth.webapp.fabricapps.net`); a CLI
+  acrescentou essa URL em `auth.allowedRedirectUris` do `rayfin.yml`. Um erro interno do Node no
+  Windows (`Assertion failed … async.c`) aparece ao fim do `--dry-run`, sem efeito.
+- **Git integration**: depois do `rayfin up`, o status do ws-dev mostra `AppBackend
+  app-gastos-parlamentares` como `Added` (o item é versionável, ao contrário do que a
+  documentação deixava supor); a função não aparece. Não commitado (decisão em T006).
+- **App aberto no portal do Fabric** pelo engenheiro (captura `evidencias/viabilidade-portal.png`):
+  "Dados de 02/12/2026" e "Verificações de qualidade: 49 de 49", iguais ao relatório. O app herda o
+  tema escuro do portal, e o texto escuro do teste ficou com pouco contraste (resolver em T009). O
+  tempo exibido (12 ms) não vale: o cronômetro do teste parou antes da consulta (medir em T011).
+- **T003**: seguir.

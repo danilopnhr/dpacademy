@@ -88,8 +88,8 @@ specs/007-gastos-app/
 
 ```text
 apps/app-gastos-parlamentares/     # novo: projeto Rayfin (template dataapp)
-├── rayfin/rayfin.yml              # conector smGastos (delegated, executeQuery), hospedagem protected
-├── rayfin/connectors/smGastos/    # gerado pela CLI
+├── rayfin/rayfin.yml              # conector smgastos (delegated, executeQuery), hospedagem protected
+├── rayfin/connectors/smgastos/    # gerado pela CLI
 └── src/…                          # páginas, consultas DAX nomeadas, tema DataPin (estrutura do template)
 tests/unit/test_app_gastos.py      # novo: contrato das consultas
 .github/workflows/pr-validation.yml  # muda: job do app (npm ci, tipos, build) quando apps/ muda
@@ -99,10 +99,10 @@ docs/adr-007-fabric-app-x-relatorio.md  # novo: exceção do Princípio III e re
 README.md                          # muda: consumo com o app e a comparação
 ```
 
-**Structure Decision**: o app fica em `apps/`, fora de `workspace/`, porque `workspace/` é escrito
-só pela Git integration (Princípio III) e o item App não tem definição exportável. Se a viabilidade
-mostrar que o item aparece na Git integration, ele não é commitado por ela (commit seletivo) até a
-comparação avaliar o que a definição contém.
+**Structure Decision**: o código-fonte do app fica em `apps/`, fora de `workspace/`, porque
+`workspace/` é escrito só pela Git integration (Princípio III). A viabilidade (2026-12-02) mostrou que
+o item `AppBackend` aparece na Git integration do ws-dev; ele não é commitado por ela (commit
+seletivo) até T006 avaliar o que a definição contém e decidir se entra em `workspace/`.
 
 ## Ordem de entrega
 
