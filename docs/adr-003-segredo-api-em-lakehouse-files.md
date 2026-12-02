@@ -61,6 +61,9 @@ gold_gastos/Files/_secrets/sp_reenquadramento.json   {"tenant_id", "client_id", 
 - Só existe em `ws-prd-dpacademy`; em dev o notebook roda como usuário e não precisa dela.
 - O segredo nunca é impresso nem vai para `ctl_quality_checks`; o detalhe registra só qual
   identidade foi usada.
-- **Troca do segredo** (expira em 2028-11-15): atualizar o secret `SP_CLIENT_SECRET` do Environment
-  `ws-prd-dpacademy` no GitHub e sobrescrever o arquivo no lakehouse `gold_gastos` de produção.
+- O arquivo usa um segredo próprio da service principal no Entra ID, `fabric-reenquadramento-prd`
+  (expira em 2028-12-01), separado do `github-deploy-prd` que o GitHub usa para o deploy.
+- **Troca do segredo:** gerar outro segredo no app `sp-dpacademy-cicd`, sobrescrever o arquivo no
+  lakehouse `gold_gastos` de produção e apagar o segredo antigo. O secret `SP_CLIENT_SECRET` do
+  GitHub não muda.
 

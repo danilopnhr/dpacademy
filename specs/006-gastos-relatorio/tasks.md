@@ -155,7 +155,7 @@ original (FR-002, FR-011, FR-015, FR-020 a FR-022 alteradas ou novas; R8 e R12).
 - [X] T035 Versionar o gerador do PBIR e os scripts de publicação e conferência em `tools/relatorio/` (sem GUID fixo: ws-dev de `ci/environments.json`, itens pelo nome); conferir que o gerador reproduz `workspace/rpt-gastos-parlamentares.Report`
 - [X] T036 Reenquadramento sem refresh concluído como aviso (`warning`) na Gold, sem reprovar a execução; medidas de qualidade sem avisos no total e com `[Avisos na última execução]` (research R7)
 - [X] T034 Em modo de visualização no serviço, conferir a navegação (quickstart §4b): botões da capa, abas de cada seção e "← Capa" em todas as páginas; registrar no quickstart
-- [ ] T037 Refresh do modelo como service principal na Gold de produção (research R13): `reenquadrar_modelo` com `set_service_principal` quando existe `gold_gastos/Files/_secrets/sp_reenquadramento.json`; testes de `ler_credencial_sp` e `identidade_semantic_link`; Gold de dev sem credencial reenquadra como antes; credencial enviada à mão ao lakehouse de produção; release; execução agendada seguinte com `reenquadramento` `passed` e cartão sem aviso
+- [X] T037 Refresh do modelo como service principal na Gold de produção (research R13): `reenquadrar_modelo` com `set_service_principal` quando existe `gold_gastos/Files/_secrets/sp_reenquadramento.json`; testes de `ler_credencial_sp` e `identidade_semantic_link`; Gold de dev sem credencial reenquadra como antes; credencial enviada à mão ao lakehouse de produção; release; execução agendada seguinte com `reenquadramento` `passed` e cartão sem aviso
 
 ---
 
