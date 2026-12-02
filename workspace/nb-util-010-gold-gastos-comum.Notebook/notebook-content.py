@@ -374,6 +374,57 @@ def sincronizar_endpoint_sql(timeout_s=300):
         return f"endpoint não sincronizado: {exc}"[:300]
 
 
+CAMINHO_CREDENCIAL_SP = "/lakehouse/default/Files/_secrets/sp_reenquadramento.json"
+CAMPOS_CREDENCIAL_SP = ("tenant_id", "client_id", "client_secret")
+
+
+def ler_credencial_sp(caminho=CAMINHO_CREDENCIAL_SP):
+    """Credencial do service principal para o refresh do modelo (research R13; ADR-003).
+
+    Arquivo JSON `{"tenant_id", "client_id", "client_secret"}` enviado à mão para
+    `gold_gastos/Files/_secrets/` de produção. Devolve `(credencial, situação)`: credencial `None`
+    quando o arquivo não existe (dev: roda como o usuário) ou está malformado. O segredo nunca entra
+    na situação nem em nenhum detalhe.
+    """
+    import os
+
+    if not os.path.exists(caminho):
+        return None, "identidade padrão (sem credencial em _secrets)"
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            dados = json.load(f)
+    except (OSError, ValueError):
+        return None, "identidade padrão (credencial em _secrets ilegível)"
+    if not isinstance(dados, dict):
+        return None, "identidade padrão (credencial em _secrets malformada)"
+    faltando = [c for c in CAMPOS_CREDENCIAL_SP if not str(dados.get(c) or "").strip()]
+    if faltando:
+        return None, f"identidade padrão (credencial em _secrets sem {', '.join(faltando)})"
+    return {c: str(dados[c]).strip() for c in CAMPOS_CREDENCIAL_SP}, "service principal (credencial em _secrets)"
+
+
+def identidade_semantic_link(credencial, situacao):
+    """Contexto em que as chamadas do semantic link rodam: `(contexto, situação)`.
+
+    Num notebook disparado por service principal (agendamento de produção), o token padrão do
+    semantic link só cobre parte das funções; `refresh_dataset` e `list_refresh_requests` ficam de
+    fora e recebem 403 (2026-12-01/02). Com a credencial, o semantic link autentica como o service
+    principal (`set_service_principal`, semantic-link ≥ 0.12). Sem ela, ou com uma versão antiga,
+    segue com a identidade padrão, que funciona quando o notebook roda como usuário (dev).
+    """
+    import contextlib
+
+    if credencial is None:
+        return contextlib.nullcontext(), situacao
+    try:
+        from sempy.fabric import set_service_principal
+    except ImportError:
+        return contextlib.nullcontext(), "identidade padrão (set_service_principal indisponível; semantic-link < 0.12)"
+    contexto = set_service_principal(credencial["tenant_id"], credencial["client_id"],
+                                     client_secret=credencial["client_secret"])
+    return contexto, situacao
+
+
 def reenquadrar_modelo(nome="sm-gastos", desde=None, timeout_s=900, pedidos_max=2):
     """Refresh (reenquadramento Direct Lake) do modelo do case depois de gravar a Gold (research R9).
 
@@ -385,10 +436,21 @@ def reenquadrar_modelo(nome="sm-gastos", desde=None, timeout_s=900, pedidos_max=
     aqui ou automático. Se o pedido daqui falhar, sincroniza de novo e pede outra vez, até
     `pedidos_max` pedidos. Modelo ausente no workspace (ex.: antes da primeira publicação) não é falha.
 
-    Sem reenquadramento concluído no prazo, o resultado é um aviso (`warning`), não uma falha: a Gold já
-    foi gravada e a atualização automática do Direct Lake leva o modelo à versão nova. Em produção, a
-    identidade do agendamento (service principal) recebe 403 ao pedir o refresh (2026-12-01).
+    Em produção as chamadas rodam como o service principal da credencial em `_secrets`
+    (`identidade_semantic_link`, research R13). Sem reenquadramento concluído no prazo, o resultado é
+    um aviso (`warning`), não uma falha: a Gold já foi gravada.
     """
+    credencial, situacao = ler_credencial_sp()
+    contexto, identidade = identidade_semantic_link(credencial, situacao)
+    try:
+        with contexto:
+            return _reenquadrar_modelo(nome, desde, timeout_s, pedidos_max, identidade)
+    except Exception as exc:  # noqa: BLE001 - ex.: credencial recusada; a Gold já foi gravada
+        return _resultado(nome, "reenquadramento", 1, 0, f"aviso: reenquadramento interrompido: {exc}"[:600]
+                                                         + f"; identidade={identidade}", aviso=True)
+
+
+def _reenquadrar_modelo(nome, desde, timeout_s, pedidos_max, identidade):
     import time
 
     import pandas as pd
@@ -404,11 +466,14 @@ def reenquadrar_modelo(nome="sm-gastos", desde=None, timeout_s=900, pedidos_max=
         inicio_col = pd.to_datetime(r["Start Time"], utc=True).dt.tz_localize(None)
         return r[(r["Status"] == "Completed") & (inicio_col >= desde)]
 
+    recusas = []
+
     def pedir():
         try:
             return fabric.refresh_dataset(dataset=nome, refresh_type="full"), "Unknown"
         except Exception as exc:  # noqa: BLE001 - ex.: conflito com o reenquadramento automático em curso
-            return None, f"pedido recusado: {exc}"[:300]
+            recusas.append(f"{exc}"[:200])
+            return None, "pedido recusado"
 
     req, status = pedir()
     pedidos = 1
@@ -422,11 +487,11 @@ def reenquadrar_modelo(nome="sm-gastos", desde=None, timeout_s=900, pedidos_max=
                 status = linha["Status"].iloc[0] if len(linha) else "Unknown"
             ok = concluidos_depois()
         except Exception as exc:  # noqa: BLE001
-            status, ok = f"consulta falhou: {exc}"[:300], []
+            status, ok = f"consulta falhou: {exc}"[:200], []
         if len(ok):
             tipos = ",".join(sorted(set(ok["Refresh Type"].astype(str))))
             return _resultado(nome, "reenquadramento", 0, 0, f"request={req}; status={status}; concluido_por={tipos}; "
-                                                             f"pedidos={pedidos}; {sincronizacao}")
+                                                             f"pedidos={pedidos}; identidade={identidade}; {sincronizacao}")
         if req is not None and status == "Failed":
             # o pedido daqui falhou (bloqueio perdido para o automático ou endpoint ainda sem as
             # tabelas): sincroniza o endpoint e pede de novo; esgotados os pedidos, espera o automático
@@ -437,6 +502,7 @@ def reenquadrar_modelo(nome="sm-gastos", desde=None, timeout_s=900, pedidos_max=
                 pedidos += 1
     return _resultado(nome, "reenquadramento", 1, 0, f"aviso: modelo depende da atualização automática do Direct "
                                                      f"Lake; request={req}; status={status}; pedidos={pedidos}; "
+                                                     f"identidade={identidade}; recusas={' | '.join(recusas) or '-'}; "
                                                      f"sem reenquadramento concluído em {timeout_s} s; {sincronizacao}",
                       aviso=True)
 

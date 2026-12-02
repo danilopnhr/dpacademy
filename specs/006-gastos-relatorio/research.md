@@ -238,3 +238,41 @@ aparecendo em modo de edição, esmaecidas.
 **Alternativas rejeitadas**: o visual de navegação de páginas nativo (mostra todas as páginas, sem
 separar as seções); uma barra única com as sete páginas em todas as páginas (o usuário pediu só as
 da seção); botões "anterior" e "próxima" (mais cliques para chegar a uma página).
+
+## R13. Refresh do modelo como service principal no agendamento de produção (2026-12-02)
+
+**Problema**: em produção, o notebook da Gold roda disparado pelo agendamento da service principal
+`sp-dpacademy-cicd`, e o `reenquadramento` recebe 403. O 403 vem de `list_refresh_requests` (URL
+`v1.0/myorg/groups/.../datasets/.../refreshes`), e o pedido de refresh também é recusado. A
+configuração de tenant "Service principals can call Fabric public APIs" está ligada para
+`sg-dpacademy-cicd`, e o `refreshMetadata` do SQL endpoint, feito pelo `FabricRestClient`, funciona
+na mesma execução. Em dev o notebook roda como usuário e o refresh funciona.
+
+**Causa**: limitação documentada do semantic link ([Semantic link service principal
+support](https://learn.microsoft.com/fabric/data-science/semantic-link-service-principal-support)).
+Numa execução disparada por service principal, o semantic link usa um token padrão que cobre só
+parte das funções (`FabricRestClient`, `list_*(endpoint='fabric')`, `resolve_*`,
+`run_notebook_job`…). `refresh_dataset` e `list_refresh_requests` não estão na lista. Para as
+demais funções, a documentação pede autenticação manual com a service principal.
+
+A atualização automática do Direct Lake também não supriu o refresh: ligada em 01/12 sem assumir o
+modelo (o dono continua sendo a service principal), não disparou depois da gravação da Gold de 02/12.
+
+**Decisão**: `reenquadrar_modelo` roda as chamadas do semantic link dentro de
+`set_service_principal(tenant_id, client_id, client_secret=…)` (semantic-link ≥ 0.12) quando existe
+a credencial `gold_gastos/Files/_secrets/sp_reenquadramento.json` (`{"tenant_id", "client_id",
+"client_secret"}`), no mesmo padrão da chave do Portal (ADR-003). O arquivo só existe em produção;
+em dev, sem ele, o notebook segue com a identidade padrão (o usuário). Arquivo ausente ou
+malformado, `set_service_principal` indisponível ou credencial recusada não reprovam a Gold: o
+resultado continua sendo o aviso de R7, e o detalhe registra a identidade usada e o erro do pedido
+de refresh (o segredo nunca entra no detalhe).
+
+**Alternativas rejeitadas**: atividade "Semantic model refresh" no pipeline orquestrador (exige uma
+conexão do Fabric criada no portal com a credencial da service principal em dev e em produção e
+parametrização do id da conexão no `fabric-cicd`; mais passos manuais com o Trial terminando em
+04–05/12); chamar a API do Power BI direto com `azure.identity` (reimplementa o que o semantic link
+já faz); depender só da atualização automática do Direct Lake (não disparou em 02/12).
+
+**Consequências**: o segredo da service principal passa a existir em dois lugares (Environment
+`ws-prd-dpacademy` do GitHub e o arquivo em `_secrets`); a troca do segredo (expira em 2028-11-15)
+atualiza os dois.
