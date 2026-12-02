@@ -321,3 +321,20 @@ para T017 e T018.
 - Correção (ede4b4f): reenquadramento sem refresh concluído vira `warning`, sem reprovar a execução;
   medidas de qualidade sem avisos no total e `[Avisos na última execução]`. Em dev: "49 de 49" (sem
   aviso). Simulação por DAX sobre a carga de produção de 01/12: de "48 de 49" para "48 de 48 · 1 aviso".
+
+### 2026-12-02: execução agendada e causa do 403 (T023, T037)
+
+- Orquestrador de produção das 04:00 BRT: `Completed` (07:00–08:10 UTC, 70 min). A primeira
+  tentativa do notebook da Gold falhou em 1 s com HTTP 430 (capacidade Spark do Trial ocupada); a
+  repetição do orquestrador concluiu (07:46–08:10). 61 verificações aprovadas e o aviso de
+  `reenquadramento`, como previsto em R7.
+- O modelo não foi reenquadrado: a atualização automática do Direct Lake não disparou, e o
+  relatório seguia com a carga de 01/12 ("48 de 49"). Refresh manual às 12:18 UTC: "48 de 48 · 1
+  aviso", data dos dados 02/12 07:46.
+- Causa do 403 (R13): numa execução disparada por service principal, o token padrão do semantic
+  link não cobre `refresh_dataset` nem `list_refresh_requests`. Correção: autenticação manual com a
+  credencial em `gold_gastos/Files/_secrets/sp_reenquadramento.json` (só em produção).
+- Passo manual em produção (uma vez): gravar o arquivo pelo explorador do lakehouse `gold_gastos`
+  de produção, em `Files/_secrets/sp_reenquadramento.json`, com
+  `{"tenant_id": "…", "client_id": "…", "client_secret": "…"}` da `sp-dpacademy-cicd`. Nunca no
+  repositório, em notebook ou no chat.
