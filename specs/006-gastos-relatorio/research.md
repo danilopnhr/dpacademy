@@ -273,6 +273,6 @@ parametrização do id da conexão no `fabric-cicd`; mais passos manuais com o T
 04–05/12); chamar a API do Power BI direto com `azure.identity` (reimplementa o que o semantic link
 já faz); depender só da atualização automática do Direct Lake (não disparou em 02/12).
 
-**Consequências**: o segredo da service principal passa a existir em dois lugares (Environment
-`ws-prd-dpacademy` do GitHub e o arquivo em `_secrets`); a troca do segredo (expira em 2028-11-15)
-atualiza os dois.
+**Consequências**: a service principal ganha um segundo segredo no Entra ID,
+`fabric-reenquadramento-prd` (expira em 2028-12-01), usado só pelo arquivo em `_secrets`; o
+`github-deploy-prd` do deploy não muda, e cada um é trocado sem afetar o outro (ADR-003).

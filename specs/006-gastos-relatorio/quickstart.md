@@ -338,3 +338,9 @@ para T017 e T018.
   de produção, em `Files/_secrets/sp_reenquadramento.json`, com
   `{"tenant_id": "…", "client_id": "…", "client_secret": "…"}` da `sp-dpacademy-cicd`. Nunca no
   repositório, em notebook ou no chat.
+- Credencial enviada às 12:53 UTC (segredo próprio `fabric-reenquadramento-prd` no Entra ID). Release
+  #17 (`fad368b`) e `deploy-prd` verde às 13:04 UTC.
+- Gold de produção executada à mão às 13:07–13:15 UTC: 62 verificações aprovadas, sem aviso;
+  `reenquadramento` `passed` com `identidade=service principal (credencial em _secrets)` e
+  `concluido_por=ViaEnhancedApi`; refresh do `sm-gastos` concluído às 13:15. Cartão de qualidade em
+  produção: "49 de 49", data dos dados 02/12 13:08.
