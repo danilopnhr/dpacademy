@@ -47,3 +47,20 @@ bronze_transparencia/Files/_secrets/transparencia_api_key
   atualizar o secret `TRANSPARENCIA_API_KEY` do GitHub.
 - **Migração futura:** se houver Key Vault, troca-se só a leitura da chave no
   `nb-util-010-bronze-transparencia-cliente`.
+
+## Extensão (2026-12-02): credencial da service principal para o refresh do modelo
+
+O mesmo padrão guarda a credencial que o notebook da Gold usa para pedir o refresh do `sm-gastos`
+como a service principal `sp-dpacademy-cicd` no agendamento de produção
+([research R13 da feature 006](../specs/006-gastos-relatorio/research.md)):
+
+```text
+gold_gastos/Files/_secrets/sp_reenquadramento.json   {"tenant_id", "client_id", "client_secret"}
+```
+
+- Só existe em `ws-prd-dpacademy`; em dev o notebook roda como usuário e não precisa dela.
+- O segredo nunca é impresso nem vai para `ctl_quality_checks`; o detalhe registra só qual
+  identidade foi usada.
+- **Troca do segredo** (expira em 2028-11-15): atualizar o secret `SP_CLIENT_SECRET` do Environment
+  `ws-prd-dpacademy` no GitHub e sobrescrever o arquivo no lakehouse `gold_gastos` de produção.
+

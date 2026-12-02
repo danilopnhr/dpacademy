@@ -169,3 +169,64 @@ def test_aviso_nao_reprova(gold):
     ]
     assert gold.falhas(resultados) == []
     assert [r["verificacao"] for r in gold.avisos(resultados)] == ["reenquadramento"]
+
+
+# --- Credencial do service principal para o refresh do modelo (research R13) ---
+
+SEGREDO = "segredo-que-nao-pode-vazar"
+
+
+def _gravar(tmp_path, conteudo):
+    caminho = tmp_path / "sp_reenquadramento.json"
+    caminho.write_text(conteudo, encoding="utf-8")
+    return str(caminho)
+
+
+def test_credencial_ausente_usa_identidade_padrao(gold, tmp_path):
+    credencial, situacao = gold.ler_credencial_sp(str(tmp_path / "nao-existe.json"))
+    assert credencial is None
+    assert situacao.startswith("identidade padrão")
+
+
+@pytest.mark.parametrize(
+    "conteudo,trecho",
+    [
+        ("{nao e json", "ilegível"),
+        ('["lista"]', "malformada"),
+        ('{"tenant_id": "t", "client_id": "c"}', "sem client_secret"),
+        ('{"tenant_id": " ", "client_id": "c", "client_secret": "s"}', "sem tenant_id"),
+    ],
+)
+def test_credencial_invalida_nao_derruba(gold, tmp_path, conteudo, trecho):
+    credencial, situacao = gold.ler_credencial_sp(_gravar(tmp_path, conteudo))
+    assert credencial is None
+    assert trecho in situacao
+
+
+def test_credencial_valida_sem_vazar_segredo(gold, tmp_path):
+    caminho = _gravar(tmp_path, f'{{"tenant_id": " t ", "client_id": "c", "client_secret": "{SEGREDO}"}}')
+    credencial, situacao = gold.ler_credencial_sp(caminho)
+    assert credencial == {"tenant_id": "t", "client_id": "c", "client_secret": SEGREDO}
+    assert situacao == "service principal (credencial em _secrets)"
+    assert SEGREDO not in situacao
+
+
+def test_identidade_sem_credencial_e_contexto_neutro(gold):
+    contexto, identidade = gold.identidade_semantic_link(None, "identidade padrão (x)")
+    with contexto:
+        pass
+    assert identidade == "identidade padrão (x)"
+
+
+def test_identidade_sem_sempy_cai_na_padrao(gold, monkeypatch):
+    # Fora do Fabric não há semantic-link: o import falha e o refresh segue com a identidade padrão.
+    import sys
+
+    monkeypatch.setitem(sys.modules, "sempy", None)
+    monkeypatch.setitem(sys.modules, "sempy.fabric", None)
+    credencial = {"tenant_id": "t", "client_id": "c", "client_secret": SEGREDO}
+    contexto, identidade = gold.identidade_semantic_link(credencial, "service principal (credencial em _secrets)")
+    with contexto:
+        pass
+    assert "semantic-link < 0.12" in identidade
+    assert SEGREDO not in identidade
