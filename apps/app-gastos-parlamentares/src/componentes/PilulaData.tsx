@@ -1,7 +1,6 @@
 import type { ReactElement } from "react";
 
-import { useSemanticModelQuery } from "@/hooks/use-semantic-model-query";
-import { CONECTOR } from "@/consultas/consulta";
+import { useConsulta } from "@/consultas/cliente";
 import { dataDosDados } from "@/consultas/comum";
 
 /**
@@ -9,25 +8,34 @@ import { dataDosDados } from "@/consultas/comum";
  * O texto vem do modelo, sem formatação no app.
  */
 export function PilulaData(): ReactElement {
-    const { data, isLoading, error } = useSemanticModelQuery({ connection: CONECTOR, query: dataDosDados.dax });
+    const resultado = useConsulta(dataDosDados);
 
-    let texto = "Carregando a data dos dados…";
-    let falhou = false;
-    if (error || data?.status === "error") {
-        texto = "Data dos dados indisponível";
-        falhou = true;
-    }
-    else if (!isLoading && data?.status === "success") {
-        const valor = data.table.rows[0]?.[0];
-        texto = typeof valor === "string" && valor.length > 0 ? valor : "Data dos dados indisponível";
+    let texto: string;
+    let dica: string | undefined;
+    switch (resultado.estado) {
+        case "carregando":
+            texto = "Carregando a data dos dados…";
+            break;
+        case "sucesso": {
+            const valor = resultado.linhas[0]?.[0];
+            texto = typeof valor === "string" && valor.length > 0 ? valor : "Data dos dados indisponível";
+            break;
+        }
+        case "acessoNegado":
+            texto = "Sem acesso aos dados";
+            dica = resultado.mensagem;
+            break;
+        default:
+            texto = "Data dos dados indisponível";
+            dica = resultado.detalhe ?? resultado.mensagem;
     }
 
     return (
         <p
             className="rounded-full bg-datapin-preto px-4 py-1 text-200 font-semibold text-datapin-ouro-claro whitespace-nowrap"
             aria-live="polite"
-            aria-busy={isLoading}
-            title={falhou ? (error?.message ?? (data?.status === "error" ? data.error.message : undefined)) : undefined}
+            aria-busy={resultado.estado === "carregando"}
+            title={dica}
         >
             {texto}
         </p>

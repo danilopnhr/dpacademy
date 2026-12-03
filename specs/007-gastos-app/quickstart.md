@@ -166,3 +166,18 @@ visuais, leitura com o Narrador.
     `fabric-interaction-manager` 1.3.0, com uma cópia só do core. As faixas do `package.json`, que a
     CLI gerencia, não mudaram.
   - **Conferência:** `tsc -b` e `vite build` passam. Vitest: 203 passam, 1 pulado, nenhuma falha.
+- **T011**: cliente das consultas em `src/consultas/cliente.ts`:
+  - **`aplicarFiltros`:** cada valor escolhido entra como `TREATAS({...}, 'Tabela'[Coluna])` num
+    `CALCULATETABLE` em volta da expressão do `EVALUATE`, com o `ORDER BY` e o `DEFINE` no lugar.
+    Isso vale para `SUMMARIZECOLUMNS` e para `ROW`. A função recusa coluna que a consulta não
+    declara em `filtros`.
+  - **`useConsulta`:** devolve carregando, sucesso (colunas, linhas, ms e cache), erro (mensagem em
+    português e detalhe técnico) e acesso negado. O acesso negado vem do 401 ou 403 do conector,
+    por `httpStatus`, `code` ou pela dica de permissão.
+  - **Tempo:** cada resultado registra o tempo em `window.__temposDasConsultas`, para o critério de
+    desempenho.
+  - **Pílula da data:** passou a usar o cliente e mostra "Sem acesso aos dados" no 403.
+  - **Conferência no `sm-gastos` de dev (2026-12-03):** a forma `CALCULATETABLE(SUMMARIZECOLUMNS(...),
+    TREATAS({"Saúde", "Educação"}, 'Função'[Função]))` deu os mesmos `[Emendas pago]` por ano
+    (2019–2026) que o `TREATAS` direto no `SUMMARIZECOLUMNS`, e o `ROW` com filtro funciona.
+  - **Testes:** 11 casos em `cliente.spec.ts`. Vitest: 214 passam e nenhum falha.
