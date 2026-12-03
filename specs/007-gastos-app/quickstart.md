@@ -115,3 +115,17 @@ visuais, leitura com o Narrador.
   `rayfin/.deployments.json`, `rayfin/.temp/`, cache de esquema e relatórios do Playwright; o
   `.gitignore` do template, dentro da pasta do app, continua valendo.
 - **T006**: regra `app-<case>-<assunto>` e decisão de deixar o `AppBackend` fora do Git (research R4).
+- **T007**: `tests/unit/test_app_gastos.py`. As regras e os casos sintéticos passam, e o contrato
+  cita só medidas e colunas que existem no TMDL. Os 10 testes "consulta do contrato existe" falham
+  de propósito até as páginas terem as consultas: `dataDosDados` (T010), Emendas (T013),
+  Calendário (T018) e Confiança no dado (T022).
+- **T008**: job `app` no `pr-validation`. O gatilho do workflow passou a incluir PRs para `dev`; o
+  ruleset de `dev` continua sem check obrigatório. Conferência local a partir de `apps/`:
+  - `npm ci` em 9 min 47 s (981 pacotes). O npm 11 não rodou nenhum script de instalação (7
+    pacotes "not yet covered by allowScripts"), e o build passou mesmo assim, o que confirma o
+    `--ignore-scripts` do CI.
+  - `npm run build:fabric` em 58 s, com bundle de 2,35 MB.
+  - `npm test` (testes do template, fora do CI): 190 passam e 2 falham.
+    `scripts/validate-visual.spec.mjs` estoura o limite de 30 s, e `src/main.spec.tsx` espera o
+    nome acessível do `App.tsx` original, trocado pela tela de teste da viabilidade (T009 e T010
+    reescrevem o `App.tsx`).

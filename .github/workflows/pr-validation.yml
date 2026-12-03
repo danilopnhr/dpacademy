@@ -1,10 +1,10 @@
-# Validação de todo PR para main (contrato: specs/002-naming-standard-cicd/contracts/ci-pipelines.md).
-# O job "pr-validation" é o status check obrigatório do ruleset de main.
+# Validação de todo PR para main e para dev (contrato: specs/002-naming-standard-cicd/contracts/ci-pipelines.md).
+# O job "pr-validation" é o status check obrigatório do ruleset de main; em dev, nenhum check é obrigatório.
 name: pr-validation
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, dev]
 
 permissions:
   contents: read
@@ -64,3 +64,52 @@ jobs:
           cd "$RUNNER_TEMP"
           curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
           ./gitleaks detect --source "$GITHUB_WORKSPACE" --log-opts="--all" --redact --no-banner
+
+  # Fabric App (feature 007): tipos e build só quando o PR muda o app. O job não é status check
+  # obrigatório; quando roda e falha, o PR fica vermelho.
+  app:
+    runs-on: ubuntu-latest
+    env:
+      APP_DIR: apps/app-gastos-parlamentares
+      RAYFIN_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: O PR muda o app?
+        id: mudou
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet "$BASE_SHA" HEAD -- apps/; then
+            echo "app=false" >> "$GITHUB_OUTPUT"
+            echo "Nada mudou em apps/; tipos e build do app não rodam."
+          else
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.mudou.outputs.app == 'true'
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/app-gastos-parlamentares/package-lock.json
+
+      # --ignore-scripts: o build não precisa dos scripts de instalação (keytar e esbuild servem à
+      # CLI do Rayfin), e o CI não executa código de pacote na instalação.
+      - name: npm ci
+        if: steps.mudou.outputs.app == 'true'
+        working-directory: ${{ env.APP_DIR }}
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Checagem de tipos
+        if: steps.mudou.outputs.app == 'true'
+        working-directory: ${{ env.APP_DIR }}
+        run: npx tsc -b
+
+      - name: Build
+        if: steps.mudou.outputs.app == 'true'
+        working-directory: ${{ env.APP_DIR }}
+        run: npx vite build
