@@ -33,6 +33,7 @@
   /* Cores DataPin usadas pelos componentes do app (cabeçalho, abas, variações) */
   --color-datapin-preto:      #0D0D0D;
   --color-datapin-ouro-claro: #E6C76A;
+  --color-datapin-cinza:      #8C8C8C;  /* contorno das abas (3,4:1 no branco) */
   --color-datapin-verde:      #237A3B;
   --color-datapin-vermelho:   #A8322A;
 

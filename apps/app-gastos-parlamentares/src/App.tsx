@@ -1,37 +1,39 @@
-import { useEffect, useRef, useState } from "react";
-import { useSemanticModelQuery } from "@/hooks/use-semantic-model-query";
+import { useEffect, useState, type ReactElement } from "react";
 
-// Viabilidade (007, T002): uma consulta DAX ao sm-gastos de dev pelo conector, com o tempo medido.
-const CONSULTA = 'EVALUATE ROW("d", [Texto da data dos dados], "q", [Texto da qualidade])';
+import { Layout } from "@/componentes/Layout";
+import { paginaDoEndereco, type Pagina } from "@/paginas/paginas";
 
-function App() {
-    const inicio = useRef(performance.now());
-    const [ms, setMs] = useState<number>();
-    const { data, isLoading, error } = useSemanticModelQuery({ connection: "smgastos", query: CONSULTA });
+/**
+ * App de três páginas equivalentes às do relatório rpt-gastos-parlamentares. A página atual fica no
+ * endereço (`#emendas`, `#calendario`, `#confianca`), para o link levar direto a ela e o botão
+ * Voltar do navegador funcionar.
+ */
+function App(): ReactElement {
+    const [pagina, setPagina] = useState<Pagina>(() => paginaDoEndereco(window.location.hash));
 
     useEffect(() => {
-        if (!isLoading && ms === undefined) setMs(Math.round(performance.now() - inicio.current));
-    }, [isLoading, ms]);
+        const aoMudarEndereco = (): void => setPagina(paginaDoEndereco(window.location.hash));
+        window.addEventListener("hashchange", aoMudarEndereco);
+        return () => window.removeEventListener("hashchange", aoMudarEndereco);
+    }, []);
 
-    let corpo: React.ReactNode = "Carregando…";
-    if (error) corpo = `Erro: ${error.message}`;
-    else if (data?.status === "error") corpo = `Erro (${data.error.category}): ${data.error.message}`;
-    else if (data?.status === "success") {
-        const [d, q] = data.table.rows[0] as [string, string];
-        corpo = (
-            <>
-                <p style={{ fontSize: 20 }}>{d}</p>
-                <p>Verificações de qualidade: {q}</p>
-            </>
-        );
+    useEffect(() => {
+        document.title = `${pagina.nome} · Gastos parlamentares · DataPin`;
+    }, [pagina]);
+
+    function escolher(nova: Pagina): void {
+        if (nova.id === pagina.id) return;
+        window.location.hash = nova.id;
+        setPagina(nova);
     }
 
     return (
-        <main style={{ fontFamily: "Segoe UI, sans-serif", padding: 32, color: "#1A1A1A" }}>
-            <h1 style={{ fontFamily: "Georgia, serif" }}>app-gastos-parlamentares · viabilidade</h1>
-            {corpo}
-            {ms !== undefined && <p style={{ color: "#595959" }}>Consulta em {ms} ms</p>}
-        </main>
+        <Layout pagina={pagina} aoEscolher={escolher}>
+            {/* As páginas entram nas tarefas T014 (Emendas), T019 (Calendário) e T023 (Confiança no dado). */}
+            <section className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-datapin-cinza bg-card p-10">
+                <p className="text-300 text-muted-foreground">Página {pagina.nome} em construção.</p>
+            </section>
+        </Layout>
     );
 }
 

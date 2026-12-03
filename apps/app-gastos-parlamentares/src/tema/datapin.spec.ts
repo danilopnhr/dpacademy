@@ -39,6 +39,7 @@ describe("tema DataPin", () => {
         expect(token("color-success")).toBe(cores.verde);
         expect(token("color-datapin-preto")).toBe(cores.preto);
         expect(token("color-datapin-ouro-claro")).toBe(cores.ouroClaro);
+        expect(token("color-datapin-cinza")).toBe(cores.cinza);
     });
 
     it("põe Georgia nos títulos de página e Montserrat com Segoe UI de reserva no resto", () => {

@@ -126,9 +126,8 @@ visuais, leitura com o Narrador.
     `--ignore-scripts` do CI.
   - `npm run build:fabric` em 58 s, com bundle de 2,35 MB.
   - `npm test` (testes do template, fora do CI): 190 passam e 2 falham.
-    `scripts/validate-visual.spec.mjs` estoura o limite de 30 s, e `src/main.spec.tsx` espera o
-    nome acessível do `App.tsx` original, trocado pela tela de teste da viabilidade (T009 e T010
-    reescrevem o `App.tsx`).
+    `scripts/validate-visual.spec.mjs` estourou o limite de 30 s nessa execução e passou nas
+    seguintes. A falha de `src/main.spec.tsx` foi explicada e corrigida na T010.
 - **T009**: tema DataPin. A fonte de verdade dos visuais é o `src/global.css`, que os componentes
   leem por `useCssTheme()`:
   - **Cores:** séries `--color-data-1` a `--color-data-10` com os `dataColors` do relatório, mais
@@ -141,5 +140,29 @@ visuais, leitura com o Narrador.
     `dark` que o portal põe. Isso resolve o contraste baixo da viabilidade.
   - **TypeScript:** `src/tema/datapin.ts` tem os mesmos valores, e `datapin.spec.ts` confere que o
     CSS e o TS são iguais (5 testes).
-  - **Conferência:** `tsc -b` e `vite build` passam. No vitest, 196 passam e 1 falha: o
-    `main.spec.tsx` já falhava por causa do `App.tsx` da viabilidade, que a T010 troca.
+  - **Conferência:** `tsc -b` e `vite build` passam. No vitest, 196 passam e 1 falha, a do
+    `main.spec.tsx`, explicada e corrigida na T010.
+- **T010**: layout comum em `src/componentes/`:
+  - **Cabeçalho:** logo DataPin copiado do relatório para `src/assets/`, filete dourado,
+    "RELATÓRIO GASTOS PARLAMENTARES" e o nome da página em Georgia. À direita, a área de filtros
+    da página e a pílula preta com `[Texto da data dos dados]`.
+  - **Rodapé:** abas das três páginas, como no relatório: a atual em preto com texto `#E6C76A`, as
+    outras com contorno `#8C8C8C` (3,4:1). À direita, a origem dos dados da página, com as tabelas
+    do rodapé do relatório.
+  - **Abas:** seguem o padrão WAI-ARIA (setas, Home e End; só a aba atual entra na ordem do Tab).
+    A página fica no endereço (`#emendas`, `#calendario`, `#confianca`) e acompanha o botão Voltar.
+  - **Consulta da pílula:** `dataDosDados` em `src/consultas/comum.ts`, no formato `Consulta` de
+    `src/consultas/consulta.ts`. O teste de contrato passa para ela. O tratamento de acesso negado
+    (403) fica com o cliente da T011.
+  - **Testes:** 6 casos em `Layout.spec.tsx`. As páginas mostram "em construção" até T014, T019 e
+    T023.
+  - **Falha do `main.spec.tsx`:** a causa não era o `App.tsx`, que esse teste substitui por um
+    mock. O lockfile do template trazia duas cópias de `@microsoft/fabric-visuals-core`: a 5.3.0 e
+    uma 5.2.0 aninhada no `fabric-visuals-extensibility` 5.2.0. O conjunto 5.3.0 é incoerente, porque
+    o `fabric-visuals` 5.3.0 pede o core 5.3.0 e o extensibility 5.2.0 pede o 5.2.0. As traduções
+    iam para uma cópia e o `VisualContainer` lia a outra, e isso valeria também no app publicado.
+    O lockfile passou ao conjunto 5.4.0, a `latest` de todos e coerente: `fabric-visuals`,
+    `fabric-visuals-core` e `fabric-datagrid` 5.4.0, extensibility 5.3.0, `fabric-slicers` 4.4.0 e
+    `fabric-interaction-manager` 1.3.0, com uma cópia só do core. As faixas do `package.json`, que a
+    CLI gerencia, não mudaram.
+  - **Conferência:** `tsc -b` e `vite build` passam. Vitest: 203 passam, 1 pulado, nenhuma falha.
