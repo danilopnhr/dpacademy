@@ -19,6 +19,12 @@ import { bootstrapAuth, type IAuthService } from './services/rayfin-auth.service
 import { bootstrapLanguage } from './services/language.service';
 import { AuthGate } from './components/auth-gate.component';
 
+// Montserrat do tema DataPin, servida com o app (sem CDN): pesos do texto, dos títulos de visual e
+// dos valores de cartão.
+import "@fontsource/montserrat/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
 import "./global.css"
 
 const rayfinAuthService: IAuthService = bootstrapAuth();

@@ -4,18 +4,41 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Tema DataPin (feature 007, T009): mesmos tokens do tema do relatório. Os valores estão também
+   em src/tema/datapin.ts, e datapin.spec.ts confere que os dois são iguais. Só tema claro, como o
+   relatório: não há bloco .dark, e useAppTheme ignora o tema escuro do portal e do sistema. */
+
 /* These tokens are consumed directly as CSS variables, so emit them
    even when no Tailwind utility references them. */
 @theme static {
   --grid-gap: calc(var(--spacing) * 4);
   --radius-scale: 1;
-  --color-brand:            #0f6cbd;  /* branded surfaces */
-  --color-brand-foreground: #0f6cbd;  /* brand-colored content on standard surfaces */
+  --color-brand:            #C89B3C;  /* superfícies de marca (dourado DataPin) */
+  --color-brand-foreground: #8A6514;  /* texto em destaque sobre fundo claro (5,31:1) */
   --color-hover:            rgba(0, 0, 0, 0.04);  /* row/cell hover surface in DataGrid + visuals */
-  --color-emphasis-foreground: #242424;  /* page and visual titles, KPI values */
+  --color-emphasis-foreground: #1A1A1A;  /* page and visual titles, KPI values */
+
+  /* Séries dos gráficos: dataColors do relatório, mais o preto e a faixa mais escura do mapa de calor */
+  --color-data-1:  #B88A2E;
+  --color-data-2:  #1A1A1A;
+  --color-data-3:  #8C8C8C;
+  --color-data-4:  #C89B3C;
+  --color-data-5:  #595959;
+  --color-data-6:  #A6A6A6;
+  --color-data-7:  #E6C76A;
+  --color-data-8:  #8A6514;
+  --color-data-9:  #0D0D0D;
+  --color-data-10: #4D380B;
+
+  /* Cores DataPin usadas pelos componentes do app (cabeçalho, abas, variações) */
+  --color-datapin-preto:      #0D0D0D;
+  --color-datapin-ouro-claro: #E6C76A;
+  --color-datapin-verde:      #237A3B;
+  --color-datapin-vermelho:   #A8322A;
+
   --font-page-title: var(--font-heading);
   --font-page-subtitle: var(--font-base);
-  --font-visual-title: var(--font-heading);
+  --font-visual-title: var(--font-base);
   --font-visual-subtitle: var(--font-base);
   --font-data-label: var(--font-base);
   --text-page-title: var(--text-600);
@@ -35,26 +58,26 @@
 @theme {
   /* Color tokens — light theme
      Usage: bg-*, text-*, border-* (e.g. bg-brand text-on-brand). */
-  --color-background: #ffffff;                                       /* page background */
-  --color-foreground: #242424;                                       /* default text */
+  --color-background: #F5F5F5;                                       /* fundo da página */
+  --color-foreground: #1A1A1A;                                       /* texto principal */
 
-  --color-card: #ffffff;                                             /* card and elevated surfaces */
+  --color-card: #FFFFFF;                                             /* visuais e cabeçalho */
 
-  --color-on-brand: #ffffff;                                         /* text/icons on brand surfaces */
+  --color-on-brand: #0D0D0D;                                         /* texto sobre o dourado da marca */
 
-  --color-muted: #f0f0f0;                                            /* subtle backgrounds */
-  --color-muted-foreground: #616161;                                 /* subdued text */
+  --color-muted: #F5F5F5;                                            /* subtle backgrounds */
+  --color-muted-foreground: #595959;                                 /* texto secundário e rótulos */
 
-  --color-accent: #f5f5f5;                                           /* accent highlights */
+  --color-accent: #F5F5F5;                                           /* accent highlights */
 
-  --color-destructive: #b10e1c;                                      /* errors & destructive actions */
-  --color-destructive-foreground: #ffffff;
+  --color-destructive: #A8322A;                                      /* erro e verificação reprovada */
+  --color-destructive-foreground: #FFFFFF;
 
-  --color-success: #0e700e;                                          /* success surfaces */
-  --color-success-foreground: #ffffff;
+  --color-success: #237A3B;                                          /* success surfaces */
+  --color-success-foreground: #FFFFFF;
 
-  --color-border: #e0e0e0;                                           /* default border */
-  --color-ring: #0f6cbd;                                             /* focus rings */
+  --color-border: #E6E6E6;                                           /* borda neutra do relatório */
+  --color-ring: #8A6514;                                             /* foco (5,31:1 no branco) */
 
   --shadow-container-2:  var(--shadow-xs);
   --shadow-container-4:  var(--shadow-sm);
@@ -113,14 +136,13 @@
 
   /* Font Families
      Usage: font-* (e.g. font-heading, font-base) */
-  --font-heading: 'Segoe UI', 'Segoe UI Web (West European)',       /* headings, titles, display text */
-    -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
-  --font-base: 'Segoe UI', 'Segoe UI Web (West European)',          /* body text, labels, UI controls */
+  /* títulos de página, como no relatório */
+  --font-heading: Georgia, 'Times New Roman', serif;
+  /* texto, rótulos, títulos de visual e valores de cartão */
+  --font-base: Montserrat, 'Segoe UI', 'Segoe UI Web (West European)',
     -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
   --font-monospace: Consolas, 'Courier New', Courier, monospace;     /* code, pre-formatted text */
-  --font-numeric: Bahnschrift, 'Segoe UI',                          /* KPI values, numeric displays */
-    'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto,
-    'Helvetica Neue', sans-serif;
+  --font-numeric: var(--font-base);                                 /* valores de cartão em Montserrat, como no relatório */
 
   /* Icon Sizes — 100-based scale
      Usage: icon-size-* custom utility (e.g. icon-size-200) */
@@ -136,37 +158,6 @@
 @utility icon-size-* {
   width: --value(--icon-size-*);
   height: --value(--icon-size-*);
-}
-
-@layer base {
-  .dark {
-    /* Color tokens — dark theme */
-    --color-background: #292929;
-    --color-foreground: #ffffff;
-
-    --color-card: #292929;
-
-    --color-on-brand: #ffffff;
-
-    --color-muted: #141414;
-    --color-muted-foreground: #adadad;
-
-    --color-accent: #3d3d3d;
-
-    --color-destructive: #dc626d;
-    --color-destructive-foreground: #ffffff;
-
-    --color-success: #54b054;
-    --color-success-foreground: #ffffff;
-
-    --color-border: #525252;
-    --color-ring: #479ef5;
-
-    --color-brand:            #115ea3;
-    --color-brand-foreground: #479ef5;
-    --color-hover:            rgba(255, 255, 255, 0.09);
-    --color-emphasis-foreground: #ffffff;
-  }
 }
 
 @layer base {

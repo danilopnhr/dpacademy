@@ -129,3 +129,17 @@ visuais, leitura com o Narrador.
     `scripts/validate-visual.spec.mjs` estoura o limite de 30 s, e `src/main.spec.tsx` espera o
     nome acessível do `App.tsx` original, trocado pela tela de teste da viabilidade (T009 e T010
     reescrevem o `App.tsx`).
+- **T009**: tema DataPin. A fonte de verdade dos visuais é o `src/global.css`, que os componentes
+  leem por `useCssTheme()`:
+  - **Cores:** séries `--color-data-1` a `--color-data-10` com os `dataColors` do relatório, mais
+    `#0D0D0D` e `#4D380B`; fundo `#F5F5F5`; visuais em branco; texto `#1A1A1A` e `#595959`; marca
+    `#C89B3C`; texto em destaque e foco `#8A6514`; erro `#A8322A`; sucesso `#237A3B`.
+  - **Fontes:** Georgia nos títulos de página; Montserrat no texto, nos títulos de visual e nos
+    valores de cartão, com Segoe UI de reserva. A Montserrat vai no bundle pelo
+    `@fontsource/montserrat` 5.3.0 (OFL), sem CDN.
+  - **Só tema claro, como o relatório:** saiu o bloco `.dark`, e o `useAppTheme` retira a classe
+    `dark` que o portal põe. Isso resolve o contraste baixo da viabilidade.
+  - **TypeScript:** `src/tema/datapin.ts` tem os mesmos valores, e `datapin.spec.ts` confere que o
+    CSS e o TS são iguais (5 testes).
+  - **Conferência:** `tsc -b` e `vite build` passam. No vitest, 196 passam e 1 falha: o
+    `main.spec.tsx` já falhava por causa do `App.tsx` da viabilidade, que a T010 troca.
