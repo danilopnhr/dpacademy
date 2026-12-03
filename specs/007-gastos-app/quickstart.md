@@ -101,3 +101,17 @@ visuais, leitura com o Narrador.
   tema escuro do portal, e o texto escuro do teste ficou com pouco contraste (resolver em T009). O
   tempo exibido (12 ms) não vale: o cronômetro do teste parou antes da consulta (medir em T011).
 - **T003**: seguir.
+
+### 2026-12-03: projeto no repositório (T004–T006)
+
+- **T004**: projeto da viabilidade copiado para `apps/app-gastos-parlamentares/` (97 arquivos), sem
+  `node_modules`, `dist`, `.env.local`, `rayfin/.env` (tem a chave publicável e o ID do tenant) e
+  `rayfin/.deployments.json`. Também ficaram de fora três arquivos do template que só valem para os
+  repositórios da Microsoft: `.github/workflows/codeql.yml`, que o GitHub não roda numa subpasta,
+  `CODE_OF_CONDUCT.md` e `SECURITY.md`. O `LICENSE` (MIT) do template ficou. `rayfin/rayfin.yml`
+  conferido: conector `smgastos`, `type: fabric-semanticmodel`, `operations: executeQuery`,
+  `auth.type: delegated`, `workspaceId`/`itemId` de dev; hospedagem `assetAccess: protected`.
+- **T005**: `.gitignore` da raiz com `node_modules/`, `dist`, `.env*` e `rayfin/.env*` do app,
+  `rayfin/.deployments.json`, `rayfin/.temp/`, cache de esquema e relatórios do Playwright; o
+  `.gitignore` do template, dentro da pasta do app, continua valendo.
+- **T006**: regra `app-<case>-<assunto>` e decisão de deixar o `AppBackend` fora do Git (research R4).

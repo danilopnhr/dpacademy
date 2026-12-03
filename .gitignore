@@ -25,3 +25,16 @@ data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Fabric App (feature 007): dependências, build, ambiente da CLI e testes visuais
+node_modules/
+apps/**/dist/
+apps/**/rayfin/.env
+apps/**/rayfin/.env*
+apps/**/rayfin/.deployments.json
+apps/**/rayfin/.temp/
+apps/**/.env*
+apps/**/.schema/
+apps/**/.fabric-app-semantic-model-tools-*
+test-results/
+playwright-report/
