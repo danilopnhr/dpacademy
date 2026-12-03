@@ -1,0 +1,24 @@
+{
+  "quando": "2026-12-03T18:29:03Z",
+  "modelo": "sm-gastos (ws-dev-dpacademy)",
+  "dataDosDados": "Dados de 02/12/2026",
+  "pagina": "comum",
+  "filtros": {},
+  "consultas": [
+    {
+      "nome": "dataDosDados",
+      "filtros": {},
+      "dax": "EVALUATE ROW(\"Data dos dados\", [Texto da data dos dados])",
+      "colunas": [
+        "[Data dos dados]"
+      ],
+      "linhas": [
+        {
+          "[Data dos dados]": "Dados de 02/12/2026"
+        }
+      ],
+      "ms": 1134,
+      "erro": null
+    }
+  ]
+}

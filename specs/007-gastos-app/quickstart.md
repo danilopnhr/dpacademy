@@ -181,3 +181,17 @@ visuais, leitura com o Narrador.
     TREATAS({"Saúde", "Educação"}, 'Função'[Função]))` deu os mesmos `[Emendas pago]` por ano
     (2019–2026) que o `TREATAS` direto no `SUMMARIZECOLUMNS`, e o `ROW` com filtro funciona.
   - **Testes:** 11 casos em `cliente.spec.ts`. Vitest: 214 passam e nenhum falha.
+- **T012**: `tools/app/conferir_paridade.ps1 -Pagina <pagina> [-Filtros @{...} -Rotulo <x>]`:
+  - **De onde vêm as consultas:** o script não copia o DAX. O `tools/app/consultas_app.mjs` carrega
+    os arquivos `src/consultas/*.ts` do app com o Node 24, que remove os tipos sozinho, e monta o
+    DAX com o mesmo `src/consultas/filtros.ts` do app. A montagem dos filtros saiu do `cliente.ts`
+    para esse arquivo sem React.
+  - **Filtros:** cada consulta recebe só os filtros que declara. O script recusa filtro que nenhuma
+    consulta da página aceita, e filtro sem rótulo.
+  - **Execução:** cada consulta vai à API `executeQueries` do `sm-gastos` de dev, com a conta do az.
+    O script usa o `tools/relatorio/comum.ps1`, sem GUID fixo; o tenant vem de
+    `$env:FABRIC_TENANT_ID`.
+  - **Saída:** `evidencias/paridade-<pagina>[-<rotulo>].json`, com a data dos dados e, por
+    consulta, o DAX, as colunas, as linhas e o tempo.
+  - **Primeira execução (`comum`):** `dataDosDados` devolveu "Dados de 02/12/2026" em cerca de
+    1,1 s (`evidencias/paridade-comum.json`).
