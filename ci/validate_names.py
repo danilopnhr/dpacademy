@@ -49,6 +49,9 @@ ITEM_RULES: dict[str, tuple[str, re.Pattern[str]]] = {
     ),
     "SemanticModel": ("sm-<case>", re.compile(rf"^sm-{NOME}$")),
     "Report": ("rpt-<case>-<assunto>", re.compile(rf"^rpt-{NOME}-{NOME}$")),
+    # Fabric App (feature 007): o item fica fora de workspace/ (research R4 da 007), mas a regra
+    # existe para o nome ser conferido se um dia entrar.
+    "AppBackend": ("app-<case>-<assunto>", re.compile(rf"^app-{NOME}-{NOME}$")),
 }
 
 _TABELA = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")

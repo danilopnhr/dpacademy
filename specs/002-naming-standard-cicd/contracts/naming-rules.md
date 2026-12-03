@@ -22,6 +22,7 @@ Lidos de `workspace/**/.platform` (`metadata.type`, `metadata.displayName`).
 | `DataPipeline` | `^pl-SEQ-(bronze\|silver\|gold\|orq)-NOME-NOME$` | `pl-010-orq-gastos-diario` |
 | `SemanticModel` | `^sm-NOME$` | `sm-gastos` |
 | `Report` | `^rpt-NOME-NOME$` | `rpt-gastos-parlamentares` |
+| `AppBackend` | `^app-NOME-NOME$` | `app-gastos-parlamentares` |
 | qualquer outro | sem regra: **bloqueia** com "tipo sem regra" | — |
 
 Regras adicionais:

@@ -84,13 +84,50 @@ Princípio III. Publicar só em dev mantém prd intocado e limita a exceção.
 **Alternatives considered**: publicar à mão também em prd (viola III sem ganho para a comparação);
 workspace separado (exigiria justificativa de capacidade e duplicaria permissões no modelo).
 
+**Decisão da T006 (2026-12-03): o `AppBackend` fica fora de `workspace/`.** Os commits pela Git
+integration do ws-dev são seletivos, sem o item. A definição baixada pela API `getDefinition` tem
+quatro partes:
+
+- `rayfin.yml`: autenticação, hospedagem estática `anonymousAccess: false` e o conector `smgastos`
+  (`fabric-semanticmodel`, `executeQuery`, `auth.type: delegated`) com o `workspaceId` e o
+  `itemId` do `sm-gastos` de dev;
+- `.fabric-app-metadata.json`: versões de `@microsoft/rayfin-auth` e `@microsoft/rayfin-cli`;
+- `frontend/static-app.zip`: o build do frontend, com cerca de 1 MB compactado, incluindo um
+  `index-*.js` de 2,4 MB e um arquivo de localização para cada idioma;
+- `.platform`.
+
+Nenhuma parte tem segredo: o conector usa a identidade de quem abre o app. Mesmo assim, o item não
+entra no Git, por três motivos:
+
+1. O zip é um artefato de build, gerado de novo a cada `rayfin up` a partir do código em
+   `apps/app-gastos-parlamentares/`. Versionar os dois duplica o código, e o diff do zip não dá
+   para revisar.
+2. O bundle embute a URL do backend do app, com o ID do tenant, do ws-dev e do item. O ID do
+   tenant não está em nenhum arquivo do repositório público: os `tools/` o leem de
+   `$env:FABRIC_TENANT_ID`.
+3. Não há para onde o item ir. O `deploy-prd` publica só os tipos de `TIPOS_BASE` e
+   `TIPOS_OPCIONAIS` de `ci/deploy.py`, e o app é publicado só em dev, à mão. No Git, o item
+   seria uma cópia sem uso.
+
+A User Data Function `app_gastos_parlamentares_connector`, criada pelo `rayfin up`, não aparece
+no status da Git integration.
+
+**Consequência**: o status da Git integration do ws-dev mostra o `app-gastos-parlamentares` como
+`Added` enquanto o item existir. Todo commit pelo portal tem de deixá-lo desmarcado. Atualizar o
+workspace a partir do Git não o afeta, desde que a atualização não peça para sobrescrever itens
+(`allowOverrideItems`). Um commit pelo portal vai direto para `dev`, sem PR. Se o item entrar por
+engano, o ID do tenant fica no histórico público, e nenhuma validação barra isso: o
+`validate_names.py` aceita o nome, porque a regra do `AppBackend` existe. Nesse caso, remover a
+pasta `workspace/app-gastos-parlamentares.AppBackend/` com um commit em seguida.
+
 ## R5. Nomenclatura do item
 
 **Decision**: regra `app-<case>-<assunto>`, item `app-gastos-parlamentares`, registrada em
 `docs/padrao-nomenclatura.md`. A viabilidade mostrou o tipo `AppBackend` na Git integration, então o
 `validate_names.py` ganha a regra para `AppBackend`. A User Data Function do conector
-(`app_<projeto>_connector`) tem o nome gerado pela CLI e fica como exceção documentada, junto com a
-decisão de versionar ou não o `AppBackend` pela Git integration (T006).
+(`app_<projeto>_connector`) tem o nome gerado pela CLI e fica como exceção documentada. Regra,
+exceção e caso de teste entraram na T006; a decisão de deixar o `AppBackend` fora do Git está
+em R4.
 
 **Rationale**: Princípio IV pede a regra de um tipo novo na feature que o cria. O par
 `rpt-gastos-parlamentares` / `app-gastos-parlamentares` deixa claro que são duas versões do mesmo
