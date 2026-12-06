@@ -6,7 +6,8 @@ produção só pelo PR `dev` → `main` e o `deploy-prd`.
 
 | Arquivo | O que faz |
 |---|---|
-| `gerar_pbir.py` | Gera o rascunho PBIR completo (capa, páginas, visuais, navegação) numa pasta fora do repositório. O tema e o logo vêm de `workspace/` (só leitura). |
+| `gerar_pbir.py` | Gera o rascunho PBIR completo (capa, páginas, visuais, navegação) numa pasta fora do repositório, na identidade DANPNHR (capa Dark Premium, páginas Light Editorial; guia em `.design system/`). |
+| `tema-dpacademy.json` | Fonte do tema do relatório (paleta e fontes DANPNHR); o gerador o copia para o rascunho, e o app confere suas cores contra ele. |
 | `publicar_rpt.ps1` | Publica o rascunho no ws-dev (`updateDefinition`; cria o relatório se ele não existir). |
 | `publicar_sm.ps1` | Publica um rascunho TMDL do `sm-gastos` no ws-dev e pede o refresh que reenquadra o modelo. |
 | `baixar_definicao.ps1` | Baixa a definição atual de um relatório ou modelo do ws-dev (só leitura). |

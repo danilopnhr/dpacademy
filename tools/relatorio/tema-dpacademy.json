@@ -1,0 +1,193 @@
+{
+  "name": "danpnhr-light-editorial",
+  "dataColors": [
+    "#C5C9CE",
+    "#17191D",
+    "#62676E",
+    "#B5121B",
+    "#202328",
+    "#8E939A",
+    "#ECEEF0",
+    "#08090B"
+  ],
+  "background": "#FFFFFF",
+  "secondaryBackground": "#F4F5F6",
+  "foreground": "#202328",
+  "foregroundNeutralSecondary": "#62676E",
+  "foregroundNeutralTertiary": "#62676E",
+  "backgroundLight": "#F4F5F6",
+  "backgroundNeutral": "#D9DDE1",
+  "tableAccent": "#17191D",
+  "good": "#17191D",
+  "neutral": "#62676E",
+  "bad": "#B5121B",
+  "maximum": "#17191D",
+  "center": "#8E939A",
+  "minimum": "#F4F5F6",
+  "hyperlink": "#17191D",
+  "visitedHyperlink": "#17191D",
+  "textClasses": {
+    "callout": {
+      "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+      "fontSize": 30,
+      "color": "#202328"
+    },
+    "title": {
+      "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+      "fontSize": 15,
+      "color": "#202328"
+    },
+    "header": {
+      "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+      "fontSize": 12,
+      "color": "#202328"
+    },
+    "label": {
+      "fontFace": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
+      "fontSize": 10,
+      "color": "#62676E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false,
+            "radius": 6
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+            "fontSize": 15,
+            "fontColor": {
+              "solid": {
+                "color": "#202328"
+              }
+            }
+          }
+        ],
+        "padding": [
+          {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        ]
+      }
+    },
+    "columnChart": {
+      "*": {
+        "padding": [
+          {
+            "top": 12,
+            "bottom": 12,
+            "left": 16,
+            "right": 16
+          }
+        ]
+      }
+    },
+    "clusteredColumnChart": {
+      "*": {
+        "padding": [
+          {
+            "top": 12,
+            "bottom": 12,
+            "left": 16,
+            "right": 16
+          }
+        ]
+      }
+    },
+    "barChart": {
+      "*": {
+        "padding": [
+          {
+            "top": 12,
+            "bottom": 12,
+            "left": 16,
+            "right": 16
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "padding": [
+          {
+            "top": 12,
+            "bottom": 12,
+            "left": 16,
+            "right": 16
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5F6"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5F6"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "basicShape": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}
