@@ -5,7 +5,7 @@
     "x": 32,
     "y": 118,
     "z": 400,
-    "width": 920,
+    "width": 860,
     "height": 44,
     "tabOrder": 400
   },
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "11pt",
-                      "color": "#62676E"
+                      "color": "#C5C9CE"
                     }
                   }
                 ]

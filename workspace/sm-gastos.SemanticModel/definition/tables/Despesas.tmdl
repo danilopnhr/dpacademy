@@ -90,13 +90,13 @@ table Despesas
 
 	measure 'Cor de fundo do mapa de calor' =
 			VAR f = [Faixa do mapa de calor]
-			RETURN IF(NOT ISBLANK(f), SWITCH(f, 1, "#F4F5F6", 2, "#D9DDE1", 3, "#C5C9CE", 4, "#8E939A", 5, "#62676E", 6, "#17191D"))
+			RETURN IF(NOT ISBLANK(f), SWITCH(f, 1, "#2A2D33", 2, "#4D262D", 3, "#6F1F27", 4, "#921921", 5, "#B5121B", 6, "#F02A32"))
 		displayFolder: Página Calendário
 		lineageTag: 72c1ce1b-d61f-5e9f-9788-588627406fe6
 
 	measure 'Cor da fonte do mapa de calor' =
 			VAR f = [Faixa do mapa de calor]
-			RETURN IF(NOT ISBLANK(f), IF(f >= 5, "#FFFFFF", "#202328"))
+			RETURN IF(NOT ISBLANK(f), IF(f = 6, "#08090B", "#ECEEF0"))
 		displayFolder: Página Calendário
 		lineageTag: 1aabad3f-86f8-55fa-bdb1-c6d36c4ddcfb
 
@@ -408,35 +408,35 @@ table Despesas
 	measure 'Cor da variação do último período' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Último período completo, variação]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#B5121B", v < 0, "#17191D", "#62676E")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: 6ceba16c-7c51-4ec0-9f4a-d48bdb9f003a
 
 	measure 'Cor da variação do acumulado' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Acumulado no ano, variação]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#B5121B", v < 0, "#17191D", "#62676E")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: aaffb948-744a-4e33-8242-4cc2124caac0
 
 	measure 'Cor da variação do gasto no ano' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Variação do gasto no ano]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#B5121B", v < 0, "#17191D", "#62676E")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: fa3586dc-156c-46f1-ba0c-0621941c49bb
 
 	measure 'Cor da variação do gasto médio' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Variação do gasto médio por deputado]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#B5121B", v < 0, "#17191D", "#62676E")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: 35ead460-11cb-4bbb-ad24-685876097bb7
 
 	measure 'Cor do crescimento da divulgação' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Crescimento da divulgação]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#B5121B", v < 0, "#17191D", "#62676E")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: e15e0668-cc02-4bc7-8946-68877c8a066e
 

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "co_wordmark",
   "position": {
-    "x": 36,
-    "y": 16,
+    "x": 32,
+    "y": 26,
     "z": 100,
-    "width": 156,
-    "height": 40,
+    "width": 164,
+    "height": 38,
     "tabOrder": 100
   },
   "visual": {
@@ -23,10 +23,11 @@
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
-                      "color": "#17191D"
+                      "color": "#C5C9CE"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }

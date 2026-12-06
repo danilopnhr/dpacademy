@@ -108,7 +108,7 @@ table Emendas
 	measure 'Cor da variação das individuais' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Individuais 2022 para 2023]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#B5121B", v < 0, "#17191D", "#62676E")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: 8c0ed95d-d06a-4da0-8165-4efda3e51d0c
 
@@ -185,7 +185,7 @@ table Emendas
 	/// Formatação condicional: verde quando sobe, vermelho quando cai.
 	measure 'Cor da variação das emendas' =
 			VAR v = [Variação das emendas individuais]
-			RETURN SWITCH(TRUE(), ISBLANK(v), "#62676E", v > 0, "#B5121B", v < 0, "#17191D", "#62676E")
+			RETURN SWITCH(TRUE(), ISBLANK(v), "#C5C9CE", v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Página Por deputado
 
 	/// Participação de cada função ou localidade no valor pago em emendas individuais.

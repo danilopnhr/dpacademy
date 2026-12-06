@@ -129,7 +129,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#62676E'"
+                      "Value": "'#C5C9CE'"
                     }
                   }
                 }
@@ -194,7 +194,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#202328'"
+                      "Value": "'#ECEEF0'"
                     }
                   }
                 }
@@ -239,7 +239,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#202328'"
+                      "Value": "'#08090B'"
                     }
                   }
                 }
@@ -261,7 +261,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#ECEEF0'"
                     }
                   }
                 }
@@ -302,7 +302,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#ECEEF0'"
                     }
                   }
                 }
@@ -327,48 +327,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Comissão'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Tipo de emenda"
-                          }
-                        },
-                        "Property": "Grupo emenda"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Relator'"
+                        "Value": "'Bancada'"
                       }
                     }
                   }
@@ -407,7 +366,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#202328'"
+                      "Value": "'#ECEEF0'"
                     }
                   }
                 }
@@ -431,7 +390,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17191D'"
+                      "Value": "'#B5121B'"
                     }
                   }
                 }
@@ -457,47 +416,6 @@
                     "Right": {
                       "Literal": {
                         "Value": "'Individual'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C5C9CE'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Tipo de emenda"
-                          }
-                        },
-                        "Property": "Grupo emenda"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Bancada'"
                       }
                     }
                   }
@@ -538,6 +456,47 @@
                     },
                     "Right": {
                       "Literal": {
+                        "Value": "'Bancada'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8E939A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Tipo de emenda"
+                          }
+                        },
+                        "Property": "Grupo emenda"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
                         "Value": "'Comissão'"
                       }
                     }
@@ -554,7 +513,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B5121B'"
+                      "Value": "'#C5C9CE'"
                     }
                   }
                 }
@@ -611,6 +570,37 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17191D'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
                 }
               }
             }
