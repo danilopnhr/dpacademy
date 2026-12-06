@@ -1,6 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
 
-import logo from "@/assets/logo-datapin.png";
 import { PilulaData } from "./PilulaData";
 
 interface CabecalhoProps {
@@ -12,16 +11,16 @@ interface CabecalhoProps {
 
 /**
  * Cabeçalho comum (contrato do relatório, "Comum a todas as páginas de conteúdo"): cartão branco
- * com o logo DataPin, filete dourado, "RELATÓRIO GASTOS PARLAMENTARES" e o nome da página; à
- * direita, os filtros da página e a pílula com a data dos dados. O app não tem capa, então não há
- * o botão "← Capa".
+ * com o wordmark DANPNHR em Cinzel, filete vermelho, "RELATÓRIO GASTOS PARLAMENTARES" e o nome da
+ * página; à direita, os filtros da página e a pílula com a data dos dados. O app não tem capa,
+ * então não há o botão "← Capa".
  */
 export function Cabecalho({ pagina, filtros }: CabecalhoProps): ReactElement {
     return (
-        <header className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-lg bg-card px-5 py-3 shadow-container-2">
+        <header className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-md border border-border bg-card px-5 py-3">
             <div className="flex items-center gap-4">
-                <img src={logo} alt="DataPin" className="h-9 w-auto" />
-                <span aria-hidden="true" className="h-9 w-[3px] bg-brand" />
+                <p className="font-display text-500 font-semibold text-danpnhr-grafite" translate="no">DANPNHR</p>
+                <span aria-hidden="true" className="h-9 w-[2px] bg-brand" />
                 <div className="leading-tight">
                     <p className="text-200 font-semibold tracking-wide text-muted-foreground">
                         RELATÓRIO GASTOS PARLAMENTARES

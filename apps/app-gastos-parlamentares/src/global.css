@@ -4,38 +4,39 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Tema DataPin (feature 007, T009): mesmos tokens do tema do relatório. Os valores estão também
-   em src/tema/datapin.ts, e datapin.spec.ts confere que os dois são iguais. Só tema claro, como o
-   relatório: não há bloco .dark, e useAppTheme ignora o tema escuro do portal e do sistema. */
+/* Tema DANPNHR, versão Light Editorial (.design system/DANPNHR_Design_System_Brand_Book.md, §9 e §12):
+   mesmos tokens do tema do relatório (tools/relatorio/tema-dpacademy.json). Os valores estão também
+   em src/tema/danpnhr.ts, e danpnhr.spec.ts confere que os três dizem o mesmo. Só tema claro, como o
+   relatório: não há bloco .dark, e useAppTheme ignora o tema escuro do portal e do sistema.
+   Vermelho só para destaque e alerta (§4.4); grafite é a cor estrutural. */
 
 /* These tokens are consumed directly as CSS variables, so emit them
    even when no Tailwind utility references them. */
 @theme static {
   --grid-gap: calc(var(--spacing) * 4);
   --radius-scale: 1;
-  --color-brand:            #C89B3C;  /* superfícies de marca (dourado DataPin) */
-  --color-brand-foreground: #8A6514;  /* texto em destaque sobre fundo claro (5,31:1) */
+  --color-brand:            #B5121B;  /* filete de marca do cabeçalho (Blood Red) */
+  --color-brand-foreground: #B5121B;  /* texto em destaque sobre fundo claro (6,9:1) */
   --color-hover:            rgba(0, 0, 0, 0.04);  /* row/cell hover surface in DataGrid + visuals */
-  --color-emphasis-foreground: #1A1A1A;  /* page and visual titles, KPI values */
+  --color-emphasis-foreground: #17191D;  /* títulos de página e de visual, valores de cartão (grafite) */
 
-  /* Séries dos gráficos: dataColors do relatório, mais o preto e a faixa mais escura do mapa de calor */
-  --color-data-1:  #B88A2E;
-  --color-data-2:  #1A1A1A;
-  --color-data-3:  #8C8C8C;
-  --color-data-4:  #C89B3C;
-  --color-data-5:  #595959;
-  --color-data-6:  #A6A6A6;
-  --color-data-7:  #E6C76A;
-  --color-data-8:  #8A6514;
-  --color-data-9:  #0D0D0D;
-  --color-data-10: #4D380B;
+  /* Séries dos gráficos: dataColors do relatório (prata, grafite, aço, vermelho...), mais aço e grafite */
+  --color-data-1:  #C5C9CE;
+  --color-data-2:  #17191D;
+  --color-data-3:  #62676E;
+  --color-data-4:  #B5121B;
+  --color-data-5:  #202328;
+  --color-data-6:  #8E939A;
+  --color-data-7:  #ECEEF0;
+  --color-data-8:  #08090B;
+  --color-data-9:  #62676E;
+  --color-data-10: #17191D;
 
-  /* Cores DataPin usadas pelos componentes do app (cabeçalho, abas, variações) */
-  --color-datapin-preto:      #0D0D0D;
-  --color-datapin-ouro-claro: #E6C76A;
-  --color-datapin-cinza:      #8C8C8C;  /* contorno das abas (3,4:1 no branco) */
-  --color-datapin-verde:      #237A3B;
-  --color-datapin-vermelho:   #A8322A;
+  /* Cores DANPNHR usadas pelos componentes do app (cabeçalho, abas, pílula da data) */
+  --color-danpnhr-grafite:  #17191D;  /* pílula da data e aba atual */
+  --color-danpnhr-gelo:     #ECEEF0;  /* texto sobre o grafite */
+  --color-danpnhr-aco:      #62676E;  /* contorno das abas (5,9:1 no branco) */
+  --color-danpnhr-vermelho: #B5121B;
 
   --font-page-title: var(--font-heading);
   --font-page-subtitle: var(--font-base);
@@ -59,26 +60,26 @@
 @theme {
   /* Color tokens — light theme
      Usage: bg-*, text-*, border-* (e.g. bg-brand text-on-brand). */
-  --color-background: #F5F5F5;                                       /* fundo da página */
-  --color-foreground: #1A1A1A;                                       /* texto principal */
+  --color-background: #F4F5F6;                                       /* fundo da página (Mist Gray) */
+  --color-foreground: #202328;                                       /* texto principal (Charcoal) */
 
   --color-card: #FFFFFF;                                             /* visuais e cabeçalho */
 
-  --color-on-brand: #0D0D0D;                                         /* texto sobre o dourado da marca */
+  --color-on-brand: #FFFFFF;                                         /* texto sobre o vermelho da marca */
 
-  --color-muted: #F5F5F5;                                            /* subtle backgrounds */
-  --color-muted-foreground: #595959;                                 /* texto secundário e rótulos */
+  --color-muted: #F4F5F6;                                            /* subtle backgrounds */
+  --color-muted-foreground: #62676E;                                 /* texto secundário e rótulos (Slate) */
 
-  --color-accent: #F5F5F5;                                           /* accent highlights */
+  --color-accent: #F4F5F6;                                           /* accent highlights */
 
-  --color-destructive: #A8322A;                                      /* erro e verificação reprovada */
+  --color-destructive: #B5121B;                                      /* erro e verificação reprovada */
   --color-destructive-foreground: #FFFFFF;
 
-  --color-success: #237A3B;                                          /* success surfaces */
+  --color-success: #17191D;                                          /* sucesso em grafite: o guia não tem verde */
   --color-success-foreground: #FFFFFF;
 
-  --color-border: #E6E6E6;                                           /* borda neutra do relatório */
-  --color-ring: #8A6514;                                             /* foco (5,31:1 no branco) */
+  --color-border: #D9DDE1;                                           /* bordas e divisores (Soft Steel) */
+  --color-ring: #17191D;                                             /* foco (grafite) */
 
   --shadow-container-2:  var(--shadow-xs);
   --shadow-container-4:  var(--shadow-sm);
@@ -137,13 +138,15 @@
 
   /* Font Families
      Usage: font-* (e.g. font-heading, font-base) */
-  /* títulos de página, como no relatório */
-  --font-heading: Georgia, 'Times New Roman', serif;
+  /* wordmark DANPNHR (Cinzel, §5.1) */
+  --font-display: Cinzel, Georgia, 'Times New Roman', serif;
+  /* títulos de página em Inter SemiBold (H1 do guia, §5.2), como no relatório */
+  --font-heading: var(--font-base);
   /* texto, rótulos, títulos de visual e valores de cartão */
-  --font-base: Montserrat, 'Segoe UI', 'Segoe UI Web (West European)',
+  --font-base: Inter, 'Segoe UI', 'Segoe UI Web (West European)',
     -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
   --font-monospace: Consolas, 'Courier New', Courier, monospace;     /* code, pre-formatted text */
-  --font-numeric: var(--font-base);                                 /* valores de cartão em Montserrat, como no relatório */
+  --font-numeric: var(--font-base);                                 /* valores de cartão em Inter, como no relatório */
 
   /* Icon Sizes — 100-based scale
      Usage: icon-size-* custom utility (e.g. icon-size-200) */

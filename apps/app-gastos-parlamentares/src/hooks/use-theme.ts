@@ -8,7 +8,7 @@
 import { useEffect } from "react";
 
 /**
- * Tema DataPin (feature 007, T009): só claro, como o relatório. O template seguia o
+ * Tema DANPNHR Light Editorial (feature 007, T009): só claro, como o relatório. O template seguia o
  * `data-appearance` do portal e a preferência do sistema; no portal escuro, o texto escuro do tema
  * ficava com pouco contraste (viabilidade, T002). Aqui a classe `dark` é retirada do `<html>` e não
  * volta, mesmo que o portal a ponha depois.

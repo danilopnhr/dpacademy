@@ -37,7 +37,7 @@ describe("layout comum", () => {
 
     it("mostra o cabeçalho, a primeira página e a origem dos dados", () => {
         render(<App />);
-        expect(screen.getByRole("img", { name: "DataPin" })).toBeInTheDocument();
+        expect(screen.getByText("DANPNHR")).toBeInTheDocument();
         expect(screen.getByText("RELATÓRIO GASTOS PARLAMENTARES")).toBeInTheDocument();
         expect(screen.getByRole("tab", { name: "Emendas" })).toHaveAttribute("aria-selected", "true");
         expect(screen.getByRole("tabpanel")).toHaveAccessibleName("Emendas");
