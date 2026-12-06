@@ -11,8 +11,8 @@ interface AbasProps {
 }
 
 /**
- * Abas das páginas, como as do rodapé do relatório: brancas com contorno aço; a atual em grafite
- * com texto Ice Silver. Segue o padrão de abas da WAI-ARIA: setas e Home/End mudam de aba, e só
+ * Abas das páginas, como as do rodapé do relatório: grafite com contorno aço; a atual invertida, em Ice Silver
+ * com texto Obsidian. Segue o padrão de abas da WAI-ARIA: setas e Home/End mudam de aba, e só
  * a aba atual entra na ordem do Tab.
  */
 export function Abas({ paginas, atual, painel, aoEscolher }: AbasProps): ReactElement {
@@ -49,10 +49,10 @@ export function Abas({ paginas, atual, painel, aoEscolher }: AbasProps): ReactEl
                         onClick={() => aoEscolher(pagina)}
                         onKeyDown={(evento) => aoTeclar(evento, indice)}
                         className={
-                            "rounded-md border px-4 py-1.5 text-200 font-semibold outline-none "
+                            "rounded-cartao border px-4 py-1.5 text-200 font-semibold outline-none "
                             + "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 "
                             + (selecionada
-                                ? "border-danpnhr-grafite bg-danpnhr-grafite text-danpnhr-gelo"
+                                ? "border-danpnhr-vermelho bg-danpnhr-vermelho text-danpnhr-gelo"
                                 : "border-danpnhr-aco bg-card text-foreground hover:bg-hover")
                         }
                     >

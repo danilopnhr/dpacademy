@@ -1,5 +1,5 @@
-// Tema DANPNHR do app-gastos-parlamentares (feature 007, research R6), versão Light Editorial do
-// guia `.design system/DANPNHR_Design_System_Brand_Book.md` (§9, §12).
+// Tema DANPNHR do app-gastos-parlamentares (feature 007, research R6), versão Dark Premium do guia
+// `.design system/DANPNHR_Design_System_Brand_Book.md` (§8, §12), como o relatório.
 //
 // Os mesmos tokens do tema do relatório (tools/relatorio/tema-dpacademy.json), para que a diferença
 // visual entre app e relatório venha da plataforma, não de escolhas de design (FR-005).
@@ -8,48 +8,47 @@
 // leem as variáveis CSS (`--color-*`, `--color-data-*`, `--font-*`) por `useCssTheme()`. Este
 // arquivo guarda os mesmos valores para o código TypeScript (componentes do cabeçalho, das abas e
 // anotações), e o teste `danpnhr.spec.ts` confere que os dois estão iguais. As cores que dependem do
-// valor (mapa de calor, variações, qualidade) vêm das medidas de cor do modelo, como no relatório.
+// valor (mapa de calor, variações, qualidade) vêm das medidas de cor do modelo, como no relatório,
+// e já assumem fundo escuro.
 
-/** Paleta DANPNHR: principal (§4.1) e auxiliar da versão clara (§4.2). */
+/** Paleta DANPNHR (§4.1). */
 export const cores = {
-    /** Obsidian Black: o mais escuro da paleta. */
+    /** Obsidian Black: fundo da página e pílula da data. */
     obsidian: "#08090B",
-    /** Deep Graphite: estrutura (pílula da data, aba atual, série principal). */
+    /** Deep Graphite: cartões, cabeçalho e visuais. */
     grafite: "#17191D",
-    /** Steel Gray: texto secundário, contornos e série complementar (5,9:1 no branco). */
+    /** Grafite claro: bordas, divisores e fundos sutis sobre o grafite. */
+    linha: "#2A2D33",
+    /** Steel Gray: contornos e série complementar (3,1:1 no grafite; nunca texto). */
     aco: "#62676E",
-    /** Silver Metal: série complementar e detalhes metálicos; nunca texto sobre fundo claro. */
+    /** Entre aço e prata: série complementar. */
+    medio: "#8E939A",
+    /** Silver Metal: texto secundário, wordmark e série principal (cerca de 10:1 no grafite). */
     prata: "#C5C9CE",
-    /** Ice Silver: texto sobre o grafite (cerca de 15:1). */
+    /** Ice Silver: texto principal e aba atual. */
     gelo: "#ECEEF0",
-    /** Blood Red: série prioritária, alerta, variação para cima, filete do cabeçalho (6,9:1 no branco). */
+    /** Blood Red: filete de marca do cabeçalho e fundo da aba atual. */
     vermelho: "#B5121B",
-    /** Charcoal: texto principal. */
-    texto: "#202328",
-    /** Soft Steel: bordas e divisores. */
-    linha: "#D9DDE1",
-    /** Mist Gray: fundo da página. */
-    fundo: "#F4F5F6",
-    /** Editorial White: fundo dos visuais e do cabeçalho. */
-    branco: "#FFFFFF",
+    /** Ember Red: série prioritária, alerta e variação para cima (4,6:1 no grafite). */
+    ember: "#F02A32",
 } as const;
 
 /**
  * Cores das séries, na ordem dos `dataColors` do tema do relatório. Os componentes pedem dez
  * (`--color-data-1` a `--color-data-10`); as duas últimas, que o relatório não tem, repetem o aço e
- * o grafite, para não trazer cor de fora da paleta (§4.4).
+ * a prata, para não trazer cor de fora da paleta (§4.4).
  */
 export const series = [
-    cores.prata,
-    cores.grafite,
-    cores.aco,
     cores.vermelho,
-    cores.texto,
-    "#8E939A",
     cores.gelo,
+    cores.prata,
+    cores.ember,
+    cores.medio,
+    cores.linha,
+    cores.aco,
     cores.obsidian,
     cores.aco,
-    cores.grafite,
+    cores.prata,
 ] as const;
 
 /**

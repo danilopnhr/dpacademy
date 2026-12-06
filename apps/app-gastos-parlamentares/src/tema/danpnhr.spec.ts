@@ -30,19 +30,20 @@ describe("tema DANPNHR", () => {
     });
 
     it("usa só cores da paleta do guia", () => {
-        const paleta = new Set<string>([...Object.values(cores), "#8E939A"]);
+        const paleta = new Set<string>(Object.values(cores));
         series.forEach((cor) => expect(paleta).toContain(cor));
     });
 
-    it("usa os tokens de superfície e texto do relatório", () => {
-        expect(token("color-background")).toBe(cores.fundo);
-        expect(token("color-card")).toBe(cores.branco);
-        expect(token("color-foreground")).toBe(cores.texto);
-        expect(token("color-muted-foreground")).toBe(cores.aco);
+    it("usa os tokens escuros de superfície e texto do relatório", () => {
+        expect(token("color-background")).toBe(cores.obsidian);
+        expect(token("color-card")).toBe(cores.grafite);
+        expect(token("color-foreground")).toBe(cores.gelo);
+        expect(token("color-muted-foreground")).toBe(cores.prata);
         expect(token("color-border")).toBe(cores.linha);
         expect(token("color-brand")).toBe(cores.vermelho);
-        expect(token("color-destructive")).toBe(cores.vermelho);
-        expect(token("color-danpnhr-grafite")).toBe(cores.grafite);
+        expect(token("color-destructive")).toBe(cores.ember);
+        expect(token("color-danpnhr-obsidian")).toBe(cores.obsidian);
+        expect(token("color-danpnhr-prata")).toBe(cores.prata);
         expect(token("color-danpnhr-gelo")).toBe(cores.gelo);
         expect(token("color-danpnhr-aco")).toBe(cores.aco);
     });
@@ -55,7 +56,11 @@ describe("tema DANPNHR", () => {
         expect(token("font-visual-title")).toBe("var(--font-base)");
     });
 
-    it("não tem tema escuro", () => {
+    it("arredonda os cartões em 20 px, como o relatório", () => {
+        expect(token("radius-cartao")).toBe("20px");
+    });
+
+    it("não tem bloco .dark (os tokens já são escuros)", () => {
         expect(css).not.toMatch(/\.dark\s*\{/);
     });
 });

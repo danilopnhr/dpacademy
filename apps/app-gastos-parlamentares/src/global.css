@@ -4,11 +4,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Tema DANPNHR, versão Light Editorial (.design system/DANPNHR_Design_System_Brand_Book.md, §9 e §12):
+/* Tema DANPNHR, versão Dark Premium (.design system/DANPNHR_Design_System_Brand_Book.md, §8 e §12):
    mesmos tokens do tema do relatório (tools/relatorio/tema-dpacademy.json). Os valores estão também
    em src/tema/danpnhr.ts, e danpnhr.spec.ts confere que os três dizem o mesmo. Só tema claro, como o
-   relatório: não há bloco .dark, e useAppTheme ignora o tema escuro do portal e do sistema.
-   Vermelho só para destaque e alerta (§4.4); grafite é a cor estrutural. */
+   relatório. Os tokens já são escuros (não há bloco .dark), e useAppTheme ignora a escolha de tema
+   do portal e do sistema. Vermelho (Ember no dado) só para destaque e alerta (§4.4). */
 
 /* These tokens are consumed directly as CSS variables, so emit them
    even when no Tailwind utility references them. */
@@ -16,27 +16,28 @@
   --grid-gap: calc(var(--spacing) * 4);
   --radius-scale: 1;
   --color-brand:            #B5121B;  /* filete de marca do cabeçalho (Blood Red) */
-  --color-brand-foreground: #B5121B;  /* texto em destaque sobre fundo claro (6,9:1) */
-  --color-hover:            rgba(0, 0, 0, 0.04);  /* row/cell hover surface in DataGrid + visuals */
-  --color-emphasis-foreground: #17191D;  /* títulos de página e de visual, valores de cartão (grafite) */
+  --color-brand-foreground: #F02A32;  /* texto em destaque sobre o grafite (Ember, 4,6:1) */
+  --color-hover:            rgba(255, 255, 255, 0.06);  /* hover de linha e célula no DataGrid e nos visuais */
+  --color-emphasis-foreground: #ECEEF0;  /* títulos de página e de visual, valores de cartão (Ice Silver) */
 
   /* Séries dos gráficos: dataColors do relatório (prata, grafite, aço, vermelho...), mais aço e grafite */
-  --color-data-1:  #C5C9CE;
-  --color-data-2:  #17191D;
-  --color-data-3:  #62676E;
-  --color-data-4:  #B5121B;
-  --color-data-5:  #202328;
-  --color-data-6:  #8E939A;
-  --color-data-7:  #ECEEF0;
+  --color-data-1:  #B5121B;
+  --color-data-2:  #ECEEF0;
+  --color-data-3:  #C5C9CE;
+  --color-data-4:  #F02A32;
+  --color-data-5:  #8E939A;
+  --color-data-6:  #2A2D33;
+  --color-data-7:  #62676E;
   --color-data-8:  #08090B;
   --color-data-9:  #62676E;
-  --color-data-10: #17191D;
+  --color-data-10: #C5C9CE;
 
   /* Cores DANPNHR usadas pelos componentes do app (cabeçalho, abas, pílula da data) */
-  --color-danpnhr-grafite:  #17191D;  /* pílula da data e aba atual */
-  --color-danpnhr-gelo:     #ECEEF0;  /* texto sobre o grafite */
-  --color-danpnhr-aco:      #62676E;  /* contorno das abas (5,9:1 no branco) */
-  --color-danpnhr-vermelho: #B5121B;
+  --color-danpnhr-obsidian: #08090B;  /* pílula da data */
+  --color-danpnhr-prata:    #C5C9CE;  /* wordmark */
+  --color-danpnhr-gelo:     #ECEEF0;  /* texto da aba atual e da pílula da data */
+  --color-danpnhr-aco:      #62676E;  /* contorno das abas (3,1:1 no grafite) */
+  --color-danpnhr-vermelho: #B5121B;  /* filete do cabeçalho e fundo da aba atual (6,4:1 com o gelo) */
 
   --font-page-title: var(--font-heading);
   --font-page-subtitle: var(--font-base);
@@ -60,26 +61,26 @@
 @theme {
   /* Color tokens — light theme
      Usage: bg-*, text-*, border-* (e.g. bg-brand text-on-brand). */
-  --color-background: #F4F5F6;                                       /* fundo da página (Mist Gray) */
-  --color-foreground: #202328;                                       /* texto principal (Charcoal) */
+  --color-background: #08090B;                                       /* fundo da página (Obsidian) */
+  --color-foreground: #ECEEF0;                                       /* texto principal (Ice Silver) */
 
-  --color-card: #FFFFFF;                                             /* visuais e cabeçalho */
+  --color-card: #17191D;                                             /* visuais e cabeçalho (Deep Graphite) */
 
   --color-on-brand: #FFFFFF;                                         /* texto sobre o vermelho da marca */
 
-  --color-muted: #F4F5F6;                                            /* subtle backgrounds */
-  --color-muted-foreground: #62676E;                                 /* texto secundário e rótulos (Slate) */
+  --color-muted: #2A2D33;                                            /* fundos sutis */
+  --color-muted-foreground: #C5C9CE;                                 /* texto secundário e rótulos (prata) */
 
-  --color-accent: #F4F5F6;                                           /* accent highlights */
+  --color-accent: #2A2D33;                                           /* destaques sutis */
 
-  --color-destructive: #B5121B;                                      /* erro e verificação reprovada */
-  --color-destructive-foreground: #FFFFFF;
+  --color-destructive: #F02A32;                                      /* erro e verificação reprovada (Ember) */
+  --color-destructive-foreground: #08090B;
 
-  --color-success: #17191D;                                          /* sucesso em grafite: o guia não tem verde */
-  --color-success-foreground: #FFFFFF;
+  --color-success: #ECEEF0;                                          /* sucesso em Ice Silver: o guia não tem verde */
+  --color-success-foreground: #08090B;
 
-  --color-border: #D9DDE1;                                           /* bordas e divisores (Soft Steel) */
-  --color-ring: #17191D;                                             /* foco (grafite) */
+  --color-border: #2A2D33;                                           /* bordas e divisores */
+  --color-ring: #ECEEF0;                                             /* foco (Ice Silver) */
 
   --shadow-container-2:  var(--shadow-xs);
   --shadow-container-4:  var(--shadow-sm);
@@ -98,6 +99,7 @@
   --radius-6xl: calc(40px * var(--radius-scale));
   --radius-full: calc(9999px * var(--radius-scale));
   --radius: calc(6px * var(--radius-scale));
+  --radius-cartao: 20px;  /* cantos dos cartões e dos botões, como no relatório (rounded-cartao) */
 
   /* Spacing base unit
      Usage: p-*, m-*, gap-* (e.g. p-4 gap-3) */

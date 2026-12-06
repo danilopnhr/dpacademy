@@ -4,7 +4,7 @@ import { useConsulta } from "@/consultas/cliente";
 import { dataDosDados } from "@/consultas/comum";
 
 /**
- * Pílula grafite com `[Texto da data dos dados]` (FR-009), como no cabeçalho do relatório.
+ * Pílula Obsidian com `[Texto da data dos dados]` (FR-009), como no cabeçalho do relatório.
  * O texto vem do modelo, sem formatação no app.
  */
 export function PilulaData(): ReactElement {
@@ -32,7 +32,7 @@ export function PilulaData(): ReactElement {
 
     return (
         <p
-            className="rounded-full bg-danpnhr-grafite px-4 py-1 text-200 font-semibold text-danpnhr-gelo whitespace-nowrap"
+            className="rounded-full bg-danpnhr-obsidian px-4 py-1 text-200 font-semibold text-danpnhr-gelo whitespace-nowrap"
             aria-live="polite"
             aria-busy={resultado.estado === "carregando"}
             title={dica}
