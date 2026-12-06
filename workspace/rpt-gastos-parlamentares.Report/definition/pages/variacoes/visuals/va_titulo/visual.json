@@ -21,9 +21,9 @@
                   {
                     "value": "Cada período contra o mesmo período do ano anterior",
                     "textStyle": {
-                      "fontFamily": "Georgia",
+                      "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "17pt",
-                      "color": "#1A1A1A"
+                      "color": "#202328"
                     }
                   }
                 ]

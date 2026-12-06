@@ -21,9 +21,9 @@
                   {
                     "value": "O último ano completo ainda recebe lançamentos de novembro e dezembro.",
                     "textStyle": {
-                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#595959"
+                      "color": "#62676E"
                     }
                   }
                 ]

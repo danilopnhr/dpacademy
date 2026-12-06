@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1A1A1A'"
+                      "Value": "'#202328'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''Montserrat SemiBold'', ''Segoe UI Semibold'', helvetica, arial, sans-serif'"
+                  "Value": "'''Inter SemiBold'', ''Segoe UI Semibold'', helvetica, arial, sans-serif'"
                 }
               }
             }

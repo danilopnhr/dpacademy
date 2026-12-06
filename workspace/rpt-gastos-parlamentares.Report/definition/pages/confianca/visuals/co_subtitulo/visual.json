@@ -21,9 +21,9 @@
                   {
                     "value": "O valor pago está lá, mas a localidade vem como Múltiplo. Esta página mostra o que o modelo responde e o que ainda não responde.",
                     "textStyle": {
-                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "12pt",
-                      "color": "#595959"
+                      "color": "#62676E"
                     }
                   }
                 ]

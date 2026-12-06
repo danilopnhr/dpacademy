@@ -21,9 +21,9 @@
                   {
                     "value": "Por partido",
                     "textStyle": {
-                      "fontFamily": "Georgia",
+                      "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "20pt",
-                      "color": "#1A1A1A"
+                      "color": "#ECEEF0"
                     }
                   }
                 ]

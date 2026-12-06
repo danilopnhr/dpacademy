@@ -21,17 +21,17 @@
                   {
                     "value": "DEZ/2022  ",
                     "textStyle": {
-                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#8A6514"
+                      "color": "#62676E"
                     }
                   },
                   {
                     "value": "O STF julga as emendas de relator inconstitucionais. A partir de 2023 elas somem da série.",
                     "textStyle": {
-                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#1A1A1A"
+                      "color": "#202328"
                     }
                   }
                 ],

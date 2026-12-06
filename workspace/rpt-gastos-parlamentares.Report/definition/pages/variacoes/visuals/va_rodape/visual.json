@@ -21,9 +21,9 @@
                   {
                     "value": "sm-gastos · Despesas × Período (ano, trimestre, mês) · relatório rpt-gastos-parlamentares",
                     "textStyle": {
-                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "7pt",
-                      "color": "#595959"
+                      "color": "#62676E"
                     }
                   }
                 ]

@@ -21,9 +21,9 @@
                   {
                     "value": "O último mês completo ainda pode receber lançamentos atrasados da Câmara. Em ano de eleição a divulgação some de junho a setembro, o que derruba a comparação desses meses.",
                     "textStyle": {
-                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "10pt",
-                      "color": "#1A1A1A"
+                      "color": "#202328"
                     }
                   }
                 ]

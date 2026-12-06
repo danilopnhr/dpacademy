@@ -129,7 +129,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#62676E'"
                     }
                   }
                 }
@@ -194,7 +194,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1A1A1A'"
+                      "Value": "'#202328'"
                     }
                   }
                 }
@@ -239,7 +239,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1A1A1A'"
+                      "Value": "'#202328'"
                     }
                   }
                 }
@@ -252,6 +252,47 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Tipo de emenda"
+                          }
+                        },
+                        "Property": "Grupo emenda"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Individual'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         {
@@ -366,7 +407,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1A1A1A'"
+                      "Value": "'#202328'"
                     }
                   }
                 }
@@ -390,7 +431,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B88A2E'"
+                      "Value": "'#17191D'"
                     }
                   }
                 }
@@ -431,7 +472,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A6A6A6'"
+                      "Value": "'#C5C9CE'"
                     }
                   }
                 }
@@ -472,7 +513,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#62676E'"
                     }
                   }
                 }
@@ -513,7 +554,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1A1A1A'"
+                      "Value": "'#B5121B'"
                     }
                   }
                 }

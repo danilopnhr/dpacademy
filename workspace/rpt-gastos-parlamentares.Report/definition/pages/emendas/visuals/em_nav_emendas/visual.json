@@ -21,9 +21,9 @@
                   {
                     "value": "Emendas",
                     "textStyle": {
-                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "8pt",
-                      "color": "#E6C76A"
+                      "color": "#ECEEF0"
                     }
                   }
                 ],
@@ -63,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1A1A1A'"
+                      "Value": "'#17191D'"
                     }
                   }
                 }

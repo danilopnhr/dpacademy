@@ -21,9 +21,9 @@
                   {
                     "value": "Escolha um deputado e veja o gasto da cota mês a mês, os tipos de despesa e as emendas individuais ligadas a ele.",
                     "textStyle": {
-                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "11pt",
-                      "color": "#595959"
+                      "color": "#C5C9CE"
                     }
                   }
                 ]

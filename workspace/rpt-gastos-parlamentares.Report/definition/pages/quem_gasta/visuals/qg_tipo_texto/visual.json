@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#62676E'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''Montserrat'', ''Segoe UI'', helvetica, arial, sans-serif'"
+                  "Value": "'''Inter'', ''Segoe UI'', helvetica, arial, sans-serif'"
                 }
               }
             }

@@ -21,9 +21,9 @@
                   {
                     "value": "RELATÓRIO GASTOS PARLAMENTARES",
                     "textStyle": {
-                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "8pt",
-                      "color": "#8A6514"
+                      "color": "#62676E"
                     }
                   }
                 ]
@@ -33,9 +33,9 @@
                   {
                     "value": "Confiança no dado",
                     "textStyle": {
-                      "fontFamily": "Georgia",
+                      "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "17pt",
-                      "color": "#1A1A1A"
+                      "color": "#202328"
                     }
                   }
                 ]

@@ -21,9 +21,9 @@
                   {
                     "value": "ACUMULADO NO ANO",
                     "textStyle": {
-                      "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#595959"
+                      "color": "#62676E"
                     }
                   }
                 ]

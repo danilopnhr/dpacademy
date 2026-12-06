@@ -1,51 +1,51 @@
 {
-  "name": "datapin",
+  "name": "danpnhr-light-editorial",
   "dataColors": [
-    "#B88A2E",
-    "#1A1A1A",
-    "#8C8C8C",
-    "#C89B3C",
-    "#595959",
-    "#A6A6A6",
-    "#E6C76A",
-    "#8A6514"
+    "#C5C9CE",
+    "#17191D",
+    "#62676E",
+    "#B5121B",
+    "#202328",
+    "#8E939A",
+    "#ECEEF0",
+    "#08090B"
   ],
   "background": "#FFFFFF",
-  "secondaryBackground": "#F5F5F5",
-  "foreground": "#1A1A1A",
-  "foregroundNeutralSecondary": "#595959",
-  "foregroundNeutralTertiary": "#595959",
-  "backgroundLight": "#F5F5F5",
-  "backgroundNeutral": "#E6E6E6",
-  "tableAccent": "#C89B3C",
-  "good": "#1A1A1A",
-  "neutral": "#595959",
-  "bad": "#A8322A",
-  "maximum": "#8A6514",
-  "center": "#DDB861",
-  "minimum": "#F7F0DE",
-  "hyperlink": "#8A6514",
-  "visitedHyperlink": "#8A6514",
+  "secondaryBackground": "#F4F5F6",
+  "foreground": "#202328",
+  "foregroundNeutralSecondary": "#62676E",
+  "foregroundNeutralTertiary": "#62676E",
+  "backgroundLight": "#F4F5F6",
+  "backgroundNeutral": "#D9DDE1",
+  "tableAccent": "#17191D",
+  "good": "#17191D",
+  "neutral": "#62676E",
+  "bad": "#B5121B",
+  "maximum": "#17191D",
+  "center": "#8E939A",
+  "minimum": "#F4F5F6",
+  "hyperlink": "#17191D",
+  "visitedHyperlink": "#17191D",
   "textClasses": {
     "callout": {
-      "fontFace": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+      "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
       "fontSize": 30,
-      "color": "#1A1A1A"
+      "color": "#202328"
     },
     "title": {
-      "fontFace": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+      "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
       "fontSize": 15,
-      "color": "#1A1A1A"
+      "color": "#202328"
     },
     "header": {
-      "fontFace": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+      "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
       "fontSize": 12,
-      "color": "#1A1A1A"
+      "color": "#202328"
     },
     "label": {
-      "fontFace": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+      "fontFace": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
       "fontSize": 10,
-      "color": "#595959"
+      "color": "#62676E"
     }
   },
   "visualStyles": {
@@ -80,11 +80,11 @@
         ],
         "title": [
           {
-            "fontFamily": "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
+            "fontFamily": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
             "fontSize": 15,
             "fontColor": {
               "solid": {
-                "color": "#1A1A1A"
+                "color": "#202328"
               }
             }
           }
@@ -153,7 +153,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F5F5F5"
+                "color": "#F4F5F6"
               }
             },
             "transparency": 0
@@ -163,7 +163,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F5F5F5"
+                "color": "#F4F5F6"
               }
             },
             "transparency": 0

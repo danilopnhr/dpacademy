@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "capa_painel",
+  "name": "capa_filete",
   "position": {
-    "x": 20,
-    "y": 20,
-    "z": 1,
-    "width": 1240,
-    "height": 680,
-    "tabOrder": 190
+    "x": 52,
+    "y": 152,
+    "z": 50,
+    "width": 2,
+    "height": 88,
+    "tabOrder": 290
   },
   "visual": {
     "visualType": "basicShape",
@@ -40,7 +40,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#B5121B'"
                     }
                   }
                 }

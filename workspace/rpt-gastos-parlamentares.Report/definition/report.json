@@ -20,11 +20,6 @@
           "name": "tema-dpacademy.json",
           "path": "tema-dpacademy.json",
           "type": "CustomTheme"
-        },
-        {
-          "name": "logo-datapin.png",
-          "path": "logo-datapin.png",
-          "type": "Image"
         }
       ]
     }

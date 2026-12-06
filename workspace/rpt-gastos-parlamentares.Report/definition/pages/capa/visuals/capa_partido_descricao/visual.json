@@ -21,9 +21,9 @@
                   {
                     "value": "Quais partidos e UFs mais gastam a cota, quanto isso dá por deputado e quanto cada partido recebe em emendas individuais.",
                     "textStyle": {
-                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "11pt",
-                      "color": "#595959"
+                      "color": "#C5C9CE"
                     }
                   }
                 ]

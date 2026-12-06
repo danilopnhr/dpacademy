@@ -21,9 +21,9 @@
                   {
                     "value": "Cota parlamentar da Câmara dos Deputados e emendas pagas pelo Portal da Transparência. Escolha por onde começar.",
                     "textStyle": {
-                      "fontFamily": "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
                       "fontSize": "12pt",
-                      "color": "#595959"
+                      "color": "#C5C9CE"
                     }
                   }
                 ]
