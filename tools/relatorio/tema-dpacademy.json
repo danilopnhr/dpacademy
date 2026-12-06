@@ -1,51 +1,51 @@
 {
-  "name": "danpnhr-light-editorial",
+  "name": "danpnhr-dark-premium",
   "dataColors": [
-    "#C5C9CE",
-    "#17191D",
-    "#62676E",
     "#B5121B",
-    "#202328",
-    "#8E939A",
     "#ECEEF0",
+    "#C5C9CE",
+    "#F02A32",
+    "#8E939A",
+    "#2A2D33",
+    "#62676E",
     "#08090B"
   ],
-  "background": "#FFFFFF",
-  "secondaryBackground": "#F4F5F6",
-  "foreground": "#202328",
-  "foregroundNeutralSecondary": "#62676E",
-  "foregroundNeutralTertiary": "#62676E",
-  "backgroundLight": "#F4F5F6",
-  "backgroundNeutral": "#D9DDE1",
-  "tableAccent": "#17191D",
-  "good": "#17191D",
-  "neutral": "#62676E",
-  "bad": "#B5121B",
-  "maximum": "#17191D",
-  "center": "#8E939A",
-  "minimum": "#F4F5F6",
-  "hyperlink": "#17191D",
-  "visitedHyperlink": "#17191D",
+  "background": "#17191D",
+  "secondaryBackground": "#08090B",
+  "foreground": "#ECEEF0",
+  "foregroundNeutralSecondary": "#C5C9CE",
+  "foregroundNeutralTertiary": "#C5C9CE",
+  "backgroundLight": "#2A2D33",
+  "backgroundNeutral": "#3D4148",
+  "tableAccent": "#C5C9CE",
+  "good": "#ECEEF0",
+  "neutral": "#C5C9CE",
+  "bad": "#F02A32",
+  "maximum": "#ECEEF0",
+  "center": "#62676E",
+  "minimum": "#2A2D33",
+  "hyperlink": "#ECEEF0",
+  "visitedHyperlink": "#ECEEF0",
   "textClasses": {
     "callout": {
       "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
       "fontSize": 30,
-      "color": "#202328"
+      "color": "#ECEEF0"
     },
     "title": {
       "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
       "fontSize": 15,
-      "color": "#202328"
+      "color": "#ECEEF0"
     },
     "header": {
       "fontFace": "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif",
       "fontSize": 12,
-      "color": "#202328"
+      "color": "#ECEEF0"
     },
     "label": {
       "fontFace": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
       "fontSize": 10,
-      "color": "#62676E"
+      "color": "#C5C9CE"
     }
   },
   "visualStyles": {
@@ -56,7 +56,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#17191D"
               }
             },
             "transparency": 0
@@ -65,7 +65,7 @@
         "border": [
           {
             "show": false,
-            "radius": 6
+            "radius": 20
           }
         ],
         "dropShadow": [
@@ -84,7 +84,7 @@
             "fontSize": 15,
             "fontColor": {
               "solid": {
-                "color": "#202328"
+                "color": "#ECEEF0"
               }
             }
           }
@@ -153,7 +153,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F4F5F6"
+                "color": "#08090B"
               }
             },
             "transparency": 0
@@ -163,7 +163,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F4F5F6"
+                "color": "#08090B"
               }
             },
             "transparency": 0
