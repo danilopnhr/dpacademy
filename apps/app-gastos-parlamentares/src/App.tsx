@@ -1,6 +1,9 @@
 import { useEffect, useState, type ReactElement } from "react";
 
 import { Layout } from "@/componentes/Layout";
+import { Calendario } from "@/paginas/Calendario";
+import { Confianca } from "@/paginas/Confianca";
+import { Emendas } from "@/paginas/Emendas";
 import { paginaDoEndereco, type Pagina } from "@/paginas/paginas";
 
 /**
@@ -29,10 +32,9 @@ function App(): ReactElement {
 
     return (
         <Layout pagina={pagina} aoEscolher={escolher}>
-            {/* As páginas entram nas tarefas T014 (Emendas), T019 (Calendário) e T023 (Confiança no dado). */}
-            <section className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-danpnhr-aco bg-card p-10">
-                <p className="text-300 text-muted-foreground">Página {pagina.nome} em construção.</p>
-            </section>
+            {pagina.id === "emendas" && <Emendas />}
+            {pagina.id === "calendario" && <Calendario />}
+            {pagina.id === "confianca" && <Confianca />}
         </Layout>
     );
 }

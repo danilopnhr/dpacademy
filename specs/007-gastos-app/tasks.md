@@ -61,8 +61,8 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 
 **Independent Test**: com o app publicado, comparar colunas e números de apoio com o relatório de dev e com `tools/app/conferir_paridade.ps1 -Pagina emendas`.
 
-- [ ] T013 [US1] Consultas `emendasPorAnoGrupo` (`'Calendário'[Ano]`, `'Tipo de emenda'[Grupo emenda]`, `[Emendas pago]`, `[Emendas pago, variação vs ano anterior]`, filtro `'Função'[Função]`), `emendasApoio` (cinco medidas de apoio; apoio 2 e 3 sem o filtro de Função) e `notaAnoParcial` em `apps/app-gastos-parlamentares/src/consultas/emendas.ts`
-- [ ] T014 [US1] Página `apps/app-gastos-parlamentares/src/paginas/Emendas.tsx`: título "O dinheiro das emendas mudou de rótulo" e subtítulo iguais aos do relatório, colunas empilhadas por grupo (Individual, Bancada, Comissão, Relator) com dica da variação, anotação em dezembro de 2022, último ano marcado como parcial (`[Nota do ano parcial]`), três cartões de apoio, filtro de Função na área de filtros, texto alternativo nos visuais
+- [X] T013 [US1] Consultas `emendasPorAnoGrupo` (`'Calendário'[Ano]`, `'Tipo de emenda'[Grupo emenda]`, `[Emendas pago]`, `[Emendas pago, variação vs ano anterior]`, filtro `'Função'[Função]`), `emendasApoio` (cinco medidas de apoio; apoio 2 e 3 sem o filtro de Função) e `notaAnoParcial` em `apps/app-gastos-parlamentares/src/consultas/emendas.ts`
+- [X] T014 [US1] Página `apps/app-gastos-parlamentares/src/paginas/Emendas.tsx`: título "O dinheiro das emendas mudou de rótulo" e subtítulo iguais aos do relatório, colunas empilhadas por grupo (Individual, Bancada, Comissão, Relator) com dica da variação, anotação em dezembro de 2022, último ano marcado como parcial (`[Nota do ano parcial]`), três cartões de apoio, filtro de Função na área de filtros, texto alternativo nos visuais
 - [ ] T015 [US1] Publicar com `npx rayfin up --item-name app-gastos-parlamentares` e validar a paridade (quickstart §3, Emendas) sem filtro e com um valor de Função; registrar divergências (esperado zero) em `specs/007-gastos-app/quickstart.md`
 - [ ] T016 [US1] Validar o acesso (quickstart §4): sem login pede o Entra; sem permissão no modelo mostra acesso negado; registrar em `specs/007-gastos-app/quickstart.md`
 - [ ] T017 [P] [US1] Evidências da página: `tools/relatorio/exportar_pdf.ps1 -Pagina emendas` → `specs/007-gastos-app/evidencias/relatorio-emendas.pdf`; captura do app pelo Playwright → `specs/007-gastos-app/evidencias/app-emendas.png`; horas gastas na página em `specs/007-gastos-app/evidencias/esforco.md`
@@ -77,8 +77,8 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 
 **Independent Test**: comparar cada célula (valor e cor) sem filtro e com "divulgação" e com um partido, contra a matriz do relatório e `conferir_paridade.ps1 -Pagina calendario`.
 
-- [ ] T018 [US3] Consultas `mapaDeCalor` (`'Calendário'[Ano]`, `'Calendário'[Mês abreviado]` ordenado pelo número do mês, `[Valor da célula do mapa de calor]`, `[Cor de fundo do mapa de calor]`, `[Cor da fonte do mapa de calor]`, `[Variação vs mesmo mês do ano anterior]`), `divulgacao2021x2022` e `calendarioTextos` em `apps/app-gastos-parlamentares/src/consultas/calendario.ts`, com filtros `'Tipo de despesa'[Tipo despesa]`, `Partido[Partido]` e `UF[Nome UF]` (a divulgação ignora o tipo)
-- [ ] T019 [US3] Página `apps/app-gastos-parlamentares/src/paginas/Calendario.tsx`: título "O gasto tem calendário", subtítulo `[Subtítulo do calendário]` e `[Fatos do calendário]`, matriz ano × mês com fundo e fonte das medidas de cor e dica da variação, colunas de divulgação 2021 × 2022 com o período eleitoral destacado, cartão do crescimento da divulgação, três filtros
+- [X] T018 [US3] Consultas `mapaDeCalor` (`'Calendário'[Ano]`, `'Calendário'[Mês abreviado]` ordenado pelo número do mês, `[Valor da célula do mapa de calor]`, `[Cor de fundo do mapa de calor]`, `[Cor da fonte do mapa de calor]`, `[Variação vs mesmo mês do ano anterior]`), `divulgacao2021x2022` e `calendarioTextos` em `apps/app-gastos-parlamentares/src/consultas/calendario.ts`, com filtros `'Tipo de despesa'[Tipo despesa]`, `Partido[Partido]` e `UF[Nome UF]` (a divulgação ignora o tipo)
+- [X] T019 [US3] Página `apps/app-gastos-parlamentares/src/paginas/Calendario.tsx`: título "O gasto tem calendário", subtítulo `[Subtítulo do calendário]` e `[Fatos do calendário]`, matriz ano × mês com fundo e fonte das medidas de cor e dica da variação, colunas de divulgação 2021 × 2022 com o período eleitoral destacado, cartão do crescimento da divulgação, três filtros
 - [ ] T020 [US3] Publicar e validar a paridade (quickstart §3, Calendário) sem filtro, com tipo "divulgação" e com um partido; conferir que `[Fatos do calendário]` some com filtro de tipo; registrar em `specs/007-gastos-app/quickstart.md`
 - [ ] T021 [P] [US3] Evidências: `relatorio-calendario.pdf`, `app-calendario.png` e horas em `specs/007-gastos-app/evidencias/`
 
@@ -92,8 +92,8 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 
 **Independent Test**: comparar as duas divisões e os cartões com o relatório e o cartão de qualidade com `ctl_quality_checks` da última Gold de dev.
 
-- [ ] T022 [US4] Consultas `pagoPorLocalidade`, `gastoPorSituacao` e `confiancaCartoes` em `apps/app-gastos-parlamentares/src/consultas/confianca.ts` (contrato do app, "Confiança no dado")
-- [ ] T023 [US4] Página `apps/app-gastos-parlamentares/src/paginas/Confianca.tsx`: título `[Título da confiança]`, barras por nível de localidade e por situação do fornecedor, cartão de qualidade com a cor de `[Cor da qualidade]` e `[Data da última verificação]`, cartão de sanções com a ressalva de data, texto da fila de fornecedores
+- [X] T022 [US4] Consultas `pagoPorLocalidade`, `gastoPorSituacao` e `confiancaCartoes` em `apps/app-gastos-parlamentares/src/consultas/confianca.ts` (contrato do app, "Confiança no dado")
+- [X] T023 [US4] Página `apps/app-gastos-parlamentares/src/paginas/Confianca.tsx`: título `[Título da confiança]`, barras por nível de localidade e por situação do fornecedor, cartão de qualidade com a cor de `[Cor da qualidade]` e `[Data da última verificação]`, cartão de sanções com a ressalva de data, texto da fila de fornecedores
 - [ ] T024 [US4] Publicar e validar a paridade (quickstart §3, Confiança) e o cartão de qualidade contra `ctl_quality_checks` da última Gold de dev; registrar em `specs/007-gastos-app/quickstart.md`
 - [ ] T025 [P] [US4] Evidências: `relatorio-confianca.pdf`, `app-confianca.png` e horas em `specs/007-gastos-app/evidencias/`
 

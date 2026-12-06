@@ -258,8 +258,11 @@ def test_contrato_tem_as_consultas_das_tres_paginas_e_a_comum():
         por_pagina.setdefault(c["pagina"], set()).add(nome)
     assert por_pagina == {
         "comum": {"dataDosDados"},
-        "emendas": {"emendasPorAnoGrupo", "emendasApoio", "notaAnoParcial"},
-        "calendario": {"mapaDeCalor", "divulgacao2021x2022", "calendarioTextos"},
+        "emendas": {"emendasPorAnoGrupo", "emendasApoio", "notaAnoParcial", "opcoesDeFuncao"},
+        "calendario": {
+            "mapaDeCalor", "divulgacao2021x2022", "calendarioTextos",
+            "opcoesDeTipoDeDespesa", "opcoesDePartido", "opcoesDeUf",
+        },
         "confianca": {"pagoPorLocalidade", "gastoPorSituacao", "confiancaCartoes"},
     }
     assert contrato["gastoPorSituacao"]["colunas"] == {("Fornecedor", "Situação portal")}

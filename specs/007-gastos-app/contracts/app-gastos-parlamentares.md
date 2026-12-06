@@ -22,8 +22,9 @@ visual tem uma consulta DAX nomeada (R2) com as mesmas colunas e medidas do visu
 | Consulta | Colunas | Medidas | Filtros aplicados |
 |---|---|---|---|
 | `emendasPorAnoGrupo` | `'Calendário'[Ano]`, `'Tipo de emenda'[Grupo emenda]` | `[Emendas pago]`, `[Emendas pago, variação vs ano anterior]` | `'Função'[Função]` |
-| `emendasApoio` | — | `[Individuais 2022 para 2023]`, `[Emendas individuais por real de cota]`, `[Texto do recorte por real de cota]`, `[Participação da Saúde]`, `[Texto da janela de três anos]` | apoio 2 e 3 sem o filtro de Função (no relatório: `NoFilter` do filtro para esses cartões) |
+| `emendasApoio` | — | `[Individuais 2022 para 2023]`, `[Cor da variação das individuais]`, `[Emendas individuais por real de cota]`, `[Texto do recorte por real de cota]`, `[Participação da Saúde]`, `[Texto da janela de três anos]` | apoio 2 e 3 sem o filtro de Função (no relatório: `NoFilter` do filtro para esses cartões; no app, `REMOVEFILTERS('Função')` em volta das medidas deles) |
 | `notaAnoParcial` | — | `[Nota do ano parcial]` | — |
+| `opcoesDeFuncao` | `'Função'[Função]` | — | — (opções da lista suspensa de Função) |
 
 Visual principal: colunas empilhadas por grupo (Individual, Bancada, Comissão, Relator), anotação
 em dezembro de 2022, último ano marcado como parcial.
@@ -34,7 +35,10 @@ em dezembro de 2022, último ano marcado como parcial.
 |---|---|---|---|
 | `mapaDeCalor` | `'Calendário'[Ano]`, `'Calendário'[Mês abreviado]` (ordenado pelo número do mês) | `[Valor da célula do mapa de calor]`, `[Cor de fundo do mapa de calor]`, `[Cor da fonte do mapa de calor]`, `[Variação vs mesmo mês do ano anterior]` | `'Tipo de despesa'[Tipo despesa]`, `Partido[Partido]`, `UF[Nome UF]` |
 | `divulgacao2021x2022` | `'Calendário'[Mês abreviado]` | `[Divulgação 2021]`, `[Divulgação 2022]` | `Partido[Partido]`, `UF[Nome UF]` (a medida ignora o tipo) |
-| `calendarioTextos` | — | `[Subtítulo do calendário]`, `[Fatos do calendário]`, `[Crescimento da divulgação]`, `[Texto do crescimento da divulgação]` | os três filtros |
+| `calendarioTextos` | — | `[Subtítulo do calendário]`, `[Fatos do calendário]`, `[Crescimento da divulgação]`, `[Texto do crescimento da divulgação]`, `[Cor do crescimento da divulgação]` | os três filtros |
+| `opcoesDeTipoDeDespesa` | `'Tipo de despesa'[Tipo despesa]` | — | — (opções da lista suspensa de tipo de despesa) |
+| `opcoesDePartido` | `Partido[Partido]` | — | — (opções da lista suspensa de partido) |
+| `opcoesDeUf` | `UF[Nome UF]` | — | — (opções da lista suspensa de UF) |
 
 Visual principal: matriz ano × mês com fundo e fonte vindos das medidas de cor; marcas ● (eleição
 2022) e ■ (pandemia 2020) já vêm no texto da célula.
@@ -45,7 +49,7 @@ Visual principal: matriz ano × mês com fundo e fonte vindos das medidas de cor
 |---|---|---|---|
 | `pagoPorLocalidade` | `Localidade[Nível localidade]` | `[% do pago por localidade]` | — |
 | `gastoPorSituacao` | `Fornecedor[Situação portal]` | `[% do gasto por situação]` | — |
-| `confiancaCartoes` | — | `[Título da confiança]`, `[Texto da qualidade]`, `[Data da última verificação]`, `[Cor da qualidade]`, `[% do gasto com fornecedor sancionado]`, `[Texto das sanções]`, `[Texto da fila de fornecedores]` | — |
+| `confiancaCartoes` | — | `[Título da confiança]`, `[Texto da qualidade]`, `[Data da última verificação]`, `[Cor da qualidade]`, `[% do gasto com fornecedor sancionado]`, `[Texto das sanções]`, `[Texto da fila de fornecedores]`, `[Texto da janela de três anos]` (subtítulo das barras de localidade) | — |
 
 ## Configuração versionada
 
