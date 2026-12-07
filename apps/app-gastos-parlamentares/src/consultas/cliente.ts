@@ -5,7 +5,7 @@
 // - Tempo: cada resultado registra nome, milissegundos, linhas e se veio do cache, para o critério
 //   de desempenho da comparação (lido pelo Playwright em `window.__temposDasConsultas`).
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { QueryColumn, QueryError } from "@microsoft/rayfin-connector-fabric-semanticmodel";
 
 import { useSemanticModelQuery } from "@/hooks/use-semantic-model-query";
@@ -85,6 +85,48 @@ export function temposDasConsultas(): readonly TempoDeConsulta[] {
     return tempos;
 }
 
+// --- cronômetro por instância do hook ---
+//
+// A medição acontece nos efeitos (performance.now não pode rodar na renderização) e a
+// renderização lê o tempo medido por useSyncExternalStore.
+
+interface Cronometro {
+    /** Recomeça a contagem (chamado quando o DAX muda). */
+    recomecar(): void;
+    /** Mede o resultado na primeira vez que ele chega; devolve undefined se já foi medido. */
+    medir(resultado: object): number | undefined;
+    /** Tempo já medido do resultado, ou 0. */
+    tempoDe(resultado: object | undefined): number;
+    assinar(avisar: () => void): () => void;
+}
+
+function criarCronometro(): Cronometro {
+    let inicio = 0;
+    const medidos = new WeakMap<object, number>();
+    const ouvintes = new Set<() => void>();
+    return {
+        recomecar() {
+            inicio = performance.now();
+        },
+        medir(resultado) {
+            if (medidos.has(resultado)) return undefined;
+            const ms = Math.round(performance.now() - inicio);
+            medidos.set(resultado, ms);
+            ouvintes.forEach((avisar) => avisar());
+            return ms;
+        },
+        tempoDe(resultado) {
+            return resultado ? (medidos.get(resultado) ?? 0) : 0;
+        },
+        assinar(avisar) {
+            ouvintes.add(avisar);
+            return () => {
+                ouvintes.delete(avisar);
+            };
+        },
+    };
+}
+
 // --- hook ---
 
 /**
@@ -97,24 +139,27 @@ export function useConsulta(consulta: Consulta, valores?: ValoresDeFiltro): Esta
     const dax = useMemo(() => aplicarFiltros(consulta, valores), [consulta, chaveDosValores]);
     const { data, isLoading, error } = useSemanticModelQuery({ connection: CONECTOR, query: dax });
 
-    // O cronômetro recomeça quando o DAX muda (outra consulta ou outros filtros).
-    const inicio = useRef({ dax, ms: performance.now() });
-    if (inicio.current.dax !== dax) inicio.current = { dax, ms: performance.now() };
-    const medido = useRef(new WeakMap<object, number>());
+    const [cronometro] = useState(criarCronometro);
 
-    const ms = data ? (medido.current.get(data) ?? Math.round(performance.now() - inicio.current.ms)) : 0;
-    if (data && !medido.current.has(data)) medido.current.set(data, ms);
+    // O cronômetro recomeça quando o DAX muda (outra consulta ou outros filtros).
+    useEffect(() => {
+        cronometro.recomecar();
+    }, [cronometro, dax]);
 
     useEffect(() => {
         if (!data) return;
+        const medido = cronometro.medir(data);
+        if (medido === undefined) return;
         registrarTempo({
             nome: consulta.nome,
-            ms: medido.current.get(data) ?? 0,
+            ms: medido,
             linhas: data.status === "success" ? data.table.rows.length : 0,
             cache: data.fromCache,
             erro: data.status === "error",
         });
-    }, [data, consulta.nome]);
+    }, [cronometro, data, consulta.nome]);
+
+    const ms = useSyncExternalStore(cronometro.assinar, () => cronometro.tempoDe(data ?? undefined));
 
     if (isLoading || (!data && !error)) return { estado: "carregando" };
     if (data?.status === "success") {
