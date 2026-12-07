@@ -34,9 +34,15 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parents[2]
+
+
+def item_do_workspace(nome: str) -> Path:
+    """Pasta do item em workspace/, em qualquer pasta do workspace (01-bronze/, 04-consumo/...)."""
+    achados = sorted((RAIZ / "workspace").rglob(nome))
+    return achados[0] if achados else RAIZ / "workspace" / nome
 APP = RAIZ / "apps" / "app-gastos-parlamentares"
 CONSULTAS = APP / "src" / "consultas"
-MODELO = RAIZ / "workspace" / "sm-gastos.SemanticModel" / "definition" / "tables"
+MODELO = item_do_workspace("sm-gastos.SemanticModel") / "definition" / "tables"
 CONTRATO = RAIZ / "specs" / "007-gastos-app" / "contracts" / "app-gastos-parlamentares.md"
 
 # seção do contrato -> (valor de `pagina` na consulta, tarefa que cria as consultas)

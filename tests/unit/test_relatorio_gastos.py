@@ -18,8 +18,14 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parents[2]
+
+
+def item_do_workspace(nome: str) -> Path:
+    """Pasta do item em workspace/, em qualquer pasta do workspace (01-bronze/, 04-consumo/...)."""
+    achados = sorted((RAIZ / "workspace").rglob(nome))
+    return achados[0] if achados else RAIZ / "workspace" / nome
 RELATORIO = Path(
-    os.environ.get("DPACADEMY_RELATORIO_DIR", RAIZ / "workspace" / "rpt-gastos-parlamentares.Report")
+    os.environ.get("DPACADEMY_RELATORIO_DIR", item_do_workspace("rpt-gastos-parlamentares.Report"))
 )
 PAGINAS = ["Capa", "Emendas", "Calendário", "Variações", "Quem gasta", "Para onde vai", "Por deputado", "Confiança no dado"]
 LARGURA, ALTURA = 1280, 720
