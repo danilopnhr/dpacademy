@@ -9,11 +9,12 @@
   API executeQueries do Power BI com a conta do az (AZURE_CONFIG_DIR do dpacademy). Sem GUID fixo:
   workspace de ci/environments.json, modelo pelo nome, tenant de $env:FABRIC_TENANT_ID.
 
-  Saída: specs/007-gastos-app/evidencias/paridade-<pagina>[-<rotulo>].json, com a data dos dados
+  Saída: specs/007-gastos-app/evidencias/paridade-<pagina>[-<rotulo>].json (a maquete, em
+  specs/008-gastos-maquete/evidencias/), com a data dos dados
   do modelo, os filtros, e para cada consulta o DAX, as colunas, as linhas e o tempo.
 
 .PARAMETER Pagina
-  emendas, calendario, confianca ou comum.
+  emendas, calendario, confianca, comum ou maquete (feature 008; grava em specs/008-gastos-maquete/evidencias).
 
 .PARAMETER Filtros
   Valores por coluna de filtro, como na página: @{ "'Função'[Função]" = @("Saúde") }.
@@ -28,7 +29,7 @@
   ./tools/app/conferir_paridade.ps1 -Pagina emendas -Filtros @{ "'Função'[Função]" = @("Saúde") } -Rotulo saude
 #>
 param(
-  [Parameter(Mandatory)] [ValidateSet("emendas", "calendario", "confianca", "comum")] [string]$Pagina,
+  [Parameter(Mandatory)] [ValidateSet("emendas", "calendario", "confianca", "comum", "maquete")] [string]$Pagina,
   [hashtable]$Filtros = @{},
   [ValidatePattern("^[a-z0-9-]+$")] [string]$Rotulo
 )
@@ -109,7 +110,10 @@ $saida = [ordered]@{
   consultas    = @($resultados)
 }
 $nome = if ($Rotulo) { "paridade-$Pagina-$Rotulo.json" } else { "paridade-$Pagina.json" }
-$destino = Join-Path $script:Raiz "specs/007-gastos-app/evidencias/$nome"
+# A maquete é da feature 008; as outras páginas, da 007.
+$pasta = if ($Pagina -eq "maquete") { "specs/008-gastos-maquete/evidencias" } else { "specs/007-gastos-app/evidencias" }
+New-Item -ItemType Directory -Force (Join-Path $script:Raiz $pasta) | Out-Null
+$destino = Join-Path $script:Raiz "$pasta/$nome"
 $saida | ConvertTo-Json -Depth 8 | Set-Content -Path $destino -Encoding utf8
-Write-Host "gravado: specs/007-gastos-app/evidencias/$nome ($dataDosDados)"
+Write-Host "gravado: $pasta/$nome ($dataDosDados)"
 if ($resultados | Where-Object { $_.erro }) { throw "houve consulta com erro; veja o campo erro em $nome" }

@@ -83,6 +83,11 @@ describe("layout comum", () => {
         expect(confianca).toHaveFocus();
 
         fireEvent.keyDown(confianca, { key: "ArrowRight" });
+        const maquete = screen.getByRole("tab", { name: "Brasil em maquete" });
+        expect(maquete).toHaveAttribute("aria-selected", "true");
+        expect(window.location.hash).toBe("#maquete");
+
+        fireEvent.keyDown(maquete, { key: "ArrowRight" });
         expect(screen.getByRole("tab", { name: "Emendas" })).toHaveAttribute("aria-selected", "true");
     });
 
@@ -99,7 +104,7 @@ describe("layout comum", () => {
     it("só a aba atual entra na ordem do Tab", () => {
         render(<App />, { wrapper: ComTema });
         const abas = screen.getAllByRole("tab");
-        expect(abas.map((a) => a.tabIndex)).toEqual([0, -1, -1]);
+        expect(abas.map((a) => a.tabIndex)).toEqual([0, -1, -1, -1]);
     });
 
     it("abre a página do endereço e acompanha o botão Voltar", () => {

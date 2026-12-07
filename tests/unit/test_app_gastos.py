@@ -1,6 +1,7 @@
-"""Teste de contrato das consultas do app-gastos-parlamentares (feature 007).
+"""Teste de contrato das consultas do app-gastos-parlamentares (features 007 e 008).
 
-Contrato: specs/007-gastos-app/contracts/app-gastos-parlamentares.md
+Contratos: specs/007-gastos-app/contracts/app-gastos-parlamentares.md (três páginas do relatório)
+e specs/008-gastos-maquete/contracts/app-maquete.md (página "Brasil em maquete")
 Formato da consulta: specs/007-gastos-app/data-model.md ("Consulta de página")
 
 As consultas ficam em `apps/app-gastos-parlamentares/src/consultas/*.ts`, uma constante exportada
@@ -23,8 +24,8 @@ O teste lê esses arquivos como texto, sem Node, e confere:
   medidas da linha dela;
 - nenhum `.env` está versionado em `apps/`.
 
-Enquanto uma página não tem as consultas (T013, T018, T022), o teste dela falha com o nome da
-tarefa.
+Enquanto uma página não tem as consultas (T013, T018, T022 da 007; T007 da 008), o teste dela falha
+com o nome da tarefa. A 008 confere também a malha das UFs versionada no app.
 """
 
 import re
@@ -44,6 +45,9 @@ APP = RAIZ / "apps" / "app-gastos-parlamentares"
 CONSULTAS = APP / "src" / "consultas"
 MODELO = item_do_workspace("sm-gastos.SemanticModel") / "definition" / "tables"
 CONTRATO = RAIZ / "specs" / "007-gastos-app" / "contracts" / "app-gastos-parlamentares.md"
+CONTRATO_MAQUETE = RAIZ / "specs" / "008-gastos-maquete" / "contracts" / "app-maquete.md"
+CONTRATOS = [CONTRATO, CONTRATO_MAQUETE]
+MALHA = APP / "src" / "paginas" / "maquete" / "malha-uf.json"
 
 # seção do contrato -> (valor de `pagina` na consulta, tarefa que cria as consultas)
 SECOES = {
@@ -51,6 +55,7 @@ SECOES = {
     "Página \"Emendas\"": ("emendas", "T013"),
     "Página \"Calendário\"": ("calendario", "T018"),
     "Página \"Confiança no dado\"": ("confianca", "T022"),
+    "Página \"Brasil em maquete\"": ("maquete", "T007"),
 }
 
 # FR-010: tabelas com dado pessoal e a única coluna delas que o app pode citar
@@ -204,6 +209,16 @@ def ler_contrato(caminho: Path) -> dict[str, dict]:
     return contrato
 
 
+def ler_contratos() -> dict[str, dict]:
+    """Consultas de todos os contratos do app (007 e 008); um nome não pode se repetir."""
+    todas: dict[str, dict] = {}
+    for caminho in CONTRATOS:
+        for nome, c in ler_contrato(caminho).items():
+            assert nome not in todas, f"consulta {nome} repetida nos contratos"
+            todas[nome] = c
+    return todas
+
+
 # --- regras, com casos sintéticos (não dependem do app) ---
 
 
@@ -275,6 +290,35 @@ def test_contrato_tem_as_consultas_das_tres_paginas_e_a_comum():
     assert "Emendas pago, variação vs ano anterior" in contrato["emendasPorAnoGrupo"]["medidas"]
 
 
+def test_contrato_da_maquete_tem_as_quatro_consultas():
+    contrato = ler_contrato(CONTRATO_MAQUETE)
+    assert set(contrato) == {"maqueteUfMes", "maqueteRegiaoMes", "maqueteBrasilMes", "maqueteTextos"}
+    assert {c["pagina"] for c in contrato.values()} == {"maquete"}
+    assert ("UF", "UF") in contrato["maqueteUfMes"]["colunas"]
+    assert "Variação vs mesmo mês do ano anterior" in contrato["maqueteUfMes"]["medidas"]
+    assert {"Gasto acumulado no ano", "Acumulado no ano até o mês, variação"} <= contrato["maqueteRegiaoMes"]["medidas"]
+    assert "Gasto sem UF" in contrato["maqueteBrasilMes"]["medidas"]
+    assert contrato["maqueteTextos"]["medidas"] == {"Último dia de mês completo"}
+
+
+def test_malha_tem_as_27_ufs_com_poligonos_validos():
+    import json
+
+    malha = json.loads(MALHA.read_text(encoding="utf-8"))
+    siglas = {
+        "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA",
+        "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO",
+    }
+    assert set(malha["ufs"]) == siglas
+    assert "IBGE" in malha["fonte"]
+    for sigla, poligonos in malha["ufs"].items():
+        assert poligonos, sigla
+        for poligono in poligonos:
+            assert len(poligono[0]) >= 4, f"{sigla}: contorno com menos de quatro pontos"
+            for lon, lat in poligono[0]:
+                assert -75 < lon < -28 and -35 < lat < 6, f"{sigla}: ponto fora do Brasil ({lon}, {lat})"
+
+
 # --- o app contra o modelo e o contrato ---
 
 
@@ -290,15 +334,15 @@ def consultas():
 
 def test_contrato_cita_so_o_que_existe_no_modelo(modelo):
     colunas_modelo, medidas_modelo = modelo
-    for nome, c in ler_contrato(CONTRATO).items():
+    for nome, c in ler_contratos().items():
         for tabela, coluna in c["colunas"]:
             assert coluna in colunas_modelo.get(tabela, set()), f"{nome}: '{tabela}'[{coluna}]"
         assert c["medidas"] <= medidas_modelo, f"{nome}: {sorted(c['medidas'] - medidas_modelo)}"
 
 
-@pytest.mark.parametrize("nome", sorted(ler_contrato(CONTRATO)))
+@pytest.mark.parametrize("nome", sorted(ler_contratos()))
 def test_consulta_do_contrato_existe_e_bate_com_a_linha(nome, consultas):
-    esperado = ler_contrato(CONTRATO)[nome]
+    esperado = ler_contratos()[nome]
     if nome not in consultas:
         pytest.fail(
             f"consulta {nome} ainda não existe em {CONSULTAS.relative_to(RAIZ).as_posix()} "
@@ -313,7 +357,7 @@ def test_consulta_do_contrato_existe_e_bate_com_a_linha(nome, consultas):
 
 
 def test_nenhuma_consulta_fora_do_contrato(consultas):
-    extras = sorted(set(consultas) - set(ler_contrato(CONTRATO)))
+    extras = sorted(set(consultas) - set(ler_contratos()))
     assert not extras, f"consultas fora do contrato: {extras}; acrescente-as ao contrato antes"
 
 

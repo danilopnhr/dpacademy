@@ -1,0 +1,81 @@
+# Quickstart: validar a página "Brasil em maquete"
+
+Roteiro para provar que a feature funciona de ponta a ponta. Contratos:
+[app-maquete.md](contracts/app-maquete.md) e
+[sm-gastos-medidas-maquete.md](contracts/sm-gastos-medidas-maquete.md). Modelo de dados:
+[data-model.md](data-model.md).
+
+## Pré-requisitos
+
+- O que a 007 já exige (quickstart da 007, "Pré-requisitos"): Node 24, Admin no `ws-dev-dpacademy`,
+  `npx rayfin login` feito e o `sm-gastos` de dev enquadrado.
+- Contexto do az do projeto: `$env:AZURE_CONFIG_DIR = "$HOME/.azure-dpacademy"` e
+  `$env:FABRIC_TENANT_ID` definido, para os scripts de `tools/`.
+- Branch `008-gastos-maquete` criada a partir de `dev`, com o app da 007 já integrado.
+
+## §1 Medidas novas no modelo
+
+1. Publicar o rascunho TMDL com as três medidas: `./tools/relatorio/publicar_sm.ps1 -Pasta <rascunho>`.
+   Esperado: `updateDefinition: ok` e `refresh: Completed`.
+2. Fazer o commit pela Git integration do ws-dev e trazer `workspace/` para a branch.
+3. `python -m pytest -q tests/unit/test_relatorio_gastos.py tests/unit/test_app_gastos.py`.
+   Esperado: verde. As medidas existem no TMDL e o relatório não mudou.
+4. Conferir no modelo, para o Brasil em out/26 (dados de 02/12/2026): `[Gasto acumulado no ano]`
+   ≈ R$ 156,3 mi, `[Acumulado no ano até o mês, variação]` ≈ −23,4% e `[Gasto sem UF]` ≈ R$ 67,3 mil.
+   Com dados mais novos, os valores mudam. O que vale é a medida dar o mesmo número que a consulta
+   direta (§3).
+
+## §2 Viabilidade do 3D no Fabric App (antes das US2 e US3)
+
+1. Com só a aba e a maquete estática da US1: `npm run build` e `npx rayfin up --item-name app-gastos-parlamentares`.
+2. Abrir o app publicado no ws-dev, ir para `#maquete` e conferir que a maquete aparece e gira.
+   No console do navegador, nenhum erro de CSP nem de WebGL.
+3. Registrar o resultado (navegador, tempo de carga, capturas) na seção Registro, abaixo. Se o
+   3D for bloqueado, parar e registrar o bloqueio com evidência antes de seguir.
+
+## §3 Paridade dos números (SC-001)
+
+1. `./tools/app/conferir_paridade.ps1 -Pagina maquete`, que grava
+   `specs/008-gastos-maquete/evidencias/paridade-maquete.json` com as quatro consultas.
+2. No app publicado, conferir contra o arquivo:
+   - a dica de cinco UFs (SP, BA, RR, DF, RS) no último mês completo: gasto, deputados, gasto por
+     deputado e variação;
+   - os cinco cartões em três meses (último mês completo, dez/2022 e mar/2020), sem região e com
+     "Nordeste";
+   - o ranking de um desses meses.
+3. Esperado: zero divergência. Registrar a conferência em `evidencias/paridade-maquete.md`.
+
+## §4 Comportamento (US1 a US3)
+
+| Ação | Esperado |
+|---|---|
+| Abrir `#maquete` | último mês completo; a nota explica o mês corrente fora; quatro rótulos |
+| Trocar para "Por deputado" | alturas e ranking mudam; DF e as UFs pequenas sobem |
+| Mês de 2019 | blocos na cor "sem comparação"; dica com "–" na variação |
+| Play | volta a jan/2019, avança e para no último mês; notas em mar/20, out/22, out/26 e nos dezembros |
+| Arrastar o deslizante durante o play | pausa e vai ao mês |
+| Clicar em BA (maquete ou ranking) | série da Bahia; novo clique volta ao total |
+| Clicar em "Nordeste" | outras UFs apagadas; cartões, ranking e série do Nordeste |
+| Clicar numa coluna da série | maquete, cartões e ranking vão ao mês |
+| Ativar "reduzir movimento" no sistema | sem rotação, sem partículas, troca de mês sem animação |
+| Navegador com WebGL desligado | aviso no lugar da maquete; o resto funciona |
+| Só teclado | Tab passa por play, deslizante, seletores, ranking e regiões; Enter seleciona |
+
+## §5 Desempenho (SC-002, SC-003)
+
+- Cinco aberturas de `#maquete` com o cache limpo: mediana até o último elemento preenchido de no
+  máximo 5 s, registrada em `evidencias/desempenho.md`.
+- Trocar de mês com o deslizante: nenhuma consulta nova na aba de rede, atualização sem espera
+  perceptível.
+
+## §6 Evidências para o portfólio (SC-006)
+
+- Captura da página no último mês completo: `evidencias/app-maquete.png`.
+- Vídeo curto (até 30 s) do play de jan/2019 ao último mês: `evidencias/app-maquete.mp4` ou `.gif`.
+- `python -m pytest -q tests/unit`, `python ci/validate_names.py workspace/` e `npm run build` verdes.
+
+## Registro
+
+| Data | Passo | Resultado |
+|---|---|---|
+| | | |
