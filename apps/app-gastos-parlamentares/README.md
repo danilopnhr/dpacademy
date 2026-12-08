@@ -1,3 +1,24 @@
+# app-gastos-parlamentares
+
+Fabric App do case `gastos`, publicado só no ws-dev. Quatro páginas, todas lendo o modelo `sm-gastos`
+(`src/paginas/paginas.ts`):
+
+| Página | Origem |
+|---|---|
+| Emendas | equivalente à página do relatório `rpt-gastos-parlamentares` ([spec 007](../../specs/007-gastos-app/spec.md)) |
+| Calendário | equivalente à página do relatório (007) |
+| Confiança no dado | equivalente à página do relatório (007) |
+| Brasil em maquete | só do app: UFs em relevo 3D com `three`, play mês a mês, cartões, ranking, regiões e série ([spec 008](../../specs/008-gastos-maquete/spec.md)) |
+
+- **Malha das UFs**: `src/paginas/maquete/malha-uf.json` vem da API de malhas v3 do IBGE, gerado por
+  `python tools/app/baixar_malha_uf.py`, na raiz do repositório. O script recusa gravar sem as 27 siglas.
+- **Paridade**: `./tools/app/conferir_paridade.ps1 -Pagina <página>` grava os números do modelo para conferir o app.
+- **Publicar**: `npm run build` e `npx rayfin up --item-name app-gastos-parlamentares`.
+
+O restante deste arquivo é o README do template Fabric Apps - Analytics.
+
+---
+
 
 # Fabric Apps - Analytics Template
 

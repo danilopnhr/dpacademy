@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Nova página 'Brasil em maquete' no Fabric App app-gastos-parlamentares:
 visualização 3D das UFs em relevo, altura = gasto da cota no mês (alternável entre gasto total e
