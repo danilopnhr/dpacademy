@@ -108,7 +108,7 @@ table Emendas
 	measure 'Cor da variação das individuais' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Individuais 2022 para 2023]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: 8c0ed95d-d06a-4da0-8165-4efda3e51d0c
 
@@ -164,6 +164,7 @@ table Emendas
 	measure 'Emendas individuais, quantidade' = CALCULATE([Quantidade de emendas], 'Tipo de emenda'[Grupo emenda] = "Individual")
 		formatString: #,##0
 		displayFolder: Página Por deputado
+		lineageTag: 96c7dd50-a6e5-4c79-bc49-430b2ed29bc2
 
 	/// Valor pago no ano contra o ano anterior; vazio no ano corrente, que ainda está parcial.
 	measure 'Variação das emendas individuais' =
@@ -173,6 +174,7 @@ table Emendas
 			RETURN IF(ant > 0 && a <> [Ano corrente], DIVIDE(atual - ant, ant))
 		formatString: ▲ 0%;▼ 0%;0%
 		displayFolder: Página Por deputado
+		lineageTag: c06519fe-3184-4a32-82c3-889005254099
 
 	measure 'Texto das emendas do deputado' =
 			VAR q = [Emendas individuais, quantidade]
@@ -181,12 +183,14 @@ table Emendas
 			    & IF(NOT ISBLANK(v), " · " & FORMAT(v, "▲ 0%;▼ 0%;0%") & " contra " & FORMAT([Ano selecionado] - 1, "0")),
 			    "Nenhuma emenda individual ligada no ano")
 		displayFolder: Página Por deputado
+		lineageTag: f276c861-6eea-4cca-b620-fcabf662ad9c
 
 	/// Formatação condicional: verde quando sobe, vermelho quando cai.
 	measure 'Cor da variação das emendas' =
 			VAR v = [Variação das emendas individuais]
-			RETURN SWITCH(TRUE(), ISBLANK(v), "#595959", v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+			RETURN SWITCH(TRUE(), ISBLANK(v), "#C5C9CE", v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Página Por deputado
+		lineageTag: fa1906b9-0092-4174-89a2-f80e06376a88
 
 	/// Participação de cada função ou localidade no valor pago em emendas individuais.
 	measure '% das emendas individuais' =
@@ -194,6 +198,7 @@ table Emendas
 			RETURN IF(v > 0, DIVIDE(v, CALCULATE([Emendas individuais pago], REMOVEFILTERS('Função'), REMOVEFILTERS(Localidade))))
 		formatString: 0%
 		displayFolder: Página Por deputado
+		lineageTag: c7655a80-86c3-4295-b5ac-5722b7a01d29
 
 	/// Subtítulo dinâmico: maior tipo de despesa da cota e resumo das emendas individuais.
 	measure 'Subtítulo do deputado' =
@@ -208,6 +213,7 @@ table Emendas
 			    " Não há emenda individual paga ligada a este deputado no ano.")
 			RETURN IF(HASONEVALUE(Deputado[sk_deputado]), TRIM(cota & emendas))
 		displayFolder: Página Por deputado
+		lineageTag: 2ac61d56-68ea-4579-8bac-8dc0ff291c7e
 
 	column chave_emenda
 		dataType: string

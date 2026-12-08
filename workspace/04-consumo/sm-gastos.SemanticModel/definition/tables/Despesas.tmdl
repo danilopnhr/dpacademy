@@ -89,14 +89,16 @@ table Despesas
 		lineageTag: 57c65f84-a2eb-5504-8137-b9a3fca6cfad
 
 	measure 'Cor de fundo do mapa de calor' =
+			
 			VAR f = [Faixa do mapa de calor]
-			RETURN IF(NOT ISBLANK(f), SWITCH(f, 1, "#F7F0DE", 2, "#EAD49A", 3, "#DDB861", 4, "#C89B3C", 5, "#8A6514", 6, "#4D380B"))
+			RETURN IF(NOT ISBLANK(f), SWITCH(f, 1, "#2A2D33", 2, "#4D262D", 3, "#6F1F27", 4, "#921921", 5, "#B5121B", 6, "#F02A32"))
 		displayFolder: Página Calendário
 		lineageTag: 72c1ce1b-d61f-5e9f-9788-588627406fe6
 
 	measure 'Cor da fonte do mapa de calor' =
+			
 			VAR f = [Faixa do mapa de calor]
-			RETURN IF(NOT ISBLANK(f), IF(f >= 5, "#FFFFFF", "#1A1A1A"))
+			RETURN IF(NOT ISBLANK(f), IF(f = 6, "#08090B", "#ECEEF0"))
 		displayFolder: Página Calendário
 		lineageTag: 1aabad3f-86f8-55fa-bdb1-c6d36c4ddcfb
 
@@ -408,35 +410,35 @@ table Despesas
 	measure 'Cor da variação do último período' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Último período completo, variação]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: 6ceba16c-7c51-4ec0-9f4a-d48bdb9f003a
 
 	measure 'Cor da variação do acumulado' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Acumulado no ano, variação]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: aaffb948-744a-4e33-8242-4cc2124caac0
 
 	measure 'Cor da variação do gasto no ano' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Variação do gasto no ano]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: fa3586dc-156c-46f1-ba0c-0621941c49bb
 
 	measure 'Cor da variação do gasto médio' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Variação do gasto médio por deputado]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: 35ead460-11cb-4bbb-ad24-685876097bb7
 
 	measure 'Cor do crescimento da divulgação' =
 			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
 			VAR v = [Crescimento da divulgação]
-			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#237A3B", v < 0, "#A8322A", "#595959")
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
 		displayFolder: Relatório
 		lineageTag: e15e0668-cc02-4bc7-8946-68877c8a066e
 
@@ -457,6 +459,7 @@ table Despesas
 	/// Nome parlamentar quando um único deputado está filtrado; vazio caso contrário.
 	measure 'Deputado selecionado' = IF(HASONEVALUE(Deputado[sk_deputado]), VALUES(Deputado[Nome parlamentar]))
 		displayFolder: Página Por deputado
+		lineageTag: 60b359ce-049c-4268-af99-cf620696fb2d
 
 	/// Partido e UF atuais e situação no cadastro, ex.: MDB · AP · Em exercício.
 	measure 'Perfil do deputado' =
@@ -465,6 +468,7 @@ table Despesas
 			    SELECTEDVALUE(Deputado[Sigla partido atual]) & " · " & SELECTEDVALUE(Deputado[Sigla UF atual])
 			        & IF(NOT ISBLANK(s), " · " & IF(s = "Exercício", "Em exercício", s)))
 		displayFolder: Página Por deputado
+		lineageTag: e53f6c0f-f9b5-4b8c-b9f9-c0bbde919ae2
 
 	/// Primeira letra do primeiro e do último nome, para o selo do perfil.
 	measure 'Iniciais do deputado' =
@@ -473,21 +477,25 @@ table Despesas
 			VAR p = IF(k > 0, FIND("§", SUBSTITUTE(n, " ", "§", k)), 0)
 			RETURN IF(NOT ISBLANK(n), UPPER(LEFT(n, 1) & IF(p > 0, MID(n, p + 1, 1))))
 		displayFolder: Página Por deputado
+		lineageTag: 25d9ffe2-e8b9-4386-9081-14c7b083c002
 
 	/// Gasto líquido do ano filtrado; nome próprio para a legenda do gráfico mês a mês.
 	measure 'Gasto da cota no ano' = [Gasto dos deputados]
 		formatString: R$ #,##0
 		displayFolder: Página Por deputado
+		lineageTag: cdd7cbcb-fa28-426a-bfe8-7382b8eeb06f
 
 	/// Mesmo período, um ano antes, para comparar mês a mês.
 	measure 'Gasto da cota no ano anterior' = CALCULATE([Gasto dos deputados], SAMEPERIODLASTYEAR('Calendário'[Data]))
 		formatString: R$ #,##0
 		displayFolder: Página Por deputado
+		lineageTag: 3f690ec6-0adf-4e89-9f18-bf446c4c72bb
 
 	/// Gasto médio por deputado no período, ignorando o deputado escolhido.
 	measure 'Média dos deputados no ano' = CALCULATE([Gasto médio por deputado], REMOVEFILTERS(Deputado))
 		formatString: R$ #,##0
 		displayFolder: Página Por deputado
+		lineageTag: 052af34a-e061-4dbe-9386-42b5700a0eba
 
 	/// Quanto o deputado escolhido gastou acima ou abaixo da média.
 	measure 'Gasto contra a média' =
@@ -496,16 +504,19 @@ table Despesas
 			RETURN IF(HASONEVALUE(Deputado[sk_deputado]) && m > 0 && NOT ISBLANK(g), DIVIDE(g, m) - 1)
 		formatString: ▲ 0%;▼ 0%;0%
 		displayFolder: Página Por deputado
+		lineageTag: a1b44e9b-f32f-4126-82ab-11378e2378cb
 
 	measure 'Texto da média dos deputados' =
 			VAR m = [Média dos deputados no ano]
 			RETURN IF(NOT ISBLANK(m), "Média de " & FORMAT([Ano selecionado], "0") & ": R$ " & FORMAT(m / 1000, "#,##0") & " mil")
 		displayFolder: Página Por deputado
+		lineageTag: e639bcb5-351d-4c9e-8412-34a1dc1c0b2d
 
 	/// Participação de cada tipo de despesa no gasto do recorte.
 	measure '% do gasto do deputado por tipo' = DIVIDE([Gasto dos deputados], CALCULATE([Gasto dos deputados], REMOVEFILTERS('Tipo de despesa')))
 		formatString: 0.0%
 		displayFolder: Página Por deputado
+		lineageTag: b85c1a2f-a705-40fa-8bb1-63e7ea4d66e0
 
 	/// Título dinâmico da página: nome escolhido, gasto do ano e comparação com a média.
 	measure 'Título do deputado' =
@@ -523,6 +534,7 @@ table Despesas
 			    ISBLANK(g), quando & ", " & n & " não tem gasto da cota registrado",
 			    quando & ", " & n & " gastou R$ " & valor & " da cota" & comp)
 		displayFolder: Página Por deputado
+		lineageTag: bc766845-c9b7-4582-88c1-abd70a75f0e1
 
 	measure 'Gasto acumulado no ano' = IF(MAX('Calendário'[Data]) <= [Último dia de mês completo], CALCULATE([Gasto líquido], DATESYTD('Calendário'[Data])))
 		formatString: R$ #,##0

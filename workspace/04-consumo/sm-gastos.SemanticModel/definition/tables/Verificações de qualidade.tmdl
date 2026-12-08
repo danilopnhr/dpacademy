@@ -39,7 +39,7 @@ table 'Verificações de qualidade'
 
 	measure 'Cor da qualidade' =
 			VAR total = [Verificações na última execução]
-			RETURN IF(NOT ISBLANK(total), IF([Verificações aprovadas] < total, "#A8322A", "#1A1A1A"))
+			RETURN IF(NOT ISBLANK(total), IF([Verificações aprovadas] < total, "#F02A32", "#ECEEF0"))
 		displayFolder: Qualidade
 		lineageTag: 08820a55-acad-5193-9389-67213a4c247a
 
@@ -50,6 +50,7 @@ table 'Verificações de qualidade'
 			RETURN IF(NOT ISBLANK(r), COALESCE(n, 0))
 		formatString: #,##0
 		displayFolder: Qualidade
+		lineageTag: eb987140-0262-40a2-b984-097ce9a4bc05
 
 	column Execução
 		dataType: string
