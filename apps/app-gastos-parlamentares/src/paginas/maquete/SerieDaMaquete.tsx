@@ -55,7 +55,7 @@ export function SerieDaMaquete({ titulo, meses, valores, mes, aoEscolherMes }: S
                     {[0, 0.5, 1].map((f) => (
                         <g key={f}>
                             <line x1={MARGEM.esquerda} x2={largura - MARGEM.direita} y1={y(maior * f)} y2={y(maior * f)} stroke="#2A2D33" />
-                            <text x={MARGEM.esquerda - 6} y={y(maior * f) + 4} fill="#8E939A" fontSize="10.5" textAnchor="end">
+                            <text x={MARGEM.esquerda - 6} y={y(maior * f) + 4} fill="#C5C9CE" fontSize="10.5" textAnchor="end">
                                 {moeda(maior * f)}
                             </text>
                         </g>
@@ -63,7 +63,7 @@ export function SerieDaMaquete({ titulo, meses, valores, mes, aoEscolherMes }: S
                     {meses.map((m, i) => {
                         const v = valores[i] ?? 0;
                         const x = MARGEM.esquerda + i * passo;
-                        const cor = i === mes ? "#F02A32" : i < mes ? "#8E939A" : "#2A2D33";
+                        const cor = i === mes ? "#F02A32" : i < mes ? "#62676E" : "#2A2D33";
                         return (
                             <g key={`${m.ano}-${m.mes}`}>
                                 <rect

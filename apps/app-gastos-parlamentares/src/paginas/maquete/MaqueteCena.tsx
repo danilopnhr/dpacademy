@@ -14,7 +14,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 
 import { maximoDaMetrica, ufsOrdenadas, valorDaMetrica, type DadosDaMaquete, type Metrica } from "./dados";
-import { alturaDoBloco, COR_SEM_COMPARACAO, corDaVariacao, moeda, percentual } from "./escala";
+import { alturaDoBloco, classeDaVariacao, COR_SEM_COMPARACAO, corDaVariacao, moeda, percentual } from "./escala";
 import malha from "./malha-uf.json";
 
 type Anel = readonly (readonly [number, number])[];
@@ -93,7 +93,7 @@ function escreverRotulo(el: HTMLDivElement, sigla: string, valor: string, variac
     v.className = "text-muted-foreground";
     const p = document.createElement("span");
     p.textContent = percentual(variacao);
-    p.className = variacao !== null && variacao > 0 ? "text-destructive" : "text-muted-foreground";
+    p.className = classeDaVariacao(variacao); // rótulo no grafite: Ember não serve a texto pequeno (T026)
     el.append(b, v, p);
 }
 

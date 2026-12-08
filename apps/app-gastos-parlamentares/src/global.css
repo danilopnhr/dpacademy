@@ -16,7 +16,7 @@
   --grid-gap: calc(var(--spacing) * 4);
   --radius-scale: 1;
   --color-brand:            #B5121B;  /* filete de marca do cabeçalho (Blood Red) */
-  --color-brand-foreground: #F02A32;  /* texto em destaque sobre o grafite (Ember, 4,6:1) */
+  --color-brand-foreground: #F02A32;  /* Ember: 4,8:1 no obsidian, 4,3:1 no grafite (só texto grande ou marcas no grafite) */
   --color-hover:            rgba(255, 255, 255, 0.06);  /* hover de linha e célula no DataGrid e nos visuais */
   --color-emphasis-foreground: #ECEEF0;  /* títulos de página e de visual, valores de cartão (Ice Silver) */
 

@@ -69,10 +69,14 @@ export function inteiro(valor: number | null | undefined): string {
     return valor === null || valor === undefined || !Number.isFinite(valor) ? "–" : semCasa.format(valor);
 }
 
-/** Classe de cor do texto de uma variação: alta em Ember, queda em prata. */
+/**
+ * Classe de cor do texto pequeno de uma variação: alta em gelo, queda em prata; a seta ▲/▼ é o sinal.
+ * O Ember não serve a texto pequeno sobre o grafite (4,3:1, abaixo de 4,5:1): fica para o valor
+ * grande do cartão e para marcas que não são texto (T026).
+ */
 export function classeDaVariacao(valor: number | null | undefined): string {
     if (valor === null || valor === undefined || !Number.isFinite(valor) || valor === 0) return "text-muted-foreground";
-    return valor > 0 ? "text-destructive" : "text-muted-foreground";
+    return valor > 0 ? "text-foreground" : "text-muted-foreground";
 }
 
 // --- texto alternativo ---
