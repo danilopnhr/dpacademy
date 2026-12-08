@@ -1,0 +1,35 @@
+id: app-gastos-parlamentares
+name: app-gastos-parlamentares
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://raven-heron-c150dd8978-brazilsouth.webapp.fabricapps.net
+  data:
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: true
+    assetAccess: protected
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+  functions:
+    enabled: false
+connectors:
+  - name: smgastos
+    type: fabric-semanticmodel
+    config:
+      workspaceId: 559ab4d8-8abd-4b75-9bdc-fd68895d93bf
+      itemId: 3339942b-6f2e-41da-b856-21c49d7420da
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery

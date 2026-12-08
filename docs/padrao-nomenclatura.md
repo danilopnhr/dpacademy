@@ -38,6 +38,15 @@ porque é a Gold que o Direct Lake lê.
 | Pipeline de orquestração | `pl-<999>-orq-<case>-<assunto>` | `pl-010-orq-gastos-diario` |
 | Modelo semântico | `sm-<case>` | `sm-gastos` |
 | Relatório | `rpt-<case>-<assunto>` | `rpt-gastos-parlamentares` |
+| Fabric App (`AppBackend`) | `app-<case>-<assunto>` | `app-gastos-parlamentares` |
+
+O Fabric App e o relatório do mesmo consumo usam o mesmo `<case>-<assunto>`
+(`rpt-gastos-parlamentares` e `app-gastos-parlamentares`).
+
+**Exceção: User Data Function do conector do Fabric App.** O `rayfin up` cria uma User Data Function
+para o conector com o nome `app_<projeto>_connector` (`app_gastos_parlamentares_connector`), gerado
+pela CLI a partir do nome do projeto. Ela fica fora do padrão. Não aparece
+na Git integration, e por isso o validador não a vê.
 
 Na Silver e na Gold, os notebooks usam a fonte ou o case como escopo:
 `nb-incr-030-silver-camara-despesas`, `nb-full-010-gold-gastos-dimensoes`. O `<assunto>` é uma

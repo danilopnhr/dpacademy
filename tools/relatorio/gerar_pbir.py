@@ -3,7 +3,7 @@
 Uso: python -I tools/relatorio/gerar_pbir.py <pasta de saída> <id do sm-gastos de dev>
 Gera <saída>/rpt-gastos-parlamentares.Report/ com definition.pbir (byConnection para o modelo de dev,
 research R1), definition/ (report, capa, páginas e visuais) e StaticResources/RegisteredResources com
-o tema e o logo, copiados de workspace/ (só leitura). A pasta de saída fica fora do repositório: o
+o tema, copiado de tools/relatorio/tema-dpacademy.json. A pasta de saída fica fora do repositório: o
 rascunho vai ao ws-dev por publicar_rpt.ps1 e volta a workspace/ só pelo commit da Git integration.
 Páginas em PAGINAS, seções da navegação em SECOES; contrato em
 specs/006-gastos-relatorio/contracts/rpt-gastos-parlamentares.md.
@@ -18,23 +18,29 @@ SAIDA = Path(sys.argv[1])
 MODELO_ID = sys.argv[2]
 WS_NOME = "ws-dev-dpacademy"
 RAIZ = Path(__file__).resolve().parents[2]
-RECURSOS = RAIZ / "workspace" / "rpt-gastos-parlamentares.Report" / "StaticResources" / "RegisteredResources"
 if SAIDA.resolve().is_relative_to(RAIZ / "workspace"):
     sys.exit("a saída não pode ficar em workspace/: essa pasta só muda pelo commit da Git integration")
-TEMA = RECURSOS / "tema-dpacademy.json"
-LOGO = "logo-datapin.png"  # recorte da logo horizontal do Guia de identidade da marca DataPin
-
+TEMA = Path(__file__).with_name("tema-dpacademy.json")  # fonte do tema (DANPNHR Light Editorial)
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report"
-# Identidade DataPin (Guia de identidade da marca DataPin.png): preto, dourado e neutros da paleta.
-# O dourado da marca (#C89B3C, 2,56:1 no branco) fica em elementos de marca; texto em destaque usa um
-# dourado escuro (#8A6514, 5,31:1) e marcas de dado em destaque usam #B88A2E (3,13:1).
-INK, MUTED, PAPER, SURFACE = "#1A1A1A", "#595959", "#F5F5F5", "#FFFFFF"
-OURO, ACCENT, DESTAQUE = "#C89B3C", "#8A6514", "#B88A2E"
-CINZA, CINZA_CLARO = "#8C8C8C", "#A6A6A6"
-# Montserrat não é fonte do serviço do Power BI: quem não a tem instalada vê Segoe UI.
-TITULO = "Georgia"  # fonte do serviço: igual para todos (a Cinzel do guia só aparecia para quem a tinha instalada)
-TEXTO = "'Montserrat', 'Segoe UI', helvetica, arial, sans-serif"
-FORTE = "'Montserrat SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif"
+# Identidade DANPNHR (.design system/DANPNHR_Design_System_Brand_Book.md), Dark Premium em todo o
+# relatório (§8, §12): página Obsidian, cartões Deep Graphite, texto Ice Silver, secundário em prata.
+# Blood Red é a cor das séries: a série única dos gráficos e a série ou barra em destaque (com aço e
+# cinza médio no contexto). Texto e rótulos ficam em Ice Silver (6,4:1 sobre o vermelho); o Ember fica
+# para o hover dos botões escuros.
+OBSIDIAN, GRAFITE, ACO, PRATA, GELO = "#08090B", "#17191D", "#62676E", "#C5C9CE", "#ECEEF0"
+VERMELHO, EMBER = "#B5121B", "#F02A32"
+MEDIO = "#8E939A"   # entre aço e prata
+INK, MUTED, PAPER, SURFACE, LINHA = GELO, PRATA, OBSIDIAN, GRAFITE, "#2A2D33"
+ACCENT = PRATA     # rótulos em caixa alta, anotações e linhas de referência (aço não dá 4,5:1 no escuro)
+DESTAQUE = VERMELHO  # série ou barra prioritária (o resto em aço ou cinza médio)
+SERIE = VERMELHO     # série única ou principal
+CINZA, CINZA_CLARO = ACO, MEDIO
+# Inter e Cinzel não são fontes do serviço do Power BI: quem não as tem instaladas vê Segoe UI e Georgia.
+# Títulos de página e manchetes em Inter SemiBold (H1 do guia, §5.2); Cinzel/Georgia só no wordmark e na capa.
+DISPLAY = "Georgia"  # fonte do serviço: igual para todos (a Cinzel só aparecia para quem a tinha instalada)
+TEXTO = "'Inter', 'Segoe UI', helvetica, arial, sans-serif"
+FORTE = "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif"
+TITULO = FORTE
 
 
 # --- expressões PBIR ---
@@ -70,6 +76,9 @@ def projecao(campo, tabela, nome):
 def _container(alt, titulo=None, fundo=False):
     obj = {"general": [{"properties": {"altText": lit(alt)}}],
            "background": [{"properties": {"show": lit(fundo)}}],
+           # o raio do tema só vale com a borda ligada: borda da cor do fundo, cantos de RAIO px
+           **({"border": [{"properties": {"show": lit(True), "color": cor(SURFACE), "radius": lit(RAIO)}}]}
+              if fundo else {}),
            "title": [{"properties": {"show": lit(bool(titulo))}}]}
     if titulo:
         obj["title"][0]["properties"]["text"] = lit(titulo)
@@ -128,10 +137,16 @@ def textbox_alinhado(nome, x, y, w, h, ordem, partes, alinhamento="right", alt=N
     return v
 
 
+RAIO = 20  # cantos arredondados dos cartões e visuais (px)
+
+
 def forma(nome, x, y, w, h, ordem, preenchimento, z=10):
-    """Retângulo decorativo (fundo de bloco ou linha de anotação): sem texto alternativo."""
+    """Retângulo decorativo (fundo de bloco ou linha de anotação): sem texto alternativo.
+    Fundo de bloco: a cor vai no fundo do contêiner, com borda da mesma cor e raio RAIO (a forma
+    retangular não arredonda). Filetes (até 4 px) continuam como forma."""
     posicao = _pos(x, y, w, h, ordem, z)
     posicao["tabOrder"] = ordem * 100 + 90  # depois do conteúdo do mesmo bloco, sem repetir ordem
+    bloco = w > 4 and h > 4
     return {
         "name": nome,
         "position": posicao,
@@ -139,11 +154,15 @@ def forma(nome, x, y, w, h, ordem, preenchimento, z=10):
             "visualType": "basicShape",
             "objects": {
                 "general": [{"properties": {"shapeType": lit("rectangle")}}],
-                "fill": [{"properties": {"show": lit(True), "fillColor": cor(preenchimento), "transparency": lit(0)}}],
+                "fill": [{"properties": {"show": lit(not bloco), "fillColor": cor(preenchimento),
+                                         "transparency": lit(100 if bloco else 0)}}],
                 "line": [{"properties": {"show": lit(False), "transparency": lit(100), "weight": lit(0)}}],
             },
-            "visualContainerObjects": {"background": [{"properties": {"show": lit(False)}}],
-                                       "title": [{"properties": {"show": lit(False)}}]},
+            "visualContainerObjects": {
+                "background": [{"properties": {"show": lit(bloco), **({"color": cor(preenchimento),
+                                                                         "transparency": lit(0)} if bloco else {})}}],
+                "border": [{"properties": {"show": lit(bloco), "color": cor(preenchimento), "radius": lit(RAIO)}}],
+                "title": [{"properties": {"show": lit(False)}}]},
             "drillFilterOtherVisuals": True,
         },
     }
@@ -186,9 +205,9 @@ def colunas_empilhadas(nome, x, y, w, h, ordem, titulo, alt, categoria, serie, v
                 "legend": [{"properties": {"show": lit(True), "position": lit("TopRight"), "showTitle": lit(False),
                                            "labelColor": cor(INK), "fontSize": lit(10)}}],
                 "labels": [{"properties": {"show": lit(True), "labelDisplayUnits": lit(unidades), "labelPrecision": lit(1),
-                                           "color": cor(INK), "fontSize": lit(8)}}] + [
-                    {"properties": {"color": cor(SURFACE)}, "selector": _seletor_serie(st, sc, v)}
-                    for v, c in cores.items() if c in (INK, MUTED)],
+                                           "color": cor(OBSIDIAN), "fontSize": lit(8)}}] + [
+                    {"properties": {"color": cor(GELO)}, "selector": _seletor_serie(st, sc, v)}
+                    for v, c in cores.items() if c in (ACO, GRAFITE, VERMELHO)],
                 "totals": [{"properties": {"show": lit(True), "labelDisplayUnits": lit(unidades),
                                            "labelPrecision": lit(1), "color": cor(INK), "fontSize": lit(10)}}],
                 "dataPoint": [{"properties": {"fill": cor(c)}, "selector": _seletor_serie(st, sc, v)}
@@ -225,9 +244,9 @@ def bloco_apoio(prefixo, x, y, ordem, rotulo, tabela, nome_medida, alt_numero, t
 
 
 def secao(nome, x, w, ordem_foco, texto, y=164):
-    """Rótulo de seção (marca dourada + caixa alta) acima de um grupo de visuais (padrão y=164)."""
+    """Rótulo de seção (marca aço + caixa alta) acima de um grupo de visuais (padrão y=164)."""
     return _com_ordem(textbox(nome, x, y, w, 22, 0,
-                              [[("▌ ", FORTE, 10, OURO), (texto.upper(), FORTE, 9, ACCENT)]],
+                              [[("▌ ", FORTE, 10, ACO), (texto.upper(), FORTE, 9, ACCENT)]],
                               alt=f"Seção: {texto}"), ordem_foco)
 
 
@@ -248,7 +267,7 @@ def pagina_emendas():
             "por grupo: individual, bancada, comissão e relator. As de relator aparecem até 2022 e somem a "
             "partir de 2023, quando as individuais crescem.",
             ("Calendário", "Ano"), ("Tipo de emenda", "Grupo emenda"), ("Emendas", "Emendas pago"),
-            {"Individual": DESTAQUE, "Bancada": CINZA_CLARO, "Comissão": MUTED, "Relator": INK},
+            {"Individual": SERIE, "Bancada": CINZA, "Comissão": CINZA_CLARO, "Relator": PRATA},
             dica=("Emendas", "Emendas pago, variação vs ano anterior")),
         forma("em_linha_2022", 430, 246, 2, 354, 6, ACCENT, z=5000),
         textbox_alinhado("em_anotacao", 84, 246, 338, 96, 6,
@@ -318,7 +337,8 @@ def segmentador(nome, x, y, w, h, ordem, tabela, col, cabecalho, alt):
                 "items": [{"properties": {"textSize": lit(10), "fontColor": cor(INK)}}],
                 "selection": [{"properties": {"selectAllCheckboxEnabled": lit(True), "singleSelect": lit(False)}}],
             },
-            "visualContainerObjects": _container(alt, fundo=True),
+            "visualContainerObjects": {**_container(alt, fundo=True),  # sem raio: 20 px cortam a lista suspensa
+                                       "border": [{"properties": {"show": lit(False)}}]},
             "drillFilterOtherVisuals": True,
         },
     }
@@ -421,8 +441,9 @@ def pagina_calendario():
         secao("ca_secao_mapa", 32, 800, 650, "Gasto da cota mês a mês"),
         secao("ca_secao_divulgacao", 852, 396, 1050, "Divulgação na eleição de 2022"),
         matriz_calor("ca_matriz", 32, 190, 800, 426, 7, "Gasto da cota por mês, R$ milhões",
-                     "Mapa de calor do gasto líquido da cota por mês e ano. Dezembro é o mês mais escuro da maioria "
-                     "dos anos; o segundo trimestre de 2020 e os meses de junho a setembro de 2022 são os mais claros.",
+                     "Mapa de calor do gasto líquido da cota por mês e ano, do grafite (menor gasto) ao vermelho "
+                     "(maior). Dezembro é o mês mais vermelho da maioria dos anos; o segundo trimestre de 2020 e os "
+                     "meses de junho a setembro de 2022 ficam perto do grafite.",
                      ("Calendário", "Ano"), ("Calendário", "Mês abreviado"),
                      ("Despesas", "Valor da célula do mapa de calor"),
                      ("Despesas", "Cor de fundo do mapa de calor"), ("Despesas", "Cor da fonte do mapa de calor"),
@@ -533,30 +554,57 @@ def pagina_confianca():
     ]
 
 
+def _titulo_pequeno(c):
+    c["title"][0]["properties"].update({"fontColor": cor(MUTED), "fontSize": lit(9), "fontFamily": lit(TEXTO)})
+    c["padding"] = [{"properties": {p: lit(n) for p, n in (("top", 2), ("bottom", 8), ("left", 8), ("right", 8))}}]
+    return c
+
+
 def seletor_periodicidade(nome, x, y, w, h, ordem):
-    """Segmentador em blocos (Ano / Trimestre / Mês), seleção única, começa em Ano."""
+    """Segmentador em botões (Ano / Trimestre / Mês), seleção única, começa em Ano. Botões arredondados;
+    o ativo em Blood Red com texto Ice Silver, como a aba atual do rodapé."""
     t, c = "Período", "Periodicidade"
+    inteiro = lambda n: {"expr": {"Literal": {"Value": f"{n}L"}}}
+    estado = lambda e: {"id": e}
     return {
         "name": nome,
         "position": _pos(x, y, w, h, ordem),
         "visual": {
-            "visualType": "slicer",
+            "visualType": "advancedSlicerVisual",
             "query": {"queryState": {"Values": {"projections": [{**projecao(coluna(t, c), t, c), "active": True}]}}},
             "objects": {
-                "data": [{"properties": {"mode": lit("Basic")}}],
-                "general": [{"properties": {"orientation": lit(1), "responsive": lit(False),
+                "shapeCustomRectangle": [{"properties": {"tileShape": lit("rectangleRounded"),
+                                                         "rectangleRoundedCurve": inteiro(RAIO)},
+                                          "selector": estado("default")}],
+                "layout": [{"properties": {"style": lit("Cards"), "columnCount": inteiro(3), "rowCount": inteiro(1),
+                                           "cellPadding": inteiro(6)}}],
+                "padding": [{"properties": {"paddingLeft": inteiro(4), "paddingRight": inteiro(4)},
+                             "selector": estado("default")}],
+                "fillCustom": [{"properties": {"show": lit(True), "fillColor": cor(LINHA), "transparency": lit(0)},
+                          "selector": estado("default")},
+                         {"properties": {"fillColor": cor(ACO)}, "selector": estado("hover")},
+                         *[{"properties": {"show": lit(True), "fillColor": cor(VERMELHO), "transparency": lit(0)},
+                           "selector": estado(e)} for e in ("selection:selected",)]],
+                "outline": [{"properties": {"show": lit(False)}, "selector": estado("default")}],
+                "value": [{"properties": {"fontColor": cor(INK), "fontSize": lit(10), "fontFamily": lit(TEXTO),
+                                          "horizontalAlignment": lit("center")},
+                           "selector": estado("default")},
+                          *[{"properties": {"fontColor": cor(GELO)}, "selector": estado(e)}
+                            for e in ("selection:selected",)]],
+                "general": [{"properties": {
                     # estado do segmentador (seleção inicial Ano); como filtro de visual esconderia as outras opções
                     "filter": {"filter": {"Version": 2, "From": [{"Name": "p", "Entity": t, "Type": 0}],
                         "Where": [{"Condition": {"In": {
                             "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "p"}}, "Property": c}}],
                             "Values": [[{"Literal": {"Value": "'Ano'"}}]]}}}]}}}}],
                 "header": [{"properties": {"show": lit(True), "text": lit("Periodicidade"), "fontColor": cor(MUTED),
-                                           "textSize": lit(9)}}],
-                "items": [{"properties": {"textSize": lit(10), "fontColor": cor(INK), "background": cor(SURFACE)}}],
-                "selection": [{"properties": {"selectAllCheckboxEnabled": lit(False), "singleSelect": lit(True),
+                                           "textSize": lit(9), "fontSize": lit(9)}}],
+                "selection": [{"properties": {"singleSelect": lit(True),
                                               "strictSingleSelect": lit(True)}}],
             },
-            "visualContainerObjects": _container("Seletor de periodicidade: ano, trimestre ou mês", fundo=True),
+            # o segmentador em botões não desenha o cabeçalho: o rótulo vai no título do visual
+            "visualContainerObjects": _titulo_pequeno(_container("Seletor de periodicidade: ano, trimestre ou mês",
+                                                                 titulo="Periodicidade", fundo=True)),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -610,19 +658,19 @@ def pagina_variacoes():
     return faixa_e_rodape("va", "Variações da cota parlamentar",
                           "sm-gastos · Despesas × Período (ano, trimestre, mês) · relatório rpt-gastos-parlamentares",
                           filtros=[("Tipo de despesa", "Tipo despesa", "Tipo de despesa"), ("Partido", "Partido", "Partido"), ("UF", "Nome UF", "UF")]) + [
-        textbox("va_titulo", 32, 72, 900, 38, 3,
+        textbox("va_titulo", 32, 72, 860, 38, 3,
                 [("Cada período contra o mesmo período do ano anterior", TITULO, 17, INK)]),
-        textbox("va_subtitulo", 32, 118, 920, 44, 4,
+        textbox("va_subtitulo", 32, 118, 860, 44, 4,
                 [("Escolha ano, trimestre ou mês. As colunas mostram o gasto líquido da cota; a linha, a variação "
                   "contra o mesmo período do ano anterior. O período em andamento fica sem variação.", TEXTO, 11, MUTED)]),
-        seletor_periodicidade("va_periodicidade", 968, 98, 280, 64, 5),
+        seletor_periodicidade("va_periodicidade", 908, 86, 340, 80, 5),
         secao("va_secao_periodos", 32, 800, 550, "Gasto e variação por período"),
         secao("va_secao_comparacoes", 852, 396, 750, "Comparações com o ano anterior"),
         colunas_e_linha("va_colunas", 32, 190, 800, 446, 6, "Gasto da cota e variação contra o ano anterior",
                         "Colunas do gasto líquido da cota por período, na periodicidade escolhida, com uma linha da "
                         "variação percentual contra o mesmo período do ano anterior.",
                         ("Período", "Rótulo"),
-                        ("Despesas", "Gasto no período", "Gasto líquido", DESTAQUE),
+                        ("Despesas", "Gasto no período", "Gasto líquido", VERMELHO),  # o combo usa dataColors[0] (Blood Red) de qualquer jeito
                         ("Despesas", "Variação vs ano anterior", "Variação vs ano anterior", INK),
                         [("Despesas", "Gasto no mesmo período do ano anterior")]),
         cartao_linha("va_nota", 32, 646, 600, 24, 7, "Despesas", "Nota do ano parcial",
@@ -716,16 +764,16 @@ def pagina_quem_gasta():
         barras("qg_partidos_total", 32, 316, 392, 360, 18, "Partidos que mais gastam",
                "Barras dos dez partidos com maior gasto da cota no ano escolhido, considerando o partido da linha da despesa.",
                ("Partido", "Partido"), ("Despesas", "Gasto, top 10 partidos"), None, subtitulo=sub_ano,
-               cor_base=DESTAQUE, unidades=1e6, precisao=1),
+               cor_base=SERIE, unidades=1e6, precisao=1),
         barras("qg_partidos_deputado", 444, 316, 392, 360, 19, "Gasto por deputado, por partido",
                "Barras dos dez partidos com maior gasto médio por deputado no ano escolhido, entre os partidos com dez "
                "deputados ou mais.",
                ("Partido", "Partido"), ("Despesas", "Gasto por deputado, top 10 partidos"), None,
-               subtitulo="Partidos com dez deputados ou mais", cor_base=MUTED, unidades=1e3, precisao=0),
+               subtitulo="Partidos com dez deputados ou mais", cor_base=SERIE, unidades=1e3, precisao=0),
         barras("qg_ufs_deputado", 856, 316, 392, 360, 20, "Gasto por deputado, por UF",
                "Barras das dez UFs com maior gasto médio da cota por deputado no ano escolhido.",
                ("UF", "Nome UF"), ("Despesas", "Gasto por deputado, top 10 UFs"), None,
-               subtitulo=sub_ano, cor_base=MUTED, unidades=1e3, precisao=0),
+               subtitulo=sub_ano, cor_base=SERIE, unidades=1e3, precisao=0),
     ]
 
 
@@ -745,18 +793,18 @@ def pagina_para_onde_vai():
         barras("po_tipos", 32, 190, 600, 450, 6, "Tipos de despesa que mais pesam",
                "Barras dos dez tipos de despesa com maior participação no gasto da cota dos deputados no ano escolhido.",
                ("Tipo de despesa", "Tipo despesa"), ("Despesas", "Participação no gasto, top 10 tipos"), None,
-               subtitulo=("Despesas", "Texto do ano selecionado"), cor_base=DESTAQUE, precisao=1, margem=60),
+               subtitulo=("Despesas", "Texto do ano selecionado"), cor_base=SERIE, precisao=1, margem=60),
         textbox("po_nota_tipos", 32, 646, 600, 40, 7,
                 [("Gasto líquido dos deputados, sem lideranças. Os nomes dos tipos são os publicados pela Câmara.",
                   TEXTO, 9, MUTED)]),
         barras("po_emendas_total", 652, 190, 290, 450, 8, "Valor pago, total",
                "Barras dos dez partidos com maior valor pago em emendas individuais no ano escolhido, pelo partido atual do autor.",
                ("Deputado", "Sigla partido atual"), ("Emendas", "Emendas individuais, top 10 partidos"), None,
-               subtitulo=("Despesas", "Texto do ano selecionado"), cor_base=DESTAQUE, unidades=1e9, precisao=1),
+               subtitulo=("Despesas", "Texto do ano selecionado"), cor_base=SERIE, unidades=1e9, precisao=1),
         barras("po_emendas_autor", 958, 190, 290, 450, 9, "Valor pago por deputado",
                "Barras do valor pago em emendas individuais por deputado autor, em todos os partidos com dez autores ou mais.",
                ("Deputado", "Sigla partido atual"), ("Emendas", "Emendas por autor, partidos com dez autores"), None,
-               subtitulo="Partidos com dez autores ou mais", cor_base=MUTED, unidades=1e6, precisao=1),
+               subtitulo="Partidos com dez autores ou mais", cor_base=SERIE, unidades=1e6, precisao=1),
         cartao_linha("po_cobertura", 652, 646, 596, 40, 10, "Emendas", "Texto da cobertura das emendas",
                      "Parcela do valor de emendas individuais ligada a um deputado", tamanho=9),
     ]
@@ -815,7 +863,7 @@ def pagina_por_deputado():
         "Colunas do gasto da cota do deputado escolhido em cada mês do ano escolhido, ao lado do mesmo mês do ano anterior.",
         ("Calendário", "Mês abreviado"),
         [("Despesas", "Gasto da cota no ano anterior", "Ano anterior", CINZA, None),
-         ("Despesas", "Gasto da cota no ano", "Ano escolhido", DESTAQUE, None)])
+         ("Despesas", "Gasto da cota no ano", "Ano escolhido", SERIE, None)])
     mes["visual"]["objects"]["labels"][0]["properties"]["labelDisplayUnits"] = lit(1e3)
     return cab + [
         _com_ordem(seletor_deputado("pd_deputado", 676, 12, 200, 50, 2, "Acácio Favacho"), 205),
@@ -842,14 +890,14 @@ def pagina_por_deputado():
         barras("pd_tipos", 568, 316, 376, 360, 19, "Peso no gasto do ano",
                "Barras da participação de cada tipo de despesa no gasto da cota do deputado escolhido no ano.",
                ("Tipo de despesa", "Tipo despesa"), ("Despesas", "% do gasto do deputado por tipo"), None,
-               cor_base=DESTAQUE, precisao=1, margem=70),
+               cor_base=SERIE, precisao=1, margem=70),
         barras("pd_funcao", 960, 316, 288, 172, 20, "Valor pago por função",
                "Barras da participação de cada função no valor pago em emendas individuais do deputado no ano.",
-               ("Função", "Função"), ("Emendas", "% das emendas individuais"), None, cor_base=MUTED),
+               ("Função", "Função"), ("Emendas", "% das emendas individuais"), None, cor_base=SERIE),
         barras("pd_localidade", 960, 504, 288, 172, 21, "Onde o dinheiro chega",
                "Barras da participação de cada nível de localidade no valor pago em emendas individuais do deputado. "
                "Múltiplo indica que o Portal não informa o município.",
-               ("Localidade", "Nível localidade"), ("Emendas", "% das emendas individuais"), None, cor_base=MUTED,
+               ("Localidade", "Nível localidade"), ("Emendas", "% das emendas individuais"), None, cor_base=SERIE,
                subtitulo="Múltiplo: o Portal não informa o município"),
     ]
 
@@ -867,10 +915,10 @@ def botao_pagina(nome, x, y, w, h, ordem, texto, destino, alt):
                 "icon": [{"properties": {"show": lit(False)}},
                          {"properties": {"shapeType": lit("blank")}, "selector": padrao}],
                 "text": [{"properties": {"show": lit(True)}},
-                         {"properties": {"text": lit(texto), "fontColor": cor(SURFACE), "fontSize": lit(11),
+                         {"properties": {"text": lit(texto), "fontColor": cor(OBSIDIAN), "fontSize": lit(11),
                                          "fontFamily": lit(FORTE), "horizontalAlignment": lit("center")},
                           "selector": padrao},
-                         {"properties": {"text": lit(texto), "fontColor": cor(SURFACE)}, "selector": foco}],
+                         {"properties": {"text": lit(texto), "fontColor": cor(OBSIDIAN)}, "selector": foco}],
                 "fill": [{"properties": {"show": lit(True)}},
                          {"properties": {"fillColor": cor(INK), "transparency": lit(0)}, "selector": padrao},
                          {"properties": {"fillColor": cor(ACCENT), "transparency": lit(0)}, "selector": foco}],
@@ -886,17 +934,14 @@ def botao_pagina(nome, x, y, w, h, ordem, texto, destino, alt):
     }
 
 
-OURO_CLARO = "#E6C76A"  # dourado claro da paleta DataPin: 11:1 sobre o preto
-
-
-def cartao_data(nome, x, y, w, h):
-    """Data dos dados em destaque: pílula preta com texto dourado claro (igual ao mockup)."""
+def cartao_data(nome, x, y, w, h, fundo=GRAFITE):
+    """Data dos dados em destaque: pílula grafite com texto Ice Silver (cerca de 15:1)."""
     v = _com_ordem(cartao_texto(nome, x, y, w, h, 2, "Despesas", "Texto da data dos dados",
-                                "Data dos dados que o modelo está lendo", tamanho=9, cor_texto=OURO_CLARO, fonte=FORTE), 250)
+                                "Data dos dados que o modelo está lendo", tamanho=9, cor_texto=GELO, fonte=FORTE), 250)
     v["visual"]["visualContainerObjects"]["background"] = [
-        {"properties": {"show": lit(True), "color": cor(INK), "transparency": lit(0)}}]
+        {"properties": {"show": lit(True), "color": cor(fundo), "transparency": lit(0)}}]
     v["visual"]["visualContainerObjects"]["border"] = [
-        {"properties": {"show": lit(True), "color": cor(INK), "radius": lit(h // 2)}}]
+        {"properties": {"show": lit(True), "color": cor(fundo), "radius": lit(h // 2)}}]
     return v
 
 
@@ -933,10 +978,13 @@ def barra_navegacao(prefixo, x=32, y=688, h=26, espaco=6):
     for i, (pref, pagina, rotulo, w) in enumerate(abas):
         nome = f"{prefixo}_nav_{pagina}"
         if pref == prefixo:
-            atual = textbox_alinhado(nome, x, y, w, h, 98, [(rotulo, FORTE, 8, OURO_CLARO)], alinhamento="center",
+            # aba ativa: Blood Red com texto Ice Silver (6,4:1), como a opção ativa da periodicidade
+            atual = textbox_alinhado(nome, x, y, w, h, 98, [(rotulo, FORTE, 8, GELO)], alinhamento="center",
                                      alt=f"Página atual: {rotulo}")
             atual["visual"]["visualContainerObjects"]["background"] = [
-                {"properties": {"show": lit(True), "color": cor(INK), "transparency": lit(0)}}]
+                {"properties": {"show": lit(True), "color": cor(VERMELHO), "transparency": lit(0)}}]
+            atual["visual"]["visualContainerObjects"]["border"] = [
+                {"properties": {"show": lit(True), "color": cor(VERMELHO), "radius": lit(RAIO)}}]
             vis.append(_com_ordem(atual, 9800 + i))
         else:
             b = _com_ordem(botao_pagina(nome, x, y, w, h, 98, rotulo, pagina, f"Ir para a página {rotulo}"), 9800 + i)
@@ -944,7 +992,7 @@ def barra_navegacao(prefixo, x=32, y=688, h=26, espaco=6):
             o["text"][1]["properties"].update({"fontColor": cor(INK), "fontSize": lit(8)})
             o["text"][2]["properties"]["fontColor"] = cor(INK)
             o["fill"][1]["properties"]["fillColor"] = cor(SURFACE)
-            o["fill"][2]["properties"]["fillColor"] = cor("#E6E6E6")
+            o["fill"][2]["properties"]["fillColor"] = cor(LINHA)
             o["outline"] = [{"properties": {"show": lit(True)}},
                             {"properties": {"lineColor": cor(CINZA), "weight": lit(1)}, "selector": {"id": "default"}}]
             vis.append(b)
@@ -953,28 +1001,35 @@ def barra_navegacao(prefixo, x=32, y=688, h=26, espaco=6):
 
 
 def opcao_capa(prefixo, x, ordem, titulo, descricao, paginas, botao, destino):
-    """Cartão de escolha da capa: título, descrição, páginas da visão e botão de navegação."""
+    """Cartão de escolha da capa (Dark Premium): bloco grafite, título Ice Silver, texto prata e botão claro."""
     y, w = 300, 368
+    b = botao_pagina(f"{prefixo}_botao", x + 24, y + 232, 220, 44, ordem + 3, botao, destino, f"Abrir {titulo.lower()}")
+    o = b["visual"]["objects"]
+    o["text"][1]["properties"]["fontColor"] = cor(OBSIDIAN)
+    o["text"][2]["properties"]["fontColor"] = cor(OBSIDIAN)
+    o["fill"][1]["properties"]["fillColor"] = cor(GELO)
+    o["fill"][2]["properties"]["fillColor"] = cor(PRATA)
     return [
-        forma(f"{prefixo}_fundo", x, y, w, 300, ordem, PAPER, z=20),
-        textbox(f"{prefixo}_titulo", x + 20, y + 22, w - 40, 40, ordem, [(titulo, TITULO, 20, INK)]),
-        textbox(f"{prefixo}_descricao", x + 20, y + 70, w - 40, 110, ordem + 1, [(descricao, TEXTO, 11, MUTED)]),
-        textbox(f"{prefixo}_paginas", x + 20, y + 186, w - 40, 36, ordem + 2, [(paginas.upper(), FORTE, 8, ACCENT)]),
-        botao_pagina(f"{prefixo}_botao", x + 24, y + 232, 220, 44, ordem + 3, botao, destino,
-                     f"Abrir {titulo.lower()}"),
+        forma(f"{prefixo}_fundo", x, y, w, 300, ordem, GRAFITE, z=20),
+        textbox(f"{prefixo}_titulo", x + 20, y + 22, w - 40, 40, ordem, [(titulo, FORTE, 20, GELO)]),
+        textbox(f"{prefixo}_descricao", x + 20, y + 70, w - 40, 110, ordem + 1, [(descricao, TEXTO, 11, PRATA)]),
+        textbox(f"{prefixo}_paginas", x + 20, y + 186, w - 40, 36, ordem + 2, [(paginas.upper(), FORTE, 8, PRATA)]),
+        b,
     ]
 
 
 def pagina_capa():
+    """Capa Dark Premium (guia §8.4): wordmark, título com filete vermelho, subtítulo, data e as três visões.
+    O fundo Obsidian vem do page.json da capa (FUNDO_CAPA)."""
     return [
-        forma("capa_painel", 20, 20, 1240, 680, 1, SURFACE, z=1),
-        logo("capa_logo", 64, 52, 187, 60, 1),
-        cartao_data("capa_data", 1040, 66, 176, 32),
-        textbox("capa_secao", 64, 150, 900, 24, 2, [("RELATÓRIO", FORTE, 9, ACCENT)]),
-        textbox("capa_titulo", 64, 172, 900, 64, 3, [("Gastos parlamentares", TITULO, 36, INK)]),
+        wordmark("capa_wordmark", 60, 50, 260, 44, 1, 20, PRATA),
+        cartao_data("capa_data", 1040, 58, 176, 32),
+        forma("capa_filete", 52, 152, 2, 88, 2, VERMELHO, z=50),
+        textbox("capa_secao", 64, 150, 900, 24, 2, [("RELATÓRIO", FORTE, 9, PRATA)]),
+        textbox("capa_titulo", 64, 172, 900, 64, 3, [("Gastos parlamentares", DISPLAY, 36, GELO)]),
         textbox("capa_subtitulo", 64, 240, 900, 44, 4,
                 [("Cota parlamentar da Câmara dos Deputados e emendas pagas pelo Portal da Transparência. "
-                  "Escolha por onde começar.", TEXTO, 12, MUTED)]),
+                  "Escolha por onde começar.", TEXTO, 12, PRATA)]),
         *opcao_capa("capa_geral", 64, 10, "Visão geral",
                     "Como o dinheiro se move no tempo: emendas por tipo, o calendário da cota, variações contra o "
                     "ano anterior e a qualidade do dado.",
@@ -989,31 +1044,26 @@ def pagina_capa():
                     "Por deputado", "Escolher deputado  →", "por_deputado"),
         textbox("capa_rodape", 64, 650, 1152, 24, 99,
                 [("Fontes: Câmara dos Deputados (cota parlamentar) e Portal da Transparência (emendas). "
-                  "Modelo sm-gastos, Microsoft Fabric · relatório rpt-gastos-parlamentares", TEXTO, 8, MUTED)]),
+                  "Modelo sm-gastos, Microsoft Fabric · relatório rpt-gastos-parlamentares", TEXTO, 8, PRATA)]),
     ]
+
+
+# Fundo da capa (page.json): Obsidian na página e na área em volta.
+FUNDO_CAPA = {k: [{"properties": {"color": cor(OBSIDIAN), "transparency": lit(0)}}] for k in ("background", "outspace")}
 
 
 # --- páginas ---
 
-def logo(nome, x, y, w, h, ordem):
-    return {
-        "name": nome,
-        "position": _pos(x, y, w, h, ordem),
-        "visual": {
-            "visualType": "image",
-            "objects": {
-                "general": [{"properties": {"imageUrl": {"expr": {"ResourcePackageItem": {
-                    "PackageName": "RegisteredResources", "PackageType": 1, "ItemName": LOGO}}}}}],
-                "imageScaling": [{"properties": {"imageScalingType": lit("Fit")}}],
-            },
-            "visualContainerObjects": _container("Logo DataPin, treinamento em dados"),
-            "drillFilterOtherVisuals": True,
-        },
-    }
+def wordmark(nome, x, y, w, h, ordem, tamanho, cor_texto, alinhamento=None):
+    """Wordmark DANPNHR em texto (guia §3.2: versão limpa para aplicações institucionais); sem imagem de logo."""
+    partes = [("DANPNHR", DISPLAY, tamanho, cor_texto)]
+    if alinhamento:
+        return textbox_alinhado(nome, x, y, w, h, ordem, partes, alinhamento=alinhamento, alt="DANPNHR")
+    return textbox(nome, x, y, w, h, ordem, partes, alt="DANPNHR")
 
 
 def faixa_e_rodape(prefixo, titulo_pagina, rodape, filtros=()):
-    """Cabeçalho em cartão branco nas margens do conteúdo (logo, título da página, filtros, data) e rodapé técnico.
+    """Cabeçalho em cartão grafite nas margens do conteúdo (wordmark, título da página, filtros, data) e rodapé técnico.
     filtros: (tabela, coluna, cabeçalho) de listas suspensas, alinhadas à direita antes da data."""
     largura = 180 if len(filtros) <= 2 else 132
     x0 = 980 - len(filtros) * largura - (len(filtros) - 1) * 8
@@ -1022,13 +1072,15 @@ def faixa_e_rodape(prefixo, titulo_pagina, rodape, filtros=()):
               for i, (t, c, cab) in enumerate(filtros)]
     _nav, _x_rodape = barra_navegacao(prefixo)
     return listas + [
-        forma(f"{prefixo}_cabecalho", 20, 4, 1240, 64, 1, SURFACE, z=1),  # a forma desenha ~12 px para dentro
-        logo(f"{prefixo}_logo", 44, 14, 138, 44, 1),
-        forma(f"{prefixo}_filete", 196, 18, 2, 36, 2, OURO, z=50),
+        forma(f"{prefixo}_cabecalho", 32, 8, 1216, 64, 1, SURFACE, z=1),  # nas margens do conteúdo
+        # centrado no espaço entre a margem e o filete; a caixa de texto alinha no topo, então o y põe o
+        # centro do texto no centro do cartão (y 40)
+        wordmark(f"{prefixo}_wordmark", 32, 26, 164, 38, 1, 16, PRATA, alinhamento="center"),
+        forma(f"{prefixo}_filete", 196, 18, 2, 36, 2, VERMELHO, z=50),
         textbox(f"{prefixo}_secao", 208, 11, 340 if filtros else 740, 50, 2,
                 [("RELATÓRIO GASTOS PARLAMENTARES", FORTE, 8, ACCENT), (titulo_pagina, TITULO, 17, INK)]),
         botao_voltar(f"{prefixo}_voltar", 990, 20, 74, 32),
-        cartao_data(f"{prefixo}_data", 1072, 20, 164, 32),
+        cartao_data(f"{prefixo}_data", 1072, 20, 164, 32, fundo=OBSIDIAN),
         *_nav,
         textbox(f"{prefixo}_rodape", _x_rodape + 8, 686, 1248 - _x_rodape - 8, 30, 99, [(rodape, TEXTO, 7, MUTED)]),
     ]
@@ -1046,6 +1098,34 @@ PAGINAS = [
     {"name": "por_deputado", "displayName": "Por deputado", "visuals": pagina_por_deputado()},
     {"name": "confianca", "displayName": "Confiança no dado", "visuals": pagina_confianca()},
 ]
+
+
+def _valor(expr):
+    return expr["solid"]["color"]["expr"]["Literal"]["Value"].strip("'")
+
+
+def arredondar_botao(v):
+    """Botão com cantos de RAIO px: o preenchimento do actionButton é sempre quadrado (roundEdge não
+    renderiza), então fundo e contorno vão para o contêiner, que aceita raio, e o preenchimento fica
+    transparente. O estado de foco (hover) troca a cor do texto: Blood Red no botão claro, Ember no escuro."""
+    o = v["visual"]["objects"]
+    fundo = _valor(o["fill"][1]["properties"]["fillColor"])
+    contorno = fundo
+    if o["outline"][0]["properties"]["show"] == lit(True) and len(o["outline"]) > 1:
+        contorno = _valor(o["outline"][1]["properties"]["lineColor"])
+    for estado in o["fill"][1:]:
+        estado["properties"]["transparency"] = lit(100)
+    o["outline"] = [{"properties": {"show": lit(False)}}]
+    o["text"][2]["properties"]["fontColor"] = cor(VERMELHO if fundo in (GELO, PRATA) else EMBER)
+    c = v["visual"]["visualContainerObjects"]
+    c["background"] = [{"properties": {"show": lit(True), "color": cor(fundo), "transparency": lit(0)}}]
+    c["border"] = [{"properties": {"show": lit(True), "color": cor(contorno), "radius": lit(RAIO)}}]
+
+
+for _p in PAGINAS:
+    for _v in _p["visuals"]:
+        if _v["visual"]["visualType"] == "actionButton":
+            arredondar_botao(_v)
 
 
 def escrever(caminho: Path, dados) -> None:
@@ -1073,8 +1153,7 @@ def main() -> None:
             "reportVersionAtImport": {"visual": "2.4.0", "report": "3.0.0", "page": "2.3.0"},
             "type": "RegisteredResources"}},
         "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources",
-                              "items": [{"name": "tema-dpacademy.json", "path": "tema-dpacademy.json", "type": "CustomTheme"},
-                                        {"name": LOGO, "path": LOGO, "type": "Image"}]}],
+                              "items": [{"name": "tema-dpacademy.json", "path": "tema-dpacademy.json", "type": "CustomTheme"}]}],
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True,
                      "allowChangeFilterTypes": True, "useEnhancedTooltips": True,
                      # navegação nativa numa barra fina embaixo (só a capa é visível nela); o resto é pelos botões
@@ -1090,7 +1169,7 @@ def main() -> None:
             "name": p["name"], "displayName": p["displayName"], "displayOption": "FitToPage",
             # só a capa aparece no painel de páginas; as demais se abrem pelos botões (o schema não tem
             # configuração para esconder o painel inteiro)
-            **({} if p["name"] == "capa" else {"visibility": "HiddenInViewMode"}),
+            **({"objects": FUNDO_CAPA} if p["name"] == "capa" else {"visibility": "HiddenInViewMode"}),
             "height": 720, "width": 1280,
             **({"visualInteractions": [{"source": a, "target": b, "type": "NoFilter"} for a, b in p["interacoes"]]}
                if p.get("interacoes") else {})})
@@ -1100,7 +1179,6 @@ def main() -> None:
     tema = raiz / "StaticResources" / "RegisteredResources" / "tema-dpacademy.json"
     tema.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(TEMA, tema)
-    shutil.copyfile(RECURSOS / LOGO, tema.parent / LOGO)
     print(f"ok: {sum(1 for _ in raiz.rglob('*') if _.is_file())} arquivos em {raiz}")
 
 
