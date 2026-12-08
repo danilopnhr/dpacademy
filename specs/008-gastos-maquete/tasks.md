@@ -115,7 +115,7 @@ preservando o cache e o `bypassCache`.
   3. Registrar navegador, tempo e captura no Registro de `specs/008-gastos-maquete/quickstart.md`.
 
   Se o 3D for bloqueado, parar a feature e registrar o bloqueio com evidência na issue e no quickstart
-- [ ] T016 [US1] Paridade da US1 (quickstart §3, item da dica): `./tools/app/conferir_paridade.ps1 -Pagina maquete` e conferir a dica de SP, BA, RR, DF e RS no último mês completo, nas duas métricas, e um mês de 2019 com variação "–". Registrar em `specs/008-gastos-maquete/evidencias/paridade-maquete.md`
+- [X] T016 [US1] Paridade da US1 (quickstart §3, item da dica): `./tools/app/conferir_paridade.ps1 -Pagina maquete` e conferir a dica de SP, BA, RR, DF e RS no último mês completo, nas duas métricas, e um mês de 2019 com variação "–". Registrar em `specs/008-gastos-maquete/evidencias/paridade-maquete.md`
 
 **Checkpoint**: MVP. A maquete do mês está publicada, com números iguais aos do modelo.
 
