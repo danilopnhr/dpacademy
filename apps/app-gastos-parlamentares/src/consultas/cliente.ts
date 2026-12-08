@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { QueryColumn, QueryError } from "@microsoft/rayfin-connector-fabric-semanticmodel";
 
-import { useSemanticModelQuery } from "@/hooks/use-semantic-model-query";
+import { querySemanticModel, useSemanticModelQuery } from "@/hooks/use-semantic-model-query";
 import { CONECTOR, type Consulta } from "./consulta";
 import { aplicarFiltros, type ValoresDeFiltro } from "./filtros";
 
@@ -125,6 +125,24 @@ function criarCronometro(): Cronometro {
             };
         },
     };
+}
+
+// --- pré-carga ---
+
+/**
+ * Dispara as consultas sem filtro antes de a página montar, pelo mesmo cache que `useConsulta` lê.
+ * O cache junta chamadas iguais em andamento, então a página, ao montar, recebe a resposta que já
+ * está chegando, sem nova ida ao modelo. A maquete usa isso para consultar em paralelo com o
+ * download do seu pedaço do bundle (feature 008, T027). Falhas ficam para o hook mostrar.
+ */
+export function precarregarConsultas(consultas: readonly Consulta[]): void {
+    for (const consulta of consultas) {
+        try {
+            void querySemanticModel(CONECTOR, aplicarFiltros(consulta), false).catch(() => undefined);
+        } catch {
+            // a pré-carga é só um atalho: a página consulta de novo e mostra o erro
+        }
+    }
 }
 
 // --- hook ---

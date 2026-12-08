@@ -18,6 +18,8 @@ vi.mock("@/hooks/use-semantic-model-query", () => ({
         const resultado = opcoes.query === consulta.dax ? consulta.resultado : { data: undefined, isLoading: true };
         return { refetch: vi.fn(), ...resultado };
     },
+    // pré-carga da maquete (T027): a resposta não importa aqui
+    querySemanticModel: () => new Promise(() => undefined),
 }));
 
 function sucesso(texto: string): Record<string, unknown> {

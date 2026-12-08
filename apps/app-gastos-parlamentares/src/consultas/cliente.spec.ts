@@ -6,6 +6,7 @@ import {
     ehAcessoNegado,
     MENSAGEM_ACESSO_NEGADO,
     mensagemDeErro,
+    precarregarConsultas,
     temposDasConsultas,
     useConsulta,
 } from "./cliente";
@@ -14,12 +15,17 @@ import type { Consulta } from "./consulta";
 const hook = vi.hoisted(() => ({
     resultado: { data: undefined, isLoading: true, error: undefined } as Record<string, unknown>,
     chamadas: [] as { connection: string; query: string }[],
+    preCargas: [] as { connection: string; query: string; bypassCache: boolean }[],
 }));
 
 vi.mock("@/hooks/use-semantic-model-query", () => ({
     useSemanticModelQuery: (opcoes: { connection: string; query: string }) => {
         hook.chamadas.push(opcoes);
         return { refetch: vi.fn(), ...hook.resultado };
+    },
+    querySemanticModel: (connection: string, query: string, bypassCache: boolean) => {
+        hook.preCargas.push({ connection, query, bypassCache });
+        return Promise.resolve({ status: "success" });
     },
 }));
 
@@ -167,5 +173,17 @@ describe("useConsulta", () => {
             mensagem: "A consulta falhou no modelo sm-gastos.",
             detalhe: "Erro de sintaxe",
         });
+    });
+});
+
+describe("precarregarConsultas", () => {
+    it("dispara cada consulta pelo cache, com o mesmo DAX que useConsulta pede, para a página reaproveitar", () => {
+        hook.preCargas.length = 0;
+        hook.chamadas.length = 0;
+        precarregarConsultas([porAno]);
+        renderHook(() => useConsulta(porAno));
+        expect(hook.preCargas).toEqual([{ connection: "smgastos", query: aplicarFiltros(porAno), bypassCache: false }]);
+        expect(hook.chamadas.at(-1)?.query).toBe(hook.preCargas[0].query);
+        expect(hook.chamadas.at(-1)?.connection).toBe(hook.preCargas[0].connection);
     });
 });
