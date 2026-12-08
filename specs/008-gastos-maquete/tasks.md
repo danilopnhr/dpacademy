@@ -200,7 +200,7 @@ preservando o cache e o `bypassCache`.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T026 Acessibilidade (quickstart §4, FR-016). Conferir:
+- [X] T026 Acessibilidade (quickstart §4, FR-016). Conferir:
   - só teclado: Tab passa por play, deslizante, seletores, ranking e regiões, e Enter seleciona;
   - contraste do texto de pelo menos 4,5:1 no grafite (texto em prata e gelo, nunca em aço);
   - texto alternativo lido pelo Narrador com a animação parada;
