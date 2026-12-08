@@ -1,0 +1,197 @@
+# Quickstart: validação do app `app-gastos-parlamentares` (007)
+
+## Pré-requisitos
+
+- Node.js 24 (`node --version`), conta `dpacademy@…` com Admin no `ws-dev-dpacademy`.
+- Configuração de tenant "Semantic Model Execute Queries REST API" ligada (conferida em 2026-12-02).
+- `sm-gastos` de dev enquadrado com a última Gold de dev (data dos dados igual à do relatório).
+- `az` sempre com `AZURE_CONFIG_DIR=~/.azure-dpacademy` (consultas de conferência).
+
+## §1 Viabilidade (T002)
+
+1. Em uma pasta de rascunho fora do repositório: `npm create @microsoft/rayfin@latest -- app-gastos-parlamentares --template dataapp --workspace ws-dev-dpacademy`.
+2. `npx rayfin login` (interativo), `npx rayfin connector add --type fabric-semanticmodel --workspace-id <ws-dev> --item-id <sm-gastos dev> --name smGastos --operations executeQuery`.
+3. Uma consulta de teste (`EVALUATE ROW("d", [Texto da data dos dados])`) em `npx rayfin dev`.
+4. `npx rayfin up --item-name app-gastos-parlamentares`, escolhendo `protected`.
+
+Esperado: o app abre no ws-dev com login e mostra a data dos dados igual à do relatório. Registrar
+aqui: framework e biblioteca de gráficos do template, itens criados no workspace (tipos e nomes),
+URL publicada, se o item aparece no status da Git integration do ws-dev e tempo gasto.
+
+## §2 Páginas
+
+Para cada página, com o app publicado e o relatório de dev abertos na mesma data dos dados:
+título, subtítulo, visual principal, números de apoio, notas, filtros e data dos dados conforme o
+[contrato do app](./contracts/app-gastos-parlamentares.md).
+
+## §3 Paridade dos números (SC-001)
+
+Rodar cada consulta do contrato pela API `executeQueries` do Power BI contra o `sm-gastos` de dev
+(script de conferência do app) e comparar com o valor exibido no app e no relatório:
+
+- Emendas: total por ano e grupo; os cinco números de apoio; com e sem um valor de Função.
+- Calendário: as células do mapa de calor (valor e cor) sem filtro e com um tipo de despesa
+  (ex.: divulgação), e com um partido; as barras de divulgação 2021 e 2022.
+- Confiança: as duas divisões e os cartões; o cartão de qualidade igual a
+  `ctl_quality_checks` da última Gold de dev.
+
+Esperado: zero divergências.
+
+## §4 Acesso
+
+- Abrir o app sem login: pede o login do Entra (assets `protected`).
+- Abrir com um usuário sem permissão no modelo (se houver um usuário de teste): mensagem de acesso
+  negado, sem números.
+
+## §5 Desempenho (SC-002)
+
+Cinco aberturas de cada página no app e no relatório, do clique até o último visual preenchido;
+mediana por página ≤ 5 s. Registrar os tempos em `evidencias/desempenho.md`.
+
+## §6 Acessibilidade
+
+Navegação por teclado em todas as páginas, contraste ≥ 4,5:1 no texto, texto alternativo nos
+visuais, leitura com o Narrador.
+
+## §7 Capturas (SC-006)
+
+- Relatório: `tools/relatorio/exportar_pdf.ps1 -Pagina <emendas|calendario|confianca>` →
+  `evidencias/relatorio-<pagina>.pdf`.
+- App: captura de cada página pelo Playwright do template → `evidencias/app-<pagina>.png`.
+- As duas com a mesma data dos dados.
+
+## Registro
+
+### 2026-12-02: pré-requisitos e viabilidade (T001–T003)
+
+- **T001**: Node 24.18.0 e npm 11.16.0; usuário `dpacademy` Admin no `ws-dev-dpacademy`;
+  `DatasetExecuteQueries` ligada; `sm-gastos` de dev (`3339942b…`) enquadrado às 12:35 UTC; o
+  `rpt-gastos-parlamentares` de dev aponta para o mesmo modelo; DAX: "Dados de 02/12/2026", "49 de 49".
+- **CLI**: `@microsoft/rayfin-cli` 2.1.0 (build de 2026-11-20). A instalação levou 11 min e o npm 11
+  bloqueia três scripts de instalação necessários (`esbuild`, `keytar`, `protobufjs`): liberar com
+  `npm approve-scripts esbuild keytar protobufjs`. Telemetria desligada com
+  `RAYFIN_TELEMETRY_OPTOUT=1`.
+- **Template `dataapp`**: React 19, Vite e Tailwind 4; gráficos, segmentadores e grade das
+  bibliotecas da Microsoft `@microsoft/fabric-visuals`, `fabric-slicers`, `fabric-datagrid` e
+  `fabric-interaction-manager` (filtro cruzado); hook `useSemanticModelQuery` com cache de consultas;
+  scripts `semantic-model-query.mjs` e `validate-visual.mjs` (Playwright); arquivos para agentes
+  (`AGENTS.md`, `.mcp.json`, `.agents/skills/`). `rayfin.yml` só com `auth` (Fabric SSO) e
+  `staticHosting` (`assetAccess: protected`); `data` e `storage` desligados.
+- **Login**: `npx rayfin login --tenant <tenant>` abre o navegador (MSAL); não funciona num processo
+  sem área de trabalho (o do agente), então o engenheiro roda no próprio terminal. O token fica no
+  cofre do Windows (`keytar`) e vale para as chamadas seguintes da CLI (expira em algumas horas).
+- **Conector**: `rayfin connector add … --name smGastos` normaliza o nome para `smgastos`; gera
+  `rayfin/connectors/smgastos/schema.ts` e a ligação em `src/lib/connectors.ts`.
+  `rayfin connector invoke smgastos executeQuery --file <json>` devolveu "Dados de 02/12/2026" e
+  "49 de 49" (37 s com a inicialização da CLI).
+- **Build**: `npm run build:fabric` em 15 s; bundle de 2,35 MB (738 KB com gzip), aviso de bloco
+  acima de 500 kB.
+- **Publicação**: `npx rayfin up --workspace-id <ws-dev> --item-name app-gastos-parlamentares -y`
+  em 1 min 55 s. Itens criados no ws-dev: `app-gastos-parlamentares` do tipo **`AppBackend`** e a
+  **User Data Function `app_gastos_parlamentares_connector`** (o conector roda como função; nome
+  gerado pela CLI, fora do padrão de nomes). Sem banco SQL nem GraphQL. URL publicada gerada
+  automaticamente (`https://<nome-aleatório>-brazilsouth.webapp.fabricapps.net`); a CLI
+  acrescentou essa URL em `auth.allowedRedirectUris` do `rayfin.yml`. Um erro interno do Node no
+  Windows (`Assertion failed … async.c`) aparece ao fim do `--dry-run`, sem efeito.
+- **Git integration**: depois do `rayfin up`, o status do ws-dev mostra `AppBackend
+  app-gastos-parlamentares` como `Added` (o item é versionável, ao contrário do que a
+  documentação deixava supor); a função não aparece. Não commitado (decisão em T006).
+- **App aberto no portal do Fabric** pelo engenheiro (captura `evidencias/viabilidade-portal.png`):
+  "Dados de 02/12/2026" e "Verificações de qualidade: 49 de 49", iguais ao relatório. O app herda o
+  tema escuro do portal, e o texto escuro do teste ficou com pouco contraste (resolver em T009). O
+  tempo exibido (12 ms) não vale: o cronômetro do teste parou antes da consulta (medir em T011).
+- **T003**: seguir.
+
+### 2026-12-03: projeto no repositório (T004–T006)
+
+- **T004**: projeto da viabilidade copiado para `apps/app-gastos-parlamentares/` (97 arquivos), sem
+  `node_modules`, `dist`, `.env.local`, `rayfin/.env` (tem a chave publicável e o ID do tenant) e
+  `rayfin/.deployments.json`. Também ficaram de fora três arquivos do template que só valem para os
+  repositórios da Microsoft: `.github/workflows/codeql.yml`, que o GitHub não roda numa subpasta,
+  `CODE_OF_CONDUCT.md` e `SECURITY.md`. O `LICENSE` (MIT) do template ficou. `rayfin/rayfin.yml`
+  conferido: conector `smgastos`, `type: fabric-semanticmodel`, `operations: executeQuery`,
+  `auth.type: delegated`, `workspaceId`/`itemId` de dev; hospedagem `assetAccess: protected`.
+- **T005**: `.gitignore` da raiz com `node_modules/`, `dist`, `.env*` e `rayfin/.env*` do app,
+  `rayfin/.deployments.json`, `rayfin/.temp/`, cache de esquema e relatórios do Playwright; o
+  `.gitignore` do template, dentro da pasta do app, continua valendo.
+- **T006**: regra `app-<case>-<assunto>` e decisão de deixar o `AppBackend` fora do Git (research R4).
+- **T007**: `tests/unit/test_app_gastos.py`. As regras e os casos sintéticos passam, e o contrato
+  cita só medidas e colunas que existem no TMDL. Os 10 testes "consulta do contrato existe" falham
+  de propósito até as páginas terem as consultas: `dataDosDados` (T010), Emendas (T013),
+  Calendário (T018) e Confiança no dado (T022).
+- **T008**: job `app` no `pr-validation`. O gatilho do workflow passou a incluir PRs para `dev`; o
+  ruleset de `dev` continua sem check obrigatório. Conferência local a partir de `apps/`:
+  - `npm ci` em 9 min 47 s (981 pacotes). O npm 11 não rodou nenhum script de instalação (7
+    pacotes "not yet covered by allowScripts"), e o build passou mesmo assim, o que confirma o
+    `--ignore-scripts` do CI.
+  - `npm run build:fabric` em 58 s, com bundle de 2,35 MB.
+  - `npm test` (testes do template, fora do CI): 190 passam e 2 falham.
+    `scripts/validate-visual.spec.mjs` estourou o limite de 30 s nessa execução e passou nas
+    seguintes. A falha de `src/main.spec.tsx` foi explicada e corrigida na T010.
+- **T009**: tema DataPin. A fonte de verdade dos visuais é o `src/global.css`, que os componentes
+  leem por `useCssTheme()`:
+  - **Cores:** séries `--color-data-1` a `--color-data-10` com os `dataColors` do relatório, mais
+    `#0D0D0D` e `#4D380B`; fundo `#F5F5F5`; visuais em branco; texto `#1A1A1A` e `#595959`; marca
+    `#C89B3C`; texto em destaque e foco `#8A6514`; erro `#A8322A`; sucesso `#237A3B`.
+  - **Fontes:** Georgia nos títulos de página; Montserrat no texto, nos títulos de visual e nos
+    valores de cartão, com Segoe UI de reserva. A Montserrat vai no bundle pelo
+    `@fontsource/montserrat` 5.3.0 (OFL), sem CDN.
+  - **Só tema claro, como o relatório:** saiu o bloco `.dark`, e o `useAppTheme` retira a classe
+    `dark` que o portal põe. Isso resolve o contraste baixo da viabilidade.
+  - **TypeScript:** `src/tema/datapin.ts` tem os mesmos valores, e `datapin.spec.ts` confere que o
+    CSS e o TS são iguais (5 testes).
+  - **Conferência:** `tsc -b` e `vite build` passam. No vitest, 196 passam e 1 falha, a do
+    `main.spec.tsx`, explicada e corrigida na T010.
+- **T010**: layout comum em `src/componentes/`:
+  - **Cabeçalho:** logo DataPin copiado do relatório para `src/assets/`, filete dourado,
+    "RELATÓRIO GASTOS PARLAMENTARES" e o nome da página em Georgia. À direita, a área de filtros
+    da página e a pílula preta com `[Texto da data dos dados]`.
+  - **Rodapé:** abas das três páginas, como no relatório: a atual em preto com texto `#E6C76A`, as
+    outras com contorno `#8C8C8C` (3,4:1). À direita, a origem dos dados da página, com as tabelas
+    do rodapé do relatório.
+  - **Abas:** seguem o padrão WAI-ARIA (setas, Home e End; só a aba atual entra na ordem do Tab).
+    A página fica no endereço (`#emendas`, `#calendario`, `#confianca`) e acompanha o botão Voltar.
+  - **Consulta da pílula:** `dataDosDados` em `src/consultas/comum.ts`, no formato `Consulta` de
+    `src/consultas/consulta.ts`. O teste de contrato passa para ela. O tratamento de acesso negado
+    (403) fica com o cliente da T011.
+  - **Testes:** 6 casos em `Layout.spec.tsx`. As páginas mostram "em construção" até T014, T019 e
+    T023.
+  - **Falha do `main.spec.tsx`:** a causa não era o `App.tsx`, que esse teste substitui por um
+    mock. O lockfile do template trazia duas cópias de `@microsoft/fabric-visuals-core`: a 5.3.0 e
+    uma 5.2.0 aninhada no `fabric-visuals-extensibility` 5.2.0. O conjunto 5.3.0 é incoerente, porque
+    o `fabric-visuals` 5.3.0 pede o core 5.3.0 e o extensibility 5.2.0 pede o 5.2.0. As traduções
+    iam para uma cópia e o `VisualContainer` lia a outra, e isso valeria também no app publicado.
+    O lockfile passou ao conjunto 5.4.0, a `latest` de todos e coerente: `fabric-visuals`,
+    `fabric-visuals-core` e `fabric-datagrid` 5.4.0, extensibility 5.3.0, `fabric-slicers` 4.4.0 e
+    `fabric-interaction-manager` 1.3.0, com uma cópia só do core. As faixas do `package.json`, que a
+    CLI gerencia, não mudaram.
+  - **Conferência:** `tsc -b` e `vite build` passam. Vitest: 203 passam, 1 pulado, nenhuma falha.
+- **T011**: cliente das consultas em `src/consultas/cliente.ts`:
+  - **`aplicarFiltros`:** cada valor escolhido entra como `TREATAS({...}, 'Tabela'[Coluna])` num
+    `CALCULATETABLE` em volta da expressão do `EVALUATE`, com o `ORDER BY` e o `DEFINE` no lugar.
+    Isso vale para `SUMMARIZECOLUMNS` e para `ROW`. A função recusa coluna que a consulta não
+    declara em `filtros`.
+  - **`useConsulta`:** devolve carregando, sucesso (colunas, linhas, ms e cache), erro (mensagem em
+    português e detalhe técnico) e acesso negado. O acesso negado vem do 401 ou 403 do conector,
+    por `httpStatus`, `code` ou pela dica de permissão.
+  - **Tempo:** cada resultado registra o tempo em `window.__temposDasConsultas`, para o critério de
+    desempenho.
+  - **Pílula da data:** passou a usar o cliente e mostra "Sem acesso aos dados" no 403.
+  - **Conferência no `sm-gastos` de dev (2026-12-03):** a forma `CALCULATETABLE(SUMMARIZECOLUMNS(...),
+    TREATAS({"Saúde", "Educação"}, 'Função'[Função]))` deu os mesmos `[Emendas pago]` por ano
+    (2019–2026) que o `TREATAS` direto no `SUMMARIZECOLUMNS`, e o `ROW` com filtro funciona.
+  - **Testes:** 11 casos em `cliente.spec.ts`. Vitest: 214 passam e nenhum falha.
+- **T012**: `tools/app/conferir_paridade.ps1 -Pagina <pagina> [-Filtros @{...} -Rotulo <x>]`:
+  - **De onde vêm as consultas:** o script não copia o DAX. O `tools/app/consultas_app.mjs` carrega
+    os arquivos `src/consultas/*.ts` do app com o Node 24, que remove os tipos sozinho, e monta o
+    DAX com o mesmo `src/consultas/filtros.ts` do app. A montagem dos filtros saiu do `cliente.ts`
+    para esse arquivo sem React.
+  - **Filtros:** cada consulta recebe só os filtros que declara. O script recusa filtro que nenhuma
+    consulta da página aceita, e filtro sem rótulo.
+  - **Execução:** cada consulta vai à API `executeQueries` do `sm-gastos` de dev, com a conta do az.
+    O script usa o `tools/relatorio/comum.ps1`, sem GUID fixo; o tenant vem de
+    `$env:FABRIC_TENANT_ID`.
+  - **Saída:** `evidencias/paridade-<pagina>[-<rotulo>].json`, com a data dos dados e, por
+    consulta, o DAX, as colunas, as linhas e o tempo.
+  - **Primeira execução (`comum`):** `dataDosDados` devolveu "Dados de 02/12/2026" em cerca de
+    1,1 s (`evidencias/paridade-comum.json`).

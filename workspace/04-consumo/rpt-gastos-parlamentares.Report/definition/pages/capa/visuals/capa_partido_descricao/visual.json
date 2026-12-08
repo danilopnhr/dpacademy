@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "capa_partido_descricao",
+  "position": {
+    "x": 476,
+    "y": 370,
+    "z": 2100,
+    "width": 328,
+    "height": 110,
+    "tabOrder": 2100
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Quais partidos e UFs mais gastam a cota, quanto isso dá por deputado e quanto cada partido recebe em emendas individuais.",
+                    "textStyle": {
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontSize": "11pt",
+                      "color": "#C5C9CE"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quais partidos e UFs mais gastam a cota, quanto isso dá por deputado e quanto cada partido recebe em emendas individuais.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

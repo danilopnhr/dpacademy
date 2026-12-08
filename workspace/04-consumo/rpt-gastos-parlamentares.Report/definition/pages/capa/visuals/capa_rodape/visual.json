@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "capa_rodape",
+  "position": {
+    "x": 64,
+    "y": 650,
+    "z": 9900,
+    "width": 1152,
+    "height": 24,
+    "tabOrder": 9900
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Fontes: Câmara dos Deputados (cota parlamentar) e Portal da Transparência (emendas). Modelo sm-gastos, Microsoft Fabric · relatório rpt-gastos-parlamentares",
+                    "textStyle": {
+                      "fontFamily": "'Inter', 'Segoe UI', helvetica, arial, sans-serif",
+                      "fontSize": "8pt",
+                      "color": "#C5C9CE"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fontes: Câmara dos Deputados (cota parlamentar) e Portal da Transparência (emendas). Modelo sm-gastos, Microsoft Fabric · relatório rpt-gastos-parlamentares'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

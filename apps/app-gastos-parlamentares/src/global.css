@@ -1,0 +1,204 @@
+@layer fabric-visual-tokens, theme, base, fabric-visuals, components, utilities;
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tema DANPNHR, versão Dark Premium (.design system/DANPNHR_Design_System_Brand_Book.md, §8 e §12):
+   mesmos tokens do tema do relatório (tools/relatorio/tema-dpacademy.json). Os valores estão também
+   em src/tema/danpnhr.ts, e danpnhr.spec.ts confere que os três dizem o mesmo. Só tema claro, como o
+   relatório. Os tokens já são escuros (não há bloco .dark), e useAppTheme ignora a escolha de tema
+   do portal e do sistema. Vermelho (Ember no dado) só para destaque e alerta (§4.4). */
+
+/* These tokens are consumed directly as CSS variables, so emit them
+   even when no Tailwind utility references them. */
+@theme static {
+  --grid-gap: calc(var(--spacing) * 4);
+  --radius-scale: 1;
+  --color-brand:            #B5121B;  /* filete de marca do cabeçalho (Blood Red) */
+  --color-brand-foreground: #F02A32;  /* Ember: 4,8:1 no obsidian, 4,3:1 no grafite (só texto grande ou marcas no grafite) */
+  --color-hover:            rgba(255, 255, 255, 0.06);  /* hover de linha e célula no DataGrid e nos visuais */
+  --color-emphasis-foreground: #ECEEF0;  /* títulos de página e de visual, valores de cartão (Ice Silver) */
+
+  /* Séries dos gráficos: dataColors do relatório (prata, grafite, aço, vermelho...), mais aço e grafite */
+  --color-data-1:  #B5121B;
+  --color-data-2:  #ECEEF0;
+  --color-data-3:  #C5C9CE;
+  --color-data-4:  #F02A32;
+  --color-data-5:  #8E939A;
+  --color-data-6:  #2A2D33;
+  --color-data-7:  #62676E;
+  --color-data-8:  #08090B;
+  --color-data-9:  #62676E;
+  --color-data-10: #C5C9CE;
+
+  /* Cores DANPNHR usadas pelos componentes do app (cabeçalho, abas, pílula da data) */
+  --color-danpnhr-obsidian: #08090B;  /* pílula da data */
+  --color-danpnhr-prata:    #C5C9CE;  /* wordmark */
+  --color-danpnhr-gelo:     #ECEEF0;  /* texto da aba atual e da pílula da data */
+  --color-danpnhr-aco:      #62676E;  /* contorno das abas (3,1:1 no grafite) */
+  --color-danpnhr-vermelho: #B5121B;  /* filete do cabeçalho e fundo da aba atual (6,4:1 com o gelo) */
+
+  --font-page-title: var(--font-heading);
+  --font-page-subtitle: var(--font-base);
+  --font-visual-title: var(--font-base);
+  --font-visual-subtitle: var(--font-base);
+  --font-data-label: var(--font-base);
+  --text-page-title: var(--text-600);
+  --text-page-title--font-weight: var(--font-weight-semibold);
+  --text-page-subtitle: var(--text-300);
+  --text-page-subtitle--font-weight: var(--font-weight-regular);
+  --text-visual-title: var(--text-400);
+  --text-visual-title--font-weight: var(--font-weight-semibold);
+  --text-visual-subtitle: var(--text-300);
+  --text-visual-subtitle--font-weight: var(--font-weight-regular);
+  --text-data-label: 11px;
+  --text-data-label--font-weight: var(--font-weight-regular);
+  --text-kpi-value: var(--text-600);
+  --text-kpi-value--font-weight: var(--font-weight-bold);
+}
+
+@theme {
+  /* Color tokens — light theme
+     Usage: bg-*, text-*, border-* (e.g. bg-brand text-on-brand). */
+  --color-background: #08090B;                                       /* fundo da página (Obsidian) */
+  --color-foreground: #ECEEF0;                                       /* texto principal (Ice Silver) */
+
+  --color-card: #17191D;                                             /* visuais e cabeçalho (Deep Graphite) */
+
+  --color-on-brand: #FFFFFF;                                         /* texto sobre o vermelho da marca */
+
+  --color-muted: #2A2D33;                                            /* fundos sutis */
+  --color-muted-foreground: #C5C9CE;                                 /* texto secundário e rótulos (prata) */
+
+  --color-accent: #2A2D33;                                           /* destaques sutis */
+
+  --color-destructive: #F02A32;                                      /* erro e verificação reprovada (Ember) */
+  --color-destructive-foreground: #08090B;
+
+  --color-success: #ECEEF0;                                          /* sucesso em Ice Silver: o guia não tem verde */
+  --color-success-foreground: #08090B;
+
+  --color-border: #2A2D33;                                           /* bordas e divisores */
+  --color-ring: #ECEEF0;                                             /* foco (Ice Silver) */
+
+  --shadow-container-2:  var(--shadow-xs);
+  --shadow-container-4:  var(--shadow-sm);
+  --shadow-container-8:  var(--shadow-md);
+  --shadow-container-16: var(--shadow-lg);
+
+  --radius-none: 0;
+  --radius-sm: calc(2px * var(--radius-scale));
+  --radius-md: calc(4px * var(--radius-scale));
+  --radius-lg: calc(6px * var(--radius-scale));
+  --radius-xl: calc(8px * var(--radius-scale));
+  --radius-2xl: calc(12px * var(--radius-scale));
+  --radius-3xl: calc(16px * var(--radius-scale));
+  --radius-4xl: calc(24px * var(--radius-scale));
+  --radius-5xl: calc(32px * var(--radius-scale));
+  --radius-6xl: calc(40px * var(--radius-scale));
+  --radius-full: calc(9999px * var(--radius-scale));
+  --radius: calc(6px * var(--radius-scale));
+  --radius-cartao: 20px;  /* cantos dos cartões e dos botões, como no relatório (rounded-cartao) */
+
+  /* Spacing base unit
+     Usage: p-*, m-*, gap-* (e.g. p-4 gap-3) */
+  --spacing: 4px;
+
+  /* Font Sizes — 100-based scale 
+     Usage: text-* (e.g. text-300, text-hero-900) */
+  --text-100: 10px;
+  --text-200: 12px;
+  --text-300: 14px;
+  --text-400: 16px;
+  --text-500: 20px;
+  --text-600: 24px;
+  --text-hero-700: 28px;
+  --text-hero-800: 32px;
+  --text-hero-900: 40px;
+  --text-hero-1000: 68px;
+
+  /* Line Heights — paired with font sizes
+     Usage: leading-* (e.g. leading-300) */
+  --leading-100: 14px;
+  --leading-200: 16px;
+  --leading-300: 20px;
+  --leading-400: 22px;
+  --leading-500: 28px;
+  --leading-600: 32px;
+  --leading-hero-700: 36px;
+  --leading-hero-800: 40px;
+  --leading-hero-900: 52px;
+  --leading-hero-1000: 92px;
+
+  /* Font Weights
+     Usage: font-* (e.g. font-semibold) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Families
+     Usage: font-* (e.g. font-heading, font-base) */
+  /* wordmark DANPNHR (Cinzel, §5.1) */
+  --font-display: Cinzel, Georgia, 'Times New Roman', serif;
+  /* títulos de página em Inter SemiBold (H1 do guia, §5.2), como no relatório */
+  --font-heading: var(--font-base);
+  /* texto, rótulos, títulos de visual e valores de cartão */
+  --font-base: Inter, 'Segoe UI', 'Segoe UI Web (West European)',
+    -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --font-monospace: Consolas, 'Courier New', Courier, monospace;     /* code, pre-formatted text */
+  --font-numeric: var(--font-base);                                 /* valores de cartão em Inter, como no relatório */
+
+  /* Icon Sizes — 100-based scale
+     Usage: icon-size-* custom utility (e.g. icon-size-200) */
+  --icon-size-100: 12px;
+  --icon-size-200: 16px;
+  --icon-size-300: 20px;
+  --icon-size-400: 24px;
+  --icon-size-500: 28px;
+  --icon-size-600: 32px;
+  --icon-size-700: 48px;
+}
+
+@utility icon-size-* {
+  width: --value(--icon-size-*);
+  height: --value(--icon-size-*);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Rótulos sobre os blocos da maquete 3D (feature 008). Criados fora do React pelo CSS2DRenderer. */
+@layer components {
+  .maquete-rotulo {
+    transform: translateY(-18px);
+    white-space: nowrap;
+    pointer-events: none;
+    border: 1px solid var(--color-border);
+    border-left: 2px solid var(--color-destructive);
+    border-radius: 10px;
+    background: rgb(23 25 29 / 0.88);
+    padding: 4px 9px;
+    font-size: 11.5px;
+    color: var(--color-foreground);
+  }
+
+  .maquete-rotulo-selecionado {
+    border-left-color: var(--color-foreground);
+    box-shadow: 0 0 0 1px var(--color-muted-foreground);
+  }
+}

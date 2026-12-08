@@ -31,7 +31,9 @@ def carregar_notebook_por_nome(nome: str) -> types.ModuleType:
     # DPACADEMY_NOTEBOOKS_DIR permite testar um rascunho antes de publicá-lo no Fabric,
     # sem editar workspace/ à mão (Princípio III). No CI a variável não existe.
     base = Path(os.environ.get("DPACADEMY_NOTEBOOKS_DIR", RAIZ / "workspace"))
-    caminho = base / f"{nome}.Notebook" / "notebook-content.py"
+    # os itens ficam nas pastas do workspace (01-bronze/, 02-silver/...): procura em qualquer nível
+    achados = sorted(base.rglob(f"{nome}.Notebook"))
+    caminho = (achados[0] if achados else base / f"{nome}.Notebook") / "notebook-content.py"
     if not caminho.exists():
         raise FileNotFoundError(
             f"{caminho} não existe. Crie o notebook {nome} no ws-dev-dpacademy, faça o commit "

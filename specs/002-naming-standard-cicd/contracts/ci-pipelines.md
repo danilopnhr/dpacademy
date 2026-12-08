@@ -6,8 +6,8 @@ Dois workflows em `.github/workflows/`, no repositório público `dpacademy` (re
 
 | Campo | Valor |
 |---|---|
-| Gatilho | `on: pull_request` para `main` |
-| Job | `pr-validation` (é o nome do status check obrigatório do ruleset) |
+| Gatilho | `on: pull_request` para `main` e para `dev` (dev desde a feature 007) |
+| Job | `pr-validation` (é o nome do status check obrigatório do ruleset de `main`; o ruleset de `dev` não exige check) |
 | Executor | `ubuntu-latest` |
 | Permissões | `contents: read` |
 | Secrets | repository secret `TRANSPARENCIA_API_KEY` (só para a busca por valor) |
@@ -21,6 +21,18 @@ Etapas, todas obrigatórias; qualquer falha deixa o check vermelho e bloqueia o 
    `::error::segredo conhecido encontrado em <commit>:<arquivo>`, sem imprimir o valor. Se o
    secret não estiver definido (como em PRs vindos de forks), a etapa também falha.
 4. `gitleaks detect` sobre o histórico completo, com versão fixa do binário.
+
+Job `app` (feature 007), no mesmo workflow, sem ser status check obrigatório:
+
+| Campo | Valor |
+|---|---|
+| Condição | o PR muda algo em `apps/` (`git diff` entre a base do PR e o commit de merge); sem mudança, o job termina verde sem instalar nada |
+| Executor | `ubuntu-latest`, Node 24 com cache do npm por `apps/app-gastos-parlamentares/package-lock.json` |
+| Ambiente | `RAYFIN_TELEMETRY_OPTOUT=1`; nenhum secret |
+
+Etapas, em `apps/app-gastos-parlamentares`: `npm ci --ignore-scripts` (o build não precisa dos
+scripts de instalação, e o CI não executa código de pacote), `npx tsc -b` e `npx vite build`.
+Qualquer falha deixa o PR vermelho.
 
 ## `deploy-prd.yml`
 

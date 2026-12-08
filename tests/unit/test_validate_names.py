@@ -38,6 +38,7 @@ VALIDOS = [
     ("DataPipeline", "pl-010-bronze-camara-gastos"),
     ("SemanticModel", "sm-gastos"),
     ("Report", "rpt-gastos-parlamentares"),
+    ("AppBackend", "app-gastos-parlamentares"),
 ]
 
 INVALIDOS = [
@@ -48,6 +49,8 @@ INVALIDOS = [
     ("Notebook", "nb-full-015-bronze-camara-x"),
     ("Notebook", "nb-full-010-Bronze-camara-x"),
     ("Notebook", "nb-full-010-bronze-camara-açao"),
+    ("AppBackend", "app_gastos_parlamentares"),
+    ("AppBackend", "app-gastos"),
 ]
 
 

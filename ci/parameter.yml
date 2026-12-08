@@ -40,9 +40,9 @@ find_replace:
     replace_value:
       prd: "$items.Lakehouse.gold_gastos.$sqlendpoint"
     item_type: "SemanticModel"
-    file_path: "sm-gastos.SemanticModel/definition/expressions.tmdl"
+    file_path: "04-consumo/sm-gastos.SemanticModel/definition/expressions.tmdl"
   - find_value: "e2eeebc3-5cd7-4b4a-86e3-a947741f91b3" # SQL endpoint do gold_gastos em dev
     replace_value:
       prd: "$items.Lakehouse.gold_gastos.$sqlendpointid"
     item_type: "SemanticModel"
-    file_path: "sm-gastos.SemanticModel/definition/expressions.tmdl"
+    file_path: "04-consumo/sm-gastos.SemanticModel/definition/expressions.tmdl"

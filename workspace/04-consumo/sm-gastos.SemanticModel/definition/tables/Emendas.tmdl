@@ -1,0 +1,408 @@
+/// Uma linha por emenda, tipo e localidade (Portal da Transparência). Emendas só têm ano: leia no nível de Ano do calendário.
+table Emendas
+	lineageTag: 4063262d-be0c-5654-9cce-92ebeed53ff8
+	sourceLineageTag: [dbo].[fat_emendas]
+
+	measure 'Emendas empenhado' = SUM(Emendas[valor_empenhado])
+		formatString: R$ #,##0.00
+		lineageTag: ccf55fb2-22cd-56ef-9ba9-50f3ad599e2a
+
+	measure 'Emendas liquidado' = SUM(Emendas[valor_liquidado])
+		formatString: R$ #,##0.00
+		lineageTag: 05415b85-3823-5e17-94fe-efe6ff4fd5ad
+
+	measure 'Emendas pago' = SUM(Emendas[valor_pago])
+		formatString: R$ #,##0.00
+		lineageTag: 1948a4e0-486a-58a2-86a9-6358f5f670bd
+
+	measure 'Quantidade de emendas' = COUNTROWS(Emendas)
+		formatString: #,##0
+		lineageTag: a4e697f0-db10-5953-b6da-62b231000373
+
+	measure 'Emendas individuais pago' = CALCULATE([Emendas pago], 'Tipo de emenda'[Grupo emenda] = "Individual")
+		formatString: R$ #,##0.00
+		lineageTag: b7bca7ef-8515-58cc-8f10-c7d60b08f940
+
+	measure '% pago ligado a deputado' = DIVIDE(CALCULATE([Emendas individuais pago], 'Autor da emenda'[Ligado a deputado] = TRUE()), [Emendas individuais pago])
+		formatString: 0.0%
+		lineageTag: ccfe58ca-cc60-5a25-ab4c-81dddbdbbaf4
+
+	measure 'Individuais 2022 para 2023' =
+			VAR antes = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = 2022)
+			VAR depois = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = 2023)
+			RETURN IF(NOT ISBLANK(antes), DIVIDE(depois, antes) - 1)
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Emendas
+		lineageTag: 28fbc20a-aa26-5bc9-bafa-52b4a850ad70
+
+	measure 'Deputados com emenda individual ligada' =
+			VAR a = [Último ano completo]
+			RETURN CALCULATE(DISTINCTCOUNT(Emendas[sk_deputado]), REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a, 'Tipo de emenda'[Grupo emenda] = "Individual", Emendas[sk_deputado] > 0)
+		formatString: #,##0
+		displayFolder: Página Emendas
+		lineageTag: 78d9cf32-14ca-5ba1-a5f4-799903223b3e
+
+	measure 'Emendas individuais por real de cota' =
+			VAR a = [Último ano completo]
+			VAR deps = CALCULATETABLE(VALUES(Emendas[sk_deputado]), REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a, 'Tipo de emenda'[Grupo emenda] = "Individual", Emendas[sk_deputado] > 0)
+			VAR em = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a, TREATAS(deps, Deputado[sk_deputado]))
+			VAR cota = CALCULATE([Gasto líquido], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a, TREATAS(deps, Deputado[sk_deputado]))
+			RETURN DIVIDE(em, cota)
+		formatString: R$ #,##0
+		displayFolder: Página Emendas
+		lineageTag: eaed30d3-faeb-53ac-a68c-56ed672a18e5
+
+	measure 'Texto do recorte por real de cota' =
+			VAR a = [Último ano completo]
+			VAR n = [Deputados com emenda individual ligada]
+			RETURN IF(NOT ISBLANK(n), "Em " & FORMAT(a, "0") & ", entre os " & FORMAT(n, "#,##0") & " deputados com emenda ligada.")
+		displayFolder: Página Emendas
+		lineageTag: e6508d6d-27cc-5cbc-a6ba-e5b61c8ccccc
+
+	measure 'Participação da Saúde' =
+			VAR a = [Último ano completo]
+			VAR total = CALCULATE([Emendas pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] >= a - 2 && 'Calendário'[Ano] <= a, REMOVEFILTERS('Função'))
+			VAR saude = CALCULATE([Emendas pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] >= a - 2 && 'Calendário'[Ano] <= a, 'Função'[Função] = "Saúde")
+			RETURN DIVIDE(saude, total)
+		formatString: 0%
+		displayFolder: Página Emendas
+		lineageTag: 1cab36f0-f25f-577a-ab36-d556e41438b6
+
+	measure 'Texto da janela de três anos' =
+			VAR a = [Último ano completo]
+			RETURN IF(NOT ISBLANK(a), FORMAT(a - 2, "0") & "–" & FORMAT(a, "0"))
+		displayFolder: Página Emendas
+		lineageTag: 527610d4-9d85-54c2-a3a6-e18cfed69be9
+
+	measure 'Emendas pago na janela' =
+			VAR a = [Último ano completo]
+			RETURN CALCULATE([Emendas pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] >= a - 2 && 'Calendário'[Ano] <= a)
+		formatString: R$ #,##0.00
+		displayFolder: Página Confiança
+		lineageTag: 6d921f55-6f87-5413-9782-49e57754cd50
+
+	measure '% do pago por localidade' = DIVIDE([Emendas pago na janela], CALCULATE([Emendas pago na janela], REMOVEFILTERS(Localidade)))
+		formatString: 0.0%
+		displayFolder: Página Confiança
+		lineageTag: c759ba38-b474-5fc5-9e6f-c999852b9e24
+
+	measure '% sem localidade' = CALCULATE([% do pago por localidade], Localidade[Nível localidade] = "Múltiplo")
+		formatString: 0%
+		displayFolder: Página Confiança
+		lineageTag: c07d6645-c543-55f0-a4d0-e3d6de8e1be2
+
+	measure 'Título da confiança' =
+			VAR p = [% sem localidade]
+			RETURN IF(NOT ISBLANK(p), FORMAT(p, "0%") & " das emendas estão sem endereço")
+		displayFolder: Página Confiança
+		lineageTag: fe5e1899-ddb7-5fc0-bd35-645204a7ccaa
+
+	measure 'Emendas pago, variação vs ano anterior' =
+			// Emendas são anuais (ligadas ao 1º de janeiro); em branco no ano corrente, que é parcial.
+			VAR ant = CALCULATE([Emendas pago], DATEADD('Calendário'[Data], -1, YEAR))
+			RETURN IF(MAX('Calendário'[Data]) <= [Último dia de mês completo] && ant > 0, DIVIDE([Emendas pago] - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Emendas
+		lineageTag: c4372a10-d4bf-46de-813e-290bf3e56499
+
+	measure 'Cor da variação das individuais' =
+			// Formatação condicional: verde quando a variação é positiva, vermelho quando é negativa.
+			VAR v = [Individuais 2022 para 2023]
+			RETURN SWITCH(TRUE(), ISBLANK(v), BLANK(), v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
+		displayFolder: Relatório
+		lineageTag: 8c0ed95d-d06a-4da0-8165-4efda3e51d0c
+
+	measure 'Emendas individuais ligadas' = CALCULATE([Emendas individuais pago], 'Autor da emenda'[Ligado a deputado] = TRUE())
+		formatString: R$ #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 1dd98e02-05fe-40a6-8ddc-5f55f53f5df4
+
+	measure 'Autores de emenda individual' = CALCULATE(DISTINCTCOUNT(Emendas[sk_deputado]), 'Tipo de emenda'[Grupo emenda] = "Individual", 'Autor da emenda'[Ligado a deputado] = TRUE())
+		formatString: #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 22b2b683-ff19-4401-9bfc-55faa8b3b644
+
+	measure 'Emendas individuais por autor' = DIVIDE([Emendas individuais ligadas], [Autores de emenda individual])
+		formatString: R$ #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 7b11fc33-90aa-4959-9edd-3d0972a6af1a
+
+	measure 'Emendas individuais, top 10 partidos' =
+			VAR v = [Emendas individuais ligadas]
+			RETURN IF(ISINSCOPE(Deputado[Sigla partido atual]) && v > 0 && RANKX(ALLSELECTED(Deputado[Sigla partido atual]), [Emendas individuais ligadas], , DESC) <= 10, v)
+		formatString: R$ #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 8c728c7d-5461-428b-8b86-ac17ec3f092c
+
+	measure 'Emendas por autor, partidos com dez autores' =
+			// Todos os partidos com dez autores ou mais (inclui a ponta de baixo, que o top 10 esconderia).
+			IF(ISINSCOPE(Deputado[Sigla partido atual]) && [Autores de emenda individual] >= 10, [Emendas individuais por autor])
+		formatString: R$ #,##0
+		displayFolder: Página Para onde vai
+		lineageTag: 6350682d-89e8-41e6-8da2-aa91d739a441
+
+	measure 'Subtítulo de para onde vai' =
+			VAR t = FILTER(VALUES(Deputado[Sigla partido atual]), [Autores de emenda individual] >= 10)
+			VAR mn = MINX(t, [Emendas individuais por autor])
+			VAR mx = MAXX(t, [Emendas individuais por autor])
+			VAR mi = (FORMAT(mn / 1e6, "#,##0.0"))
+			RETURN SWITCH(TRUE(),
+			    COUNTROWS(t) = 1, "Nas emendas individuais, o valor pago por deputado do " & MAXX(t, Deputado[Sigla partido atual]) & " foi de R$ " & mi & " mi.",
+			    COUNTROWS(t) > 1, "Nas emendas individuais, o valor pago por deputado vai de R$ " & mi & " mi a R$ " & FORMAT(mx / 1e6, "#,##0.0") & " mi entre os partidos com dez autores ou mais.",
+			    "Nas emendas individuais, nenhum partido da seleção tem dez autores ou mais.")
+		displayFolder: Página Para onde vai
+		lineageTag: 32690bf3-a8c6-46bb-96f7-80a4d7603a92
+
+	measure 'Texto da cobertura das emendas' =
+			// Cobertura de todas as individuais do ano, sem os filtros de partido e UF do deputado.
+			VAR c = CALCULATE([% pago ligado a deputado], REMOVEFILTERS(Deputado))
+			RETURN IF(NOT ISBLANK(c), "Partido atual do autor no cadastro da Câmara. " & FORMAT(c, "0%") & " do valor pago em emendas individuais no ano está ligado a um deputado; o restante fica fora destes rankings.")
+		displayFolder: Página Para onde vai
+		lineageTag: 7baecd77-7c02-4e60-af3b-aea8f6d5c79e
+
+	/// Linhas de emenda individual (emenda e ano) no recorte.
+	measure 'Emendas individuais, quantidade' = CALCULATE([Quantidade de emendas], 'Tipo de emenda'[Grupo emenda] = "Individual")
+		formatString: #,##0
+		displayFolder: Página Por deputado
+		lineageTag: 96c7dd50-a6e5-4c79-bc49-430b2ed29bc2
+
+	/// Valor pago no ano contra o ano anterior; vazio no ano corrente, que ainda está parcial.
+	measure 'Variação das emendas individuais' =
+			VAR a = [Ano selecionado]
+			VAR atual = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a)
+			VAR ant = CALCULATE([Emendas individuais pago], REMOVEFILTERS('Calendário'), 'Calendário'[Ano] = a - 1)
+			RETURN IF(ant > 0 && a <> [Ano corrente], DIVIDE(atual - ant, ant))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: Página Por deputado
+		lineageTag: c06519fe-3184-4a32-82c3-889005254099
+
+	measure 'Texto das emendas do deputado' =
+			VAR q = [Emendas individuais, quantidade]
+			VAR v = [Variação das emendas individuais]
+			RETURN IF(NOT ISBLANK(q), FORMAT(q, "#,##0") & IF(q = 1, " emenda", " emendas")
+			    & IF(NOT ISBLANK(v), " · " & FORMAT(v, "▲ 0%;▼ 0%;0%") & " contra " & FORMAT([Ano selecionado] - 1, "0")),
+			    "Nenhuma emenda individual ligada no ano")
+		displayFolder: Página Por deputado
+		lineageTag: f276c861-6eea-4cca-b620-fcabf662ad9c
+
+	/// Formatação condicional: verde quando sobe, vermelho quando cai.
+	measure 'Cor da variação das emendas' =
+			VAR v = [Variação das emendas individuais]
+			RETURN SWITCH(TRUE(), ISBLANK(v), "#C5C9CE", v > 0, "#F02A32", v < 0, "#ECEEF0", "#C5C9CE")
+		displayFolder: Página Por deputado
+		lineageTag: fa1906b9-0092-4174-89a2-f80e06376a88
+
+	/// Participação de cada função ou localidade no valor pago em emendas individuais.
+	measure '% das emendas individuais' =
+			VAR v = [Emendas individuais pago]
+			RETURN IF(v > 0, DIVIDE(v, CALCULATE([Emendas individuais pago], REMOVEFILTERS('Função'), REMOVEFILTERS(Localidade))))
+		formatString: 0%
+		displayFolder: Página Por deputado
+		lineageTag: c7655a80-86c3-4295-b5ac-5722b7a01d29
+
+	/// Subtítulo dinâmico: maior tipo de despesa da cota e resumo das emendas individuais.
+	measure 'Subtítulo do deputado' =
+			VAR tipo = [Maior tipo de despesa]
+			VAR pt = [Participação do maior tipo de despesa]
+			VAR em = [Emendas individuais pago]
+			VAR f = MAXX(TOPN(1, VALUES('Função'[Função]), [Emendas individuais pago], DESC), 'Função'[Função])
+			VAR pf = DIVIDE(CALCULATE([Emendas individuais pago], 'Função'[Função] = f), em)
+			VAR cota = IF(NOT ISBLANK(tipo), "O maior tipo de despesa foi " & LOWER(LEFT(tipo, 1)) & MID(tipo, 2, 200) & " (" & FORMAT(pt, "0%") & ").")
+			VAR emendas = IF(em > 0,
+			    " Em emendas individuais, foram R$ " & FORMAT(em / 1000000, "#,##0.0") & " mi pagos no ano, " & FORMAT(pf, "0%") & " para " & f & ".",
+			    " Não há emenda individual paga ligada a este deputado no ano.")
+			RETURN IF(HASONEVALUE(Deputado[sk_deputado]), TRIM(cota & emendas))
+		displayFolder: Página Por deputado
+		lineageTag: 2ac61d56-68ea-4579-8bac-8dc0ff291c7e
+
+	column chave_emenda
+		dataType: string
+		isHidden
+		lineageTag: 3c50ab31-82d5-5a9a-a187-36003c4f3b05
+		sourceLineageTag: chave_emenda
+		summarizeBy: none
+		sourceColumn: chave_emenda
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_data_ano
+		dataType: int64
+		isHidden
+		lineageTag: 1353c884-2ed6-51e2-a45e-6042bb24c7ec
+		sourceLineageTag: sk_data_ano
+		summarizeBy: none
+		sourceColumn: sk_data_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_deputado
+		dataType: int64
+		isHidden
+		lineageTag: 2b62de37-b3c2-57e0-ba11-196eb0ff5b60
+		sourceLineageTag: sk_deputado
+		summarizeBy: none
+		sourceColumn: sk_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_autor_emenda
+		dataType: int64
+		isHidden
+		lineageTag: ebf40eb7-8370-5c02-b9df-1af2c20a191b
+		sourceLineageTag: sk_autor_emenda
+		summarizeBy: none
+		sourceColumn: sk_autor_emenda
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_tipo_emenda
+		dataType: int64
+		isHidden
+		lineageTag: 227ec896-fb70-5d08-ac4a-1d87f622e2c6
+		sourceLineageTag: sk_tipo_emenda
+		summarizeBy: none
+		sourceColumn: sk_tipo_emenda
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_funcao
+		dataType: int64
+		isHidden
+		lineageTag: 8f320773-06d9-5d5f-a4a5-7a3685ae42a3
+		sourceLineageTag: sk_funcao
+		summarizeBy: none
+		sourceColumn: sk_funcao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_localidade
+		dataType: int64
+		isHidden
+		lineageTag: 6038904d-f88c-5525-94f0-4b1986363687
+		sourceLineageTag: sk_localidade
+		summarizeBy: none
+		sourceColumn: sk_localidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		lineageTag: d09baddb-5995-5169-9f03-1de9455ca35a
+		sourceLineageTag: ano
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código emenda'
+		dataType: string
+		lineageTag: 11782644-0a71-5b72-ac99-710dbdd9b7cc
+		sourceLineageTag: codigo_emenda
+		summarizeBy: none
+		sourceColumn: codigo_emenda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número emenda'
+		dataType: string
+		lineageTag: 2fb273d3-643e-5d72-be81-a88850fe170c
+		sourceLineageTag: numero_emenda
+		summarizeBy: none
+		sourceColumn: numero_emenda
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_empenhado
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 909dbbac-41b1-57b4-abd5-e9cbf82cb091
+		sourceLineageTag: valor_empenhado
+		summarizeBy: none
+		sourceColumn: valor_empenhado
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_liquidado
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 5d987734-ffbb-5cfd-8617-ddce69c9e67b
+		sourceLineageTag: valor_liquidado
+		summarizeBy: none
+		sourceColumn: valor_liquidado
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_pago
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: fbc82bd8-bfc9-5993-8100-dd9c24a721a0
+		sourceLineageTag: valor_pago
+		summarizeBy: none
+		sourceColumn: valor_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_resto_inscrito
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 77c2c176-461a-58ca-afff-05d516438e6c
+		sourceLineageTag: valor_resto_inscrito
+		summarizeBy: none
+		sourceColumn: valor_resto_inscrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_resto_cancelado
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: f0a48e04-0b4b-572a-8912-8555b59be5d0
+		sourceLineageTag: valor_resto_cancelado
+		summarizeBy: none
+		sourceColumn: valor_resto_cancelado
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_resto_pago
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 5e77a36b-7c6c-5ced-815b-2536661fbb58
+		sourceLineageTag: valor_resto_pago
+		summarizeBy: none
+		sourceColumn: valor_resto_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column _batch_id
+		dataType: string
+		isHidden
+		lineageTag: 71e2ceb8-a192-5a3a-ab29-e158ab7b4138
+		sourceLineageTag: _batch_id
+		summarizeBy: none
+		sourceColumn: _batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column _carregado_em
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e013341c-ee6b-5e50-802f-5aef8bdfc2a0
+		sourceLineageTag: _carregado_em
+		summarizeBy: none
+		sourceColumn: _carregado_em
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Emendas = entity
+		mode: directLake
+		source
+			entityName: fat_emendas
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
