@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-08T14:19:55Z",
+  "quando": "2026-12-08T14:52:25Z",
   "modelo": "sm-gastos (ws-dev-dpacademy)",
   "dataDosDados": "Dados de 02/12/2026",
   "pagina": "maquete",
@@ -1056,7 +1056,7 @@
           "[Sem UF]": 67256.98
         }
       ],
-      "ms": 1100,
+      "ms": 979,
       "erro": null
     },
     {
@@ -6246,7 +6246,7 @@
           "[Variação do acumulado]": -0.22037595600932147
         }
       ],
-      "ms": 1898,
+      "ms": 1358,
       "erro": null
     },
     {
@@ -6261,7 +6261,7 @@
           "[Último mês completo]": "2026-10-31T00:00:00"
         }
       ],
-      "ms": 717,
+      "ms": 627,
       "erro": null
     },
     {
@@ -34199,7 +34199,7 @@
           "[Variação]": 0.043005911402356344
         }
       ],
-      "ms": 1708,
+      "ms": 1288,
       "erro": null
     }
   ]

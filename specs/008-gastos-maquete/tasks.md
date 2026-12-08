@@ -188,7 +188,7 @@ preservando o cache e o `bypassCache`.
   - **Layout**: os cartões acima da maquete, o ranking e as regiões na coluna lateral (substituindo o rótulo de T014), a série embaixo.
 
   Seguir as regras de transição do data-model ("Estado da tela"). Nenhuma consulta nova nas interações (research R7)
-- [ ] T025 [US3] Paridade completa (quickstart §3):
+- [X] T025 [US3] Paridade completa (quickstart §3):
   1. Rodar de novo `./tools/app/conferir_paridade.ps1 -Pagina maquete`.
   2. Conferir os cinco cartões no último mês completo, em dez/2022 e em mar/2020, sem região e com "Nordeste".
   3. Conferir o ranking de um desses meses e a série de BA.
