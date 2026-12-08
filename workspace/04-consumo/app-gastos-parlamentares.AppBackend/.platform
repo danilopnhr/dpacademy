@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "app-gastos-parlamentares"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fdd80c7e-4447-918b-440d-e580237fc9a8"
+  }
+}
