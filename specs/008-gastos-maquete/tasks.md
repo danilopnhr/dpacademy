@@ -208,7 +208,7 @@ preservando o cache e o `bypassCache`.
   - navegador com WebGL desligado (Edge `--disable-webgl`): aviso no lugar da maquete, resto funcionando.
 
   Registrar em `specs/008-gastos-maquete/evidencias/acessibilidade.md`
-- [ ] T027 [P] Desempenho (quickstart §5, SC-002 e SC-003): cinco aberturas de `#maquete` com o cache limpo, mediana até o último elemento preenchido (meta de 5 s), e troca de mês pelo deslizante sem requisição nova na aba de rede. Registrar em `specs/008-gastos-maquete/evidencias/desempenho.md`
+- [X] T027 [P] Desempenho (quickstart §5, SC-002 e SC-003): cinco aberturas de `#maquete` com o cache limpo, mediana até o último elemento preenchido (meta de 5 s), e troca de mês pelo deslizante sem requisição nova na aba de rede. Registrar em `specs/008-gastos-maquete/evidencias/desempenho.md` — **registrada; SC-002 não atingida (mediana 5,21 a 5,36 s), SC-003 atingida; diminuir o bundle principal fica para outra feature**
 - [ ] T028 [P] Evidências do portfólio (SC-006): captura no último mês completo em `specs/008-gastos-maquete/evidencias/app-maquete.png` e vídeo de até 30 s do play de jan/2019 ao último mês em `specs/008-gastos-maquete/evidencias/app-maquete.mp4` (ou `.gif`)
 - [X] T029 [P] Documentação:
   - `README.md`: na linha "Consumo" da arquitetura, citar a página "Brasil em maquete" do app e as três medidas da pasta "Página Maquete", com link para `specs/008-gastos-maquete/spec.md`;
