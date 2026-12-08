@@ -38,7 +38,7 @@ referência como caminho relativo (`../sm-gastos.SemanticModel`), e o `fabric-ci
 de produção.
 
 Antes de editar o gerador, confira que ele reproduz o relatório commitado: gerar o rascunho e
-comparar com `workspace/rpt-gastos-parlamentares.Report` (JSON igual em todos os arquivos, exceto o
+comparar com `workspace/04-consumo/rpt-gastos-parlamentares.Report` (JSON igual em todos os arquivos, exceto o
 `definition.pbir` e o `.platform`).
 
 ## Lições do PBIR

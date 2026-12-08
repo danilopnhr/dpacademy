@@ -25,7 +25,7 @@ Regras:
 
 1. Rascunho TMDL com as três medidas, publicado no `sm-gastos` do ws-dev com
    `tools/relatorio/publicar_sm.ps1`, que faz `updateDefinition` e refresh.
-2. Commit pela Git integration do ws-dev, que traz `workspace/sm-gastos.SemanticModel/` para o
+2. Commit pela Git integration do ws-dev, que traz `workspace/04-consumo/sm-gastos.SemanticModel/` para o
    repositório (Princípio III). `workspace/` nunca é editado à mão.
 3. Nenhuma publicação em prd nesta feature. As medidas chegam a prd no próximo release `dev` →
    `main`, sem efeito no relatório, que não as usa.

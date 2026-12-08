@@ -1,6 +1,6 @@
 """Testes do relatório rpt-gastos-parlamentares (contrato: specs/006-gastos-relatorio/contracts/rpt-gastos-parlamentares.md).
 
-O relatório é PBIR gravado pela Git integration em `workspace/rpt-gastos-parlamentares.Report/`.
+O relatório é PBIR gravado pela Git integration em `workspace/04-consumo/rpt-gastos-parlamentares.Report/`.
 Os testes leem os JSON da definição, sem o Fabric:
 
 - páginas na ordem do contrato, em 1280 × 720;

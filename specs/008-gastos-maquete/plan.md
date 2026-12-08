@@ -115,7 +115,7 @@ tools/app/
 tests/unit/
 └── test_app_gastos.py               # lê os contratos da 007 e da 008; seção "Página \"Brasil em maquete\""
 
-workspace/sm-gastos.SemanticModel/   # três medidas, só pela Git integration
+workspace/04-consumo/sm-gastos.SemanticModel/   # três medidas, só pela Git integration
 ```
 
 **Structure Decision**: tudo dentro do app e do teste que já existem. A página segue o padrão das

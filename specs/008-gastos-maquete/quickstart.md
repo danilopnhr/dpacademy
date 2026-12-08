@@ -78,4 +78,5 @@ Roteiro para provar que a feature funciona de ponta a ponta. Contratos:
 
 | Data | Passo | Resultado |
 |---|---|---|
-| | | |
+| 2026-12-07 | §1.1 medidas no ws-dev | `publicar_sm.ps1`: `updateDefinition: ok`, `refresh: Completed`. `executeQueries`, Brasil em out/26: `[Gasto acumulado no ano]` R$ 156.319.677, `[Acumulado no ano até o mês, variação]` −23,4%, `[Gasto sem UF]` R$ 67.257. Em mar/2019 a variação vem em branco. |
+| 2026-12-08 | T005 commit no ws-dev | `d033b1f`: as três medidas e a reorganização do `workspace/` em pastas (`00-orquestracao` a `04-consumo`), mas também 9 medidas de cor de volta à paleta anterior ao tema Dark Premium, porque o rascunho da T004 saiu da branch sem os commits de tema. `publicar_sm.ps1` com as cores restauradas: `updateDefinition` devolve `InternalServerError` mesmo com o modelo sem mudança e com o item na raiz (requestIds `a1cd075c…`, `ae7b9cf4…`, `66bde8ea…`, `9f18b6df…`). Cores corrigidas à mão no portal: `ecf530f`. Diff de `sm-gastos` contra `04b0e2f`: as três medidas, mais `compatibilityLevel` 1604→1606 e `lineageTag` em 17 medidas, gravados pelo portal. `origin/dev` integrado à branch; `pytest tests/unit`: 208 passed; `validate_names`: 27 itens, 0 violações. |
