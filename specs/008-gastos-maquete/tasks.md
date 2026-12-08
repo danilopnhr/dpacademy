@@ -148,7 +148,7 @@ preservando o cache e o `bypassCache`.
   - **Comportamento**: avança um mês a cada 650 ms; para sozinho no último mês; play no último mês volta a jan/2019; mexer no deslizante pausa.
   - **Nota de evento**: sobreposta à cena, com `eventoDoMes`, aparecendo e sumindo com transição.
   - **Texto alternativo**: anunciado em `aria-live="polite"` só com a animação parada
-- [ ] T020 [US2] Validar a US2 no app publicado (quickstart §4: play, deslizante durante o play, mês de 2019, notas em mar/20, out/22, out/26 e dezembros, "reduzir movimento" do sistema). Republicar com `npx rayfin up` e registrar no Registro de `specs/008-gastos-maquete/quickstart.md`
+- [X] T020 [US2] Validar a US2 no app publicado (quickstart §4: play, deslizante durante o play, mês de 2019, notas em mar/20, out/22, out/26 e dezembros, "reduzir movimento" do sistema). Republicar com `npx rayfin up` e registrar no Registro de `specs/008-gastos-maquete/quickstart.md`
 
 **Checkpoint**: maquete animada no tempo, publicada.
 
