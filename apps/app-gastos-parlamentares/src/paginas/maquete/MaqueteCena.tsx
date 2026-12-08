@@ -14,6 +14,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 
 import { maximoDaMetrica, ufsOrdenadas, valorDaMetrica, type DadosDaMaquete, type Metrica } from "./dados";
+import { afastarRotulos } from "./rotulos";
 import { alturaDoBloco, classeDaVariacao, COR_SEM_COMPARACAO, corDaVariacao, moeda, percentual } from "./escala";
 import malha from "./malha-uf.json";
 
@@ -70,6 +71,8 @@ interface Cena {
     fixar: () => void;
     reduzido: { valor: boolean };
     ufSelecionada: { valor: string | null };
+    /** Siglas com rótulo, da mais à menos importante: a UF selecionada e depois o ranking. */
+    ordemDosRotulos: { valor: string[] };
     /** Já recebeu os primeiros alvos? Na primeira pintura os blocos não crescem do chão. */
     pintada: { valor: boolean };
 }
@@ -284,6 +287,7 @@ export function MaqueteCena(props: MaqueteCenaProps): ReactElement {
         let arrastou = false;
         const reduzido = { valor: false };
         const ufSelecionada = { valor: null as string | null };
+        const ordemDosRotulos = { valor: [] as string[] };
         const aoBaixar = (e: PointerEvent): void => {
             inicio = { x: e.clientX, y: e.clientY };
             arrastou = false;
@@ -356,9 +360,15 @@ export function MaqueteCena(props: MaqueteCenaProps): ReactElement {
             controles.update();
             compositor.render();
             rotulos.render(scene, camera);
+            afastarRotulos(
+                ordemDosRotulos.valor
+                    .map((sigla) => blocos.get(sigla))
+                    .filter((b): b is Bloco => b !== undefined && b.rotulo.visible)
+                    .map((b) => b.elemento),
+            );
         });
 
-        cena.current = { blocos, controles, fixar, reduzido, ufSelecionada, pintada: { valor: false } };
+        cena.current = { blocos, controles, fixar, reduzido, ufSelecionada, ordemDosRotulos, pintada: { valor: false } };
 
         return () => {
             renderer.setAnimationLoop(null);
@@ -397,6 +407,8 @@ export function MaqueteCena(props: MaqueteCenaProps): ReactElement {
         const ordem = ufsOrdenadas(dados, metrica, mes, regiao);
         const comRotulo = new Set(ordem.slice(0, ROTULOS).map((u) => u.sigla));
         if (uf) comRotulo.add(uf);
+        // a UF selecionada fica no lugar; as outras, na ordem do ranking, desviam dela
+        c.ordemDosRotulos.valor = [...(uf ? [uf] : []), ...[...comRotulo].filter((s) => s !== uf)];
 
         for (const b of c.blocos.values()) {
             const serie = dados.porUf[b.sigla];
