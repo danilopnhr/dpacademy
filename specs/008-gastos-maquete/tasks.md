@@ -214,7 +214,7 @@ preservando o cache e o `bypassCache`.
   - `README.md`: na linha "Consumo" da arquitetura, citar a página "Brasil em maquete" do app e as três medidas da pasta "Página Maquete", com link para `specs/008-gastos-maquete/spec.md`;
   - `apps/app-gastos-parlamentares/README.md`: quatro páginas e `tools/app/baixar_malha_uf.py`;
   - `specs/008-gastos-maquete/spec.md`: status "Implemented".
-- [ ] T030 Validação final: `.venv/Scripts/python -m pytest -q tests/unit`, `python ci/validate_names.py workspace/`, `npm run lint` e `npm run build` em `apps/app-gastos-parlamentares/`, todos verdes. Conferir que `git status` não mostra `.env`, `node_modules`, caches nem o rascunho TMDL
+- [X] T030 Validação final: `.venv/Scripts/python -m pytest -q tests/unit`, `python ci/validate_names.py workspace/`, `npm run lint` e `npm run build` em `apps/app-gastos-parlamentares/`, todos verdes. Conferir que `git status` não mostra `.env`, `node_modules`, caches nem o rascunho TMDL
 - [ ] T031 PR `008-gastos-maquete` → `dev`, sem atribuição a ferramentas no título, na descrição ou nos commits, como na 007. A descrição diz o que muda em cada camada: modelo (três medidas), app (aba nova e `three`), testes e ferramentas. Release `dev` → `main` só com código e docs, sem publicar o app em prd
 
 ---
