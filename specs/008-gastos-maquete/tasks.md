@@ -109,7 +109,7 @@ preservando o cache e o `bypassCache`.
   - **Texto alternativo**: o de `escala.ts` num elemento visualmente oculto ligado à cena.
   - **Estilo**: classes e tokens do tema DANPNHR (`src/global.css`, cantos de 20 px), sem cor fora da paleta
 - [X] T014 [US1] Layout responsivo da página em `apps/app-gastos-parlamentares/src/paginas/Maquete.tsx`: a cena ocupa a coluna principal com altura mínima de 430 px, e a coluna lateral fica reservada para o ranking e as regiões (US3), com rótulo de área ainda vazia, sem dado inventado. `npm run build` e `npm run lint` verdes
-- [ ] T015 [US1] Portão de viabilidade (quickstart §2):
+- [X] T015 [US1] Portão de viabilidade (quickstart §2):
   1. `npm run build` e `npx rayfin up --item-name app-gastos-parlamentares`.
   2. Abrir `#maquete` no app publicado no ws-dev e conferir que a maquete aparece, gira e mostra a dica, sem erro de CSP ou WebGL no console.
   3. Registrar navegador, tempo e captura no Registro de `specs/008-gastos-maquete/quickstart.md`.
