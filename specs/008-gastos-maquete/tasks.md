@@ -209,7 +209,7 @@ preservando o cache e o `bypassCache`.
 
   Registrar em `specs/008-gastos-maquete/evidencias/acessibilidade.md`
 - [X] T027 [P] Desempenho (quickstart §5, SC-002 e SC-003): cinco aberturas de `#maquete` com o cache limpo, mediana até o último elemento preenchido (meta de 5 s), e troca de mês pelo deslizante sem requisição nova na aba de rede. Registrar em `specs/008-gastos-maquete/evidencias/desempenho.md` — **registrada; SC-002 não atingida (mediana 5,21 a 5,36 s), SC-003 atingida; diminuir o bundle principal fica para outra feature**
-- [ ] T028 [P] Evidências do portfólio (SC-006): captura no último mês completo em `specs/008-gastos-maquete/evidencias/app-maquete.png` e vídeo de até 30 s do play de jan/2019 ao último mês em `specs/008-gastos-maquete/evidencias/app-maquete.mp4` (ou `.gif`)
+- [X] T028 [P] Evidências do portfólio (SC-006): captura no último mês completo em `specs/008-gastos-maquete/evidencias/app-maquete.png` e vídeo de até 30 s do play de jan/2019 ao último mês em `specs/008-gastos-maquete/evidencias/app-maquete.mp4` (ou `.gif`) — **concluída; vídeo de 29 s, 1280×720, sem áudio; começa em fev/2019 porque o play já estava rodando quando a gravação começou; captura anterior à correção dos rótulos (`5fd124b`)**
 - [X] T029 [P] Documentação:
   - `README.md`: na linha "Consumo" da arquitetura, citar a página "Brasil em maquete" do app e as três medidas da pasta "Página Maquete", com link para `specs/008-gastos-maquete/spec.md`;
   - `apps/app-gastos-parlamentares/README.md`: quatro páginas e `tools/app/baixar_malha_uf.py`;
