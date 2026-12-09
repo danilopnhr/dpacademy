@@ -9,7 +9,7 @@ import { Secao } from "@/componentes/Secao";
 import { useConsulta, type ValoresDeFiltro } from "@/consultas/cliente";
 import { emendasApoio, emendasPorAnoGrupo, notaAnoParcial, opcoesDeFuncao } from "@/consultas/emendas";
 import { useThemeContext } from "@/hooks/theme.context";
-import { especificacao, tabelaDoGrafico, variacao } from "./emendas-grafico";
+import { capacidades, especificacao, tabelaDoGrafico, variacao } from "./emendas-grafico";
 
 const FUNCAO = "'Função'[Função]";
 
@@ -31,6 +31,7 @@ function GraficoPorTipo({ filtros }: { filtros: ValoresDeFiltro }): ReactElement
             {tabela ? (
                 <VegaVisual
                     spec={especificacao}
+                    capabilities={capacidades}
                     data={tabela}
                     theme={theme}
                     header={{ title: "Valor pago por tipo de emenda, R$ bilhões" }}

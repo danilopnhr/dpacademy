@@ -99,7 +99,11 @@ const eixoX = {
 } as const;
 
 /** Sem o corte automático dos meses no eixo (doze rótulos curtos cabem). */
-export const capacidadesDivulgacao: VegaVisualProps["capabilities"] = { disableDynamicAxisLabelOverlap: true };
+// sem a dica em cruz injetada: ela mostra o número cru da série; a dica da spec já vem formatada
+export const capacidadesDivulgacao: VegaVisualProps["capabilities"] = {
+    disableDynamicAxisLabelOverlap: true,
+    disableLineChartCrosshairTooltip: true,
+};
 
 export const especificacaoDivulgacao: VisualizationSpec = {
     $schema: "https://vega.github.io/schema/vega-lite/v6.json",

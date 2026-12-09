@@ -71,4 +71,9 @@ export function especificacaoDeBarras(descricao: string): VisualizationSpec {
 }
 
 /** Sem o corte automático dos nomes das categorias (são poucas e curtas). */
-export const capacidadesDeBarras = { disableDynamicAxisLabelOverlap: true, disableCategoricalScroll: true } as const;
+// sem a dica em cruz injetada: ela mostra o número cru da série; a dica da spec já vem formatada
+export const capacidadesDeBarras = {
+    disableDynamicAxisLabelOverlap: true,
+    disableCategoricalScroll: true,
+    disableLineChartCrosshairTooltip: true,
+} as const;
