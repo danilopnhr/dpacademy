@@ -257,3 +257,7 @@ visuais, leitura com o Narrador.
   (4,9:1), coberto por `danpnhr.spec.ts`. O app foi republicado e o engenheiro conferiu o "Limpar". As
   barras vermelhas contra o cartão ficaram com 2,6:1, como observação nos dois lados, porque toda barra
   tem o valor em texto. Veredito: empate. Detalhe em `evidencias/acessibilidade.md`.
+- **Esforço (T017, T021, T025)**: as horas por página não foram anotadas, e o engenheiro decidiu não
+  estimá-las. O critério 5 ficou medido por linhas e arquivos e pelo que pesou em cada lado. No app, a
+  página tem de 262 a 440 linhas, mais 885 compartilhadas. No relatório, de 31 a 34 arquivos PBIR
+  gerados, mais o gerador de 1.185 linhas para as 8 páginas. Detalhe em `evidencias/esforco.md`.
