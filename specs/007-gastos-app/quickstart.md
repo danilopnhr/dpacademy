@@ -244,3 +244,9 @@ visuais, leitura com o Narrador.
   testado no navegador, porque o tenant não tem usuário de teste. A detecção (HTTP 401/403, códigos
   `Unauthorized`/`Forbidden` e dica de permissão do conector) e a mensagem de acesso negado sem números
   estão cobertas por `src/consultas/cliente.spec.ts`. T016 fechada com essa ressalva.
+- **Desempenho (§5, T027)**: 5 rodadas por lado, cronometradas à mão. O app guarda o login só na memória
+  da página, então aba nova ou F5 pedem login. Por isso a medição foi a primeira visita de cada página
+  numa sessão nova, navegando por dentro: no app, entrada por `#maquete`; no relatório, Capa → "Visão
+  geral". Medianas do app × relatório: Emendas 1,13 × 1,51 s, Calendário 1,25 × 1,48 s, Confiança
+  1,32 × 1,57 s. SC-002 atendido nos dois. O veredito é empate com vantagem leve do app, porque a
+  diferença fica perto do erro do cronômetro. Detalhe em `evidencias/desempenho.md`.

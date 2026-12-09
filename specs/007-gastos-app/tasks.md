@@ -108,7 +108,7 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 **Independent Test**: cada critério de `specs/007-gastos-app/comparacao.md` aponta para uma evidência em `evidencias/`, uma medição ou um link datado.
 
 - [X] T026 [P] [US2] Critérios que não dependem das páginas (6 versionamento e CI/CD, 7 publicação e compartilhamento, 10 governança e segurança, 11 custo e licenciamento, 12 manutenção) em `specs/007-gastos-app/evidencias/plataforma.md`, com links da documentação e data da verificação; pode começar depois da US1 — **concluída em 2026-12-08: `evidencias/plataforma.md`**
-- [ ] T027 [P] [US2] Desempenho (quickstart §5): cinco aberturas de cada página no app e no relatório, mediana por página, em `specs/007-gastos-app/evidencias/desempenho.md` (SC-002)
+- [X] T027 [P] [US2] Desempenho (quickstart §5): cinco aberturas de cada página no app e no relatório, mediana por página, em `specs/007-gastos-app/evidencias/desempenho.md` (SC-002)
 - [ ] T028 [P] [US2] Acessibilidade (quickstart §6) nos dois lados: teclado, contraste, texto alternativo e Narrador, em `specs/007-gastos-app/evidencias/acessibilidade.md`
 - [X] T029 [P] [US2] Consumo de capacidade: CU do app (consultas e itens filhos) e do relatório no Capacity Metrics, se instalado; senão registrar a ausência, em `specs/007-gastos-app/evidencias/capacidade.md` — **concluída em 2026-12-08: Capacity Metrics não instalado; ausência e estimativa em `evidencias/capacidade.md`**
 - [X] T030 [US2] Interatividade e fidelidade visual (critérios 2 e 3) a partir das capturas e do uso: filtros, dicas, destaque cruzado, detalhamento, exportação pelo leitor, fontes e cores, em `specs/007-gastos-app/evidencias/experiencia.md`
