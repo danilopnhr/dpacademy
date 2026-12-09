@@ -29,8 +29,13 @@ export const cores = {
     gelo: "#ECEEF0",
     /** Blood Red: filete de marca do cabeçalho e fundo da aba atual. */
     vermelho: "#B5121B",
-    /** Ember Red: série prioritária, alerta e variação para cima (4,6:1 no grafite). */
+    /** Ember Red: série prioritária e variação para cima. 4,3:1 no grafite, só para texto grande ou marcas. */
     ember: "#F02A32",
+    /**
+     * Ember clareado, só para texto pequeno em vermelho (link "Limpar" dos filtros, erro e aviso de
+     * login): 4,9:1 no grafite e 5,5:1 no obsidian. O Ember puro fica abaixo de 4,5:1 no grafite.
+     */
+    alerta: "#F3474F",
 } as const;
 
 /**

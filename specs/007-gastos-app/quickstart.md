@@ -250,3 +250,10 @@ visuais, leitura com o Narrador.
   geral". Medianas do app × relatório: Emendas 1,13 × 1,51 s, Calendário 1,25 × 1,48 s, Confiança
   1,32 × 1,57 s. SC-002 atendido nos dois. O veredito é empate com vantagem leve do app, porque a
   diferença fica perto do erro do cronômetro. Detalhe em `evidencias/desempenho.md`.
+- **Acessibilidade (§6, T028)**: o engenheiro testou teclado e Narrador nos dois lados, e todos passaram.
+  Contraste e texto alternativo foram conferidos pelas definições. Um defeito no app: o link "Limpar" do
+  `DropdownSlicer` e as mensagens de erro saíam em Ember `#F02A32` sobre o grafite, com 4,3:1 em texto
+  pequeno. A correção foi o token `--color-alert-foreground` / `--color-brand-foreground` `#F3474F`
+  (4,9:1), coberto por `danpnhr.spec.ts`. O app foi republicado e o engenheiro conferiu o "Limpar". As
+  barras vermelhas contra o cartão ficaram com 2,6:1, como observação nos dois lados, porque toda barra
+  tem o valor em texto. Veredito: empate. Detalhe em `evidencias/acessibilidade.md`.
