@@ -1,0 +1,340 @@
+{
+  "quando": "2026-12-08T23:59:11Z",
+  "modelo": "sm-gastos (ws-dev-dpacademy)",
+  "dataDosDados": "Dados de 02/12/2026",
+  "pagina": "emendas",
+  "filtros": {},
+  "consultas": [
+    {
+      "nome": "emendasApoio",
+      "filtros": {},
+      "dax": "EVALUATE\nROW(\n    \"Individuais\", [Individuais 2022 para 2023],\n    \"Cor das individuais\", [Cor da variação das individuais],\n    \"Por real de cota\", CALCULATE([Emendas individuais por real de cota], REMOVEFILTERS('Função')),\n    \"Texto por real de cota\", CALCULATE([Texto do recorte por real de cota], REMOVEFILTERS('Função')),\n    \"Saúde\", CALCULATE([Participação da Saúde], REMOVEFILTERS('Função')),\n    \"Janela\", CALCULATE([Texto da janela de três anos], REMOVEFILTERS('Função'))\n)",
+      "colunas": [
+        "[Individuais]",
+        "[Cor das individuais]",
+        "[Por real de cota]",
+        "[Texto por real de cota]",
+        "[Saúde]",
+        "[Janela]"
+      ],
+      "linhas": [
+        {
+          "[Individuais]": 1.5843008452772298,
+          "[Cor das individuais]": "#F02A32",
+          "[Por real de cota]": 71.15591089986879,
+          "[Texto por real de cota]": "Em 2025, entre os 262 deputados com emenda ligada.",
+          "[Saúde]": 0.6586419897761844,
+          "[Janela]": "2023–2025"
+        }
+      ],
+      "ms": 2046,
+      "erro": null
+    },
+    {
+      "nome": "emendasPorAnoGrupo",
+      "filtros": {},
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Calendário'[Ano],\n    'Tipo de emenda'[Grupo emenda],\n    \"Pago\", [Emendas pago],\n    \"Variação\", [Emendas pago, variação vs ano anterior]\n)\nORDER BY 'Calendário'[Ano], 'Tipo de emenda'[Grupo emenda]",
+      "colunas": [
+        "Calendário[Ano]",
+        "Tipo de emenda[Grupo emenda]",
+        "[Pago]",
+        "[Variação]"
+      ],
+      "linhas": [
+        {
+          "Calendário[Ano]": 2019,
+          "Tipo de emenda[Grupo emenda]": "Bancada",
+          "[Pago]": 1568943837.34,
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Tipo de emenda[Grupo emenda]": "Comissão",
+          "[Pago]": 28208195.58,
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Tipo de emenda[Grupo emenda]": "Individual",
+          "[Pago]": 4203235709.82,
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Tipo de emenda[Grupo emenda]": "Relator",
+          "[Pago]": 236197459.05,
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Tipo de emenda[Grupo emenda]": "Bancada",
+          "[Pago]": 3617260535.89,
+          "[Variação]": 1.305538573020391
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Tipo de emenda[Grupo emenda]": "Comissão",
+          "[Pago]": 268347968.23,
+          "[Variação]": 8.51312066271486
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Tipo de emenda[Grupo emenda]": "Individual",
+          "[Pago]": 5403785775.25,
+          "[Variação]": 0.28562520598717805
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Tipo de emenda[Grupo emenda]": "Relator",
+          "[Pago]": 8342332669.14,
+          "[Variação]": 34.31931589227653
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Tipo de emenda[Grupo emenda]": "Bancada",
+          "[Pago]": 3218723947.14,
+          "[Variação]": -0.11017635716193803
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Tipo de emenda[Grupo emenda]": "Comissão",
+          "[Pago]": null,
+          "[Variação]": -1.0
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Tipo de emenda[Grupo emenda]": "Individual",
+          "[Pago]": 6287865002.09,
+          "[Variação]": 0.16360367779366664
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Tipo de emenda[Grupo emenda]": "Relator",
+          "[Pago]": 6392225603.58,
+          "[Variação]": -0.23376040526097047
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Tipo de emenda[Grupo emenda]": "Bancada",
+          "[Pago]": 3063078383.58,
+          "[Variação]": -0.04835629464226002
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Tipo de emenda[Grupo emenda]": "Comissão",
+          "[Pago]": 92864950.73,
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Tipo de emenda[Grupo emenda]": "Individual",
+          "[Pago]": 6832519413.19,
+          "[Variação]": 0.08661992757779698
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Tipo de emenda[Grupo emenda]": "Relator",
+          "[Pago]": 7044064719.99,
+          "[Variação]": 0.10197373447597563
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Tipo de emenda[Grupo emenda]": "Bancada",
+          "[Pago]": 4075216526.75,
+          "[Variação]": 0.3304316822565456
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Tipo de emenda[Grupo emenda]": "Comissão",
+          "[Pago]": 177464157.27,
+          "[Variação]": 0.9109917775756731
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Tipo de emenda[Grupo emenda]": "Individual",
+          "[Pago]": 17657285694.88,
+          "[Variação]": 1.58430084527723
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Tipo de emenda[Grupo emenda]": "Relator",
+          "[Pago]": null,
+          "[Variação]": -1.0
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Tipo de emenda[Grupo emenda]": "Bancada",
+          "[Pago]": 4133767874.83,
+          "[Variação]": 0.014367665545048943
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Tipo de emenda[Grupo emenda]": "Comissão",
+          "[Pago]": 7396139266.1,
+          "[Variação]": 40.67680606539191
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Tipo de emenda[Grupo emenda]": "Individual",
+          "[Pago]": 19868247844.5,
+          "[Variação]": 0.12521529004093207
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Tipo de emenda[Grupo emenda]": "Bancada",
+          "[Pago]": 6277060703.57,
+          "[Variação]": 0.5184840788449309
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Tipo de emenda[Grupo emenda]": "Comissão",
+          "[Pago]": 5335119166.3,
+          "[Variação]": -0.27866161326174976
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Tipo de emenda[Grupo emenda]": "Individual",
+          "[Pago]": 19926376289.67,
+          "[Variação]": 0.0029256955935392827
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Tipo de emenda[Grupo emenda]": "Bancada",
+          "[Pago]": 4932526324.98,
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Tipo de emenda[Grupo emenda]": "Comissão",
+          "[Pago]": 5381491070.59,
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Tipo de emenda[Grupo emenda]": "Individual",
+          "[Pago]": 18050939533.63,
+          "[Variação]": null
+        }
+      ],
+      "ms": 591,
+      "erro": null
+    },
+    {
+      "nome": "notaAnoParcial",
+      "filtros": {},
+      "dax": "EVALUATE ROW(\"Nota\", [Nota do ano parcial])",
+      "colunas": [
+        "[Nota]"
+      ],
+      "linhas": [
+        {
+          "[Nota]": "2026 parcial, dados até nov"
+        }
+      ],
+      "ms": 1053,
+      "erro": null
+    },
+    {
+      "nome": "opcoesDeFuncao",
+      "filtros": {},
+      "dax": "EVALUATE VALUES('Função'[Função])\nORDER BY 'Função'[Função]",
+      "colunas": [
+        "Função[Função]"
+      ],
+      "linhas": [
+        {
+          "Função[Função]": null
+        },
+        {
+          "Função[Função]": "Administração"
+        },
+        {
+          "Função[Função]": "Agricultura"
+        },
+        {
+          "Função[Função]": "Assistência social"
+        },
+        {
+          "Função[Função]": "Ciência e Tecnologia"
+        },
+        {
+          "Função[Função]": "Comércio e serviços"
+        },
+        {
+          "Função[Função]": "Comunicações"
+        },
+        {
+          "Função[Função]": "Cultura"
+        },
+        {
+          "Função[Função]": "Defesa nacional"
+        },
+        {
+          "Função[Função]": "Desporto e lazer"
+        },
+        {
+          "Função[Função]": "Direitos da cidadania"
+        },
+        {
+          "Função[Função]": "Educação"
+        },
+        {
+          "Função[Função]": "Encargos especiais"
+        },
+        {
+          "Função[Função]": "Energia"
+        },
+        {
+          "Função[Função]": "Essencial à justiça"
+        },
+        {
+          "Função[Função]": "Gestão ambiental"
+        },
+        {
+          "Função[Função]": "Habitação"
+        },
+        {
+          "Função[Função]": "Indústria"
+        },
+        {
+          "Função[Função]": "Múltiplo"
+        },
+        {
+          "Função[Função]": "Não informado"
+        },
+        {
+          "Função[Função]": "Não se aplica"
+        },
+        {
+          "Função[Função]": "Organização agrária"
+        },
+        {
+          "Função[Função]": "Previdência social"
+        },
+        {
+          "Função[Função]": "Relações exteriores"
+        },
+        {
+          "Função[Função]": "Saneamento"
+        },
+        {
+          "Função[Função]": "Saúde"
+        },
+        {
+          "Função[Função]": "Segurança pública"
+        },
+        {
+          "Função[Função]": "Trabalho"
+        },
+        {
+          "Função[Função]": "Transporte"
+        },
+        {
+          "Função[Função]": "Urbanismo"
+        }
+      ],
+      "ms": 755,
+      "erro": null
+    }
+  ]
+}

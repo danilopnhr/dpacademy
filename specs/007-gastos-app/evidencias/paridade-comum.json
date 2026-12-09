@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-03T18:29:03Z",
+  "quando": "2026-12-08T23:58:53Z",
   "modelo": "sm-gastos (ws-dev-dpacademy)",
   "dataDosDados": "Dados de 02/12/2026",
   "pagina": "comum",
@@ -17,7 +17,7 @@
           "[Data dos dados]": "Dados de 02/12/2026"
         }
       ],
-      "ms": 1134,
+      "ms": 575,
       "erro": null
     }
   ]

@@ -1,0 +1,96 @@
+{
+  "quando": "2026-12-08T23:59:50Z",
+  "modelo": "sm-gastos (ws-dev-dpacademy)",
+  "dataDosDados": "Dados de 02/12/2026",
+  "pagina": "confianca",
+  "filtros": {},
+  "consultas": [
+    {
+      "nome": "confiancaCartoes",
+      "filtros": {},
+      "dax": "EVALUATE\nROW(\n    \"Título\", [Título da confiança],\n    \"Qualidade\", [Texto da qualidade],\n    \"Data\", [Data da última verificação],\n    \"Cor\", [Cor da qualidade],\n    \"Sancionado\", [% do gasto com fornecedor sancionado],\n    \"Sanções\", [Texto das sanções],\n    \"Fila\", [Texto da fila de fornecedores],\n    \"Janela\", [Texto da janela de três anos]\n)",
+      "colunas": [
+        "[Título]",
+        "[Qualidade]",
+        "[Data]",
+        "[Cor]",
+        "[Sancionado]",
+        "[Sanções]",
+        "[Fila]",
+        "[Janela]"
+      ],
+      "linhas": [
+        {
+          "[Título]": "85% das emendas estão sem endereço",
+          "[Qualidade]": "49 de 49",
+          "[Data]": "2026-12-02T12:35:57.75",
+          "[Cor]": "#ECEEF0",
+          "[Sancionado]": 0.012490326396242927,
+          "[Sanções]": "95 fornecedores. Um único fornecedor responde por 63% do valor. A sanção é a registrada hoje no Portal, não necessariamente na data da despesa.",
+          "[Fila]": "A consulta de fornecedores ao Portal está concluída.",
+          "[Janela]": "2023–2025"
+        }
+      ],
+      "ms": 6244,
+      "erro": null
+    },
+    {
+      "nome": "gastoPorSituacao",
+      "filtros": {},
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(Fornecedor[Situação portal], \"Participação\", [% do gasto por situação])\nORDER BY [Participação] DESC",
+      "colunas": [
+        "Fornecedor[Situação portal]",
+        "[Participação]"
+      ],
+      "linhas": [
+        {
+          "Fornecedor[Situação portal]": "Encontrado",
+          "[Participação]": 0.5165582381596594
+        },
+        {
+          "Fornecedor[Situação portal]": "Não encontrado",
+          "[Participação]": 0.4510941422394415
+        },
+        {
+          "Fornecedor[Situação portal]": "Não se aplica",
+          "[Participação]": 0.032347619600899165
+        }
+      ],
+      "ms": 696,
+      "erro": null
+    },
+    {
+      "nome": "pagoPorLocalidade",
+      "filtros": {},
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(Localidade[Nível localidade], \"Participação\", [% do pago por localidade])\nORDER BY [Participação] DESC",
+      "colunas": [
+        "Localidade[Nível localidade]",
+        "[Participação]"
+      ],
+      "linhas": [
+        {
+          "Localidade[Nível localidade]": "Múltiplo",
+          "[Participação]": 0.8509353052648193
+        },
+        {
+          "Localidade[Nível localidade]": "Estado",
+          "[Participação]": 0.08371506357195568
+        },
+        {
+          "Localidade[Nível localidade]": "Município",
+          "[Participação]": 0.05765268664001404
+        },
+        {
+          "Localidade[Nível localidade]": "Nacional",
+          "[Participação]": 0.00703275957119391
+        },
+        {
+          "Localidade[Nível localidade]": "Outro",
+          "[Participação]": 0.000664184952017077
+        }
+      ],
+      "ms": 841,
+      "erro": null
+    }
+  ]
+}
