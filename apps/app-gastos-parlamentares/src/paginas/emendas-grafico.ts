@@ -86,6 +86,13 @@ export function tabelaDoGrafico(linhas: readonly (readonly unknown[])[]): DataTa
     };
 }
 
+/**
+ * Sem a dica em cruz que o VegaVisual injeta sozinho: ela lê o campo `y` de cada série, que aqui é o
+ * início do segmento na pilha feita à mão, e mostrava esse número cru no lugar do valor pago. Com o
+ * recurso desligado vale a dica da própria spec (valor pago e variação, já formatados).
+ */
+export const capacidades = { disableLineChartCrosshairTooltip: true } as const;
+
 /** Anotação da linha de dezembro de 2022, o mesmo texto do relatório. */
 export const ANOTACAO_STF = [
     "DEZ/2022  O STF julga as emendas de relator inconstitucionais.",

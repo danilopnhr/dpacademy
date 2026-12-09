@@ -1,0 +1,1328 @@
+{
+  "quando": "2026-12-09T00:00:38Z",
+  "modelo": "sm-gastos (ws-dev-dpacademy)",
+  "dataDosDados": "Dados de 02/12/2026",
+  "pagina": "calendario",
+  "filtros": {
+    "'Tipo de despesa'[Tipo despesa]": [
+      "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR."
+    ]
+  },
+  "consultas": [
+    {
+      "nome": "calendarioTextos",
+      "filtros": {
+        "'Tipo de despesa'[Tipo despesa]": [
+          "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR."
+        ]
+      },
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Subtítulo\", [Subtítulo do calendário],\n    \"Fatos\", [Fatos do calendário],\n    \"Crescimento\", [Crescimento da divulgação],\n    \"Texto do crescimento\", [Texto do crescimento da divulgação],\n    \"Cor do crescimento\", [Cor do crescimento da divulgação]\n),\n    TREATAS({\"DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.\"}, 'Tipo de despesa'[Tipo despesa])\n)",
+      "colunas": [
+        "[Subtítulo]",
+        "[Fatos]",
+        "[Crescimento]",
+        "[Texto do crescimento]",
+        "[Cor do crescimento]"
+      ],
+      "linhas": [
+        {
+          "[Subtítulo]": "Dezembro gasta 118% mais que janeiro (2019–2025).",
+          "[Fatos]": null,
+          "[Crescimento]": 1.0749314926305655,
+          "[Texto do crescimento]": "R$ 49 mi em 2019 → R$ 102 mi em 2025",
+          "[Cor do crescimento]": "#F02A32"
+        }
+      ],
+      "ms": 729,
+      "erro": null
+    },
+    {
+      "nome": "divulgacao2021x2022",
+      "filtros": {},
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Calendário'[Nº do mês],\n    'Calendário'[Mês abreviado],\n    \"2021\", [Divulgação 2021],\n    \"2022\", [Divulgação 2022]\n)\nORDER BY 'Calendário'[Nº do mês]",
+      "colunas": [
+        "Calendário[Nº do mês]",
+        "Calendário[Mês abreviado]",
+        "[2021]",
+        "[2022]"
+      ],
+      "linhas": [
+        {
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[2021]": 3973483.5,
+          "[2022]": 5149201.03
+        },
+        {
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[2021]": 4313690.35,
+          "[2022]": 5716597.25
+        },
+        {
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[2021]": 4540507.1,
+          "[2022]": 6305432.57
+        },
+        {
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[2021]": 4818379.9,
+          "[2022]": 5523949.88
+        },
+        {
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[2021]": 5086267.6,
+          "[2022]": 6248636.5
+        },
+        {
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[2021]": 5070669.81,
+          "[2022]": 571388.26
+        },
+        {
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[2021]": 5032416.08,
+          "[2022]": 129449.9
+        },
+        {
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[2021]": 5592039.36,
+          "[2022]": 135898.73
+        },
+        {
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[2021]": 5406736.09,
+          "[2022]": 141668.83
+        },
+        {
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[2021]": 5586550.47,
+          "[2022]": 4433799.51
+        },
+        {
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[2021]": 5335499.47,
+          "[2022]": 7740930.61
+        },
+        {
+          "Calendário[Nº do mês]": 12,
+          "Calendário[Mês abreviado]": "dez",
+          "[2021]": 7746320.86,
+          "[2022]": 10064621.97
+        }
+      ],
+      "ms": 606,
+      "erro": null
+    },
+    {
+      "nome": "mapaDeCalor",
+      "filtros": {
+        "'Tipo de despesa'[Tipo despesa]": [
+          "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR."
+        ]
+      },
+      "dax": "EVALUATE\nCALCULATETABLE(\n    SUMMARIZECOLUMNS(\n    'Calendário'[Ano],\n    'Calendário'[Nº do mês],\n    'Calendário'[Mês abreviado],\n    \"Valor\", [Valor da célula do mapa de calor],\n    \"Fundo\", [Cor de fundo do mapa de calor],\n    \"Fonte\", [Cor da fonte do mapa de calor],\n    \"Variação\", [Variação vs mesmo mês do ano anterior]\n),\n    TREATAS({\"DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.\"}, 'Tipo de despesa'[Tipo despesa])\n)\nORDER BY 'Calendário'[Ano], 'Calendário'[Nº do mês]",
+      "colunas": [
+        "Calendário[Ano]",
+        "Calendário[Nº do mês]",
+        "Calendário[Mês abreviado]",
+        "[Valor]",
+        "[Fundo]",
+        "[Fonte]",
+        "[Variação]"
+      ],
+      "linhas": [
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[Valor]": "4,7",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[Valor]": "2,4",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[Valor]": "3,1",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[Valor]": "3,9",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[Valor]": "3,9",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[Valor]": "3,9",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[Valor]": "4,0",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[Valor]": "4,1",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[Valor]": "4,2",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[Valor]": "4,1",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[Valor]": "4,4",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2019,
+          "Calendário[Nº do mês]": 12,
+          "Calendário[Mês abreviado]": "dez",
+          "[Valor]": "6,6",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[Valor]": "3,3",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.3006767469331201
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[Valor]": "3,8",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.5690322473376963
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[Valor]": "4,0",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.32010995740803533
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[Valor]": "3,8 ■",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.017196697071650186
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[Valor]": "4,1 ■",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.05804901576691142
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[Valor]": "3,5 ■",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.10338303075204935
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[Valor]": "3,7",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.06370115646688432
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[Valor]": "3,7",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.08807065454124549
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[Valor]": "3,8",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.08686877982544898
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[Valor]": "3,8",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.07997795806360024
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[Valor]": "5,0",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.14402007576291712
+        },
+        {
+          "Calendário[Ano]": 2020,
+          "Calendário[Nº do mês]": 12,
+          "Calendário[Mês abreviado]": "dez",
+          "[Valor]": "12,0",
+          "[Fundo]": "#B5121B",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.825677253756093
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[Valor]": "4,0",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.2102083678932735
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[Valor]": "4,3",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.14277251946943065
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[Valor]": "4,5",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.12412132651100244
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[Valor]": "4,8",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.27269556902284836
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[Valor]": "5,1",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.24543464539271273
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[Valor]": "5,1",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.445422575826665
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[Valor]": "5,0",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.34613592854871134
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[Valor]": "5,6",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.49904600547315214
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[Valor]": "5,4",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.40947154541591385
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[Valor]": "5,6",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.47603663945080316
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[Valor]": "5,3",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.057322008447431974
+        },
+        {
+          "Calendário[Ano]": 2021,
+          "Calendário[Nº do mês]": 12,
+          "Calendário[Mês abreviado]": "dez",
+          "[Valor]": "7,7",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.3564225355268376
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[Valor]": "5,1",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.2958908801307467
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[Valor]": "5,7",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.32522197612074777
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[Valor]": "6,3",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.3887066865284717
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[Valor]": "5,5",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.14643303239746622
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[Valor]": "6,2",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.22853081894472088
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[Valor]": "0,6 ●",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.8873150330409701
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[Valor]": "0,1 ●",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.974276789132269
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[Valor]": "0,1 ●",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.9756978230568105
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[Valor]": "0,1 ●",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.9737977168402906
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[Valor]": "4,4",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.2063439623771984
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[Valor]": "7,7",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.45083523173885726
+        },
+        {
+          "Calendário[Ano]": 2022,
+          "Calendário[Nº do mês]": 12,
+          "Calendário[Mês abreviado]": "dez",
+          "[Valor]": "10,1",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.29927770252470537
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[Valor]": "4,6",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.11223817765763168
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[Valor]": "4,7",
+          "[Fundo]": "#4D262D",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.17871976200527334
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[Valor]": "5,7",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.09550681151761171
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[Valor]": "6,5",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.17263907904971795
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[Valor]": "7,6",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.21126671874736191
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[Valor]": "7,4",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 12.001815805596006
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[Valor]": "7,8",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 59.42298147777635
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[Valor]": "8,6",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 62.6218289898662
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[Valor]": "8,4",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 58.0754286599247
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[Valor]": "9,3",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 1.1014783210168202
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[Valor]": "10,1",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.30732429727851546
+        },
+        {
+          "Calendário[Ano]": 2023,
+          "Calendário[Nº do mês]": 12,
+          "Calendário[Mês abreviado]": "dez",
+          "[Valor]": "15,4",
+          "[Fundo]": "#F02A32",
+          "[Fonte]": "#08090B",
+          "[Variação]": 0.5295245132788629
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[Valor]": "7,1",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.5494188348238703
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[Valor]": "7,9",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.6723899716169257
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[Valor]": "8,1",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.4263156646042607
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[Valor]": "8,6",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.3265533026547875
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[Valor]": "8,4",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.11254959978327668
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[Valor]": "6,9",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.07063090627671935
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[Valor]": "6,9",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.11744268840253529
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[Valor]": "6,7",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.2237739368713508
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[Valor]": "6,5",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.22912507237326696
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[Valor]": "8,3",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.1103662760624028
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[Valor]": "9,6",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.053336517578773286
+        },
+        {
+          "Calendário[Ano]": 2024,
+          "Calendário[Nº do mês]": 12,
+          "Calendário[Mês abreviado]": "dez",
+          "[Valor]": "15,2",
+          "[Fundo]": "#F02A32",
+          "[Fonte]": "#08090B",
+          "[Variação]": -0.010874653407971537
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[Valor]": "7,1",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.00315636634395129
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[Valor]": "7,8",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.006534679896481537
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[Valor]": "8,0",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.021561545380195644
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[Valor]": "8,1",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.05748919709525921
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[Valor]": "8,4",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.005860734633304234
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[Valor]": "8,3",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.20904253554692356
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[Valor]": "8,7",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.26506248200737714
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[Valor]": "8,3",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.23117845520921387
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[Valor]": "8,6",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.328423913012815
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[Valor]": "9,0",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.08174900210751179
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[Valor]": "8,8",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.07730246105255374
+        },
+        {
+          "Calendário[Ano]": 2025,
+          "Calendário[Nº do mês]": 12,
+          "Calendário[Mês abreviado]": "dez",
+          "[Valor]": "11,0",
+          "[Fundo]": "#B5121B",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.2743383945937838
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 1,
+          "Calendário[Mês abreviado]": "jan",
+          "[Valor]": "8,3",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.17846569527846706
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 2,
+          "Calendário[Mês abreviado]": "fev",
+          "[Valor]": "8,8",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.12617974446400662
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 3,
+          "Calendário[Mês abreviado]": "mar",
+          "[Valor]": "10,3",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.2928653755774146
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 4,
+          "Calendário[Mês abreviado]": "abr",
+          "[Valor]": "10,0",
+          "[Fundo]": "#921921",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.24048408239912408
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 5,
+          "Calendário[Mês abreviado]": "mai",
+          "[Valor]": "12,1",
+          "[Fundo]": "#B5121B",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": 0.4431734133182415
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 6,
+          "Calendário[Mês abreviado]": "jun",
+          "[Valor]": "1,2",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.8559461287965117
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 7,
+          "Calendário[Mês abreviado]": "jul",
+          "[Valor]": "0,2",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.9716019487104129
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 8,
+          "Calendário[Mês abreviado]": "ago",
+          "[Valor]": "0,2",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.9725422189585071
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 9,
+          "Calendário[Mês abreviado]": "set",
+          "[Valor]": "0,3",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.9609587453458169
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 10,
+          "Calendário[Mês abreviado]": "out",
+          "[Valor]": "7,7",
+          "[Fundo]": "#6F1F27",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": -0.14169835527908833
+        },
+        {
+          "Calendário[Ano]": 2026,
+          "Calendário[Nº do mês]": 11,
+          "Calendário[Mês abreviado]": "nov",
+          "[Valor]": "0,7",
+          "[Fundo]": "#2A2D33",
+          "[Fonte]": "#ECEEF0",
+          "[Variação]": null
+        }
+      ],
+      "ms": 592,
+      "erro": null
+    },
+    {
+      "nome": "opcoesDePartido",
+      "filtros": {},
+      "dax": "EVALUATE VALUES(Partido[Partido])\nORDER BY Partido[Partido]",
+      "colunas": [
+        "Partido[Partido]"
+      ],
+      "linhas": [
+        {
+          "Partido[Partido]": null
+        },
+        {
+          "Partido[Partido]": "AVANTE"
+        },
+        {
+          "Partido[Partido]": "CIDADANIA"
+        },
+        {
+          "Partido[Partido]": "DC"
+        },
+        {
+          "Partido[Partido]": "DEM"
+        },
+        {
+          "Partido[Partido]": "MDB"
+        },
+        {
+          "Partido[Partido]": "MISSÃO"
+        },
+        {
+          "Partido[Partido]": "Não informado"
+        },
+        {
+          "Partido[Partido]": "Não se aplica"
+        },
+        {
+          "Partido[Partido]": "NOVO"
+        },
+        {
+          "Partido[Partido]": "PATRI"
+        },
+        {
+          "Partido[Partido]": "PATRIOTA"
+        },
+        {
+          "Partido[Partido]": "PCdoB"
+        },
+        {
+          "Partido[Partido]": "PDT"
+        },
+        {
+          "Partido[Partido]": "PHS"
+        },
+        {
+          "Partido[Partido]": "PL"
+        },
+        {
+          "Partido[Partido]": "PMN"
+        },
+        {
+          "Partido[Partido]": "PODE"
+        },
+        {
+          "Partido[Partido]": "PP"
+        },
+        {
+          "Partido[Partido]": "PPL"
+        },
+        {
+          "Partido[Partido]": "PPS"
+        },
+        {
+          "Partido[Partido]": "PR"
+        },
+        {
+          "Partido[Partido]": "PRB"
+        },
+        {
+          "Partido[Partido]": "PRD"
+        },
+        {
+          "Partido[Partido]": "PROS"
+        },
+        {
+          "Partido[Partido]": "PRP"
+        },
+        {
+          "Partido[Partido]": "PSB"
+        },
+        {
+          "Partido[Partido]": "PSC"
+        },
+        {
+          "Partido[Partido]": "PSD"
+        },
+        {
+          "Partido[Partido]": "PSDB"
+        },
+        {
+          "Partido[Partido]": "PSL"
+        },
+        {
+          "Partido[Partido]": "PSOL"
+        },
+        {
+          "Partido[Partido]": "PT"
+        },
+        {
+          "Partido[Partido]": "PTB"
+        },
+        {
+          "Partido[Partido]": "PTC"
+        },
+        {
+          "Partido[Partido]": "PV"
+        },
+        {
+          "Partido[Partido]": "REDE"
+        },
+        {
+          "Partido[Partido]": "REPUBLICANOS"
+        },
+        {
+          "Partido[Partido]": "S.PART."
+        },
+        {
+          "Partido[Partido]": "SOLIDARIEDADE"
+        },
+        {
+          "Partido[Partido]": "UNIÃO"
+        }
+      ],
+      "ms": 831,
+      "erro": null
+    },
+    {
+      "nome": "opcoesDeTipoDeDespesa",
+      "filtros": {},
+      "dax": "EVALUATE VALUES('Tipo de despesa'[Tipo despesa])\nORDER BY 'Tipo de despesa'[Tipo despesa]",
+      "colunas": [
+        "Tipo de despesa[Tipo despesa]"
+      ],
+      "linhas": [
+        {
+          "Tipo de despesa[Tipo despesa]": null
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "AQUISIÇÃO DE TOKENS E CERTIFICADOS DIGITAIS"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "ASSINATURA DE PUBLICAÇÕES"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "COMBUSTÍVEIS E LUBRIFICANTES."
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "COMPLEMENTAÇÃO DO AUXÍLIO-MORADIA"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "CONSULTORIAS, PESQUISAS E TRABALHOS TÉCNICOS."
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR."
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "FORNECIMENTO DE ALIMENTAÇÃO DO PARLAMENTAR"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "HOSPEDAGEM ,EXCETO DO PARLAMENTAR NO DISTRITO FEDERAL."
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "LOCAÇÃO OU FRETAMENTO DE AERONAVES"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "LOCAÇÃO OU FRETAMENTO DE EMBARCAÇÕES"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "Não informado"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "Não se aplica"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "PARTICIPAÇÃO EM CURSO, PALESTRA OU EVENTO SIMILAR"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "PASSAGEM AÉREA - MISSÃO OFICIAL"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "PASSAGEM AÉREA - REEMBOLSO"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "PASSAGEM AÉREA - RPA"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "PASSAGEM AÉREA - SIGEPA"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "PASSAGENS TERRESTRES, MARÍTIMAS OU FLUVIAIS"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "SERVIÇO DE SEGURANÇA PRESTADO POR EMPRESA ESPECIALIZADA."
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "SERVIÇO DE TÁXI, PEDÁGIO E ESTACIONAMENTO"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "SERVIÇOS POSTAIS"
+        },
+        {
+          "Tipo de despesa[Tipo despesa]": "TELEFONIA"
+        }
+      ],
+      "ms": 576,
+      "erro": null
+    },
+    {
+      "nome": "opcoesDeUf",
+      "filtros": {},
+      "dax": "EVALUATE VALUES(UF[Nome UF])\nORDER BY UF[Nome UF]",
+      "colunas": [
+        "UF[Nome UF]"
+      ],
+      "linhas": [
+        {
+          "UF[Nome UF]": null
+        },
+        {
+          "UF[Nome UF]": "Acre"
+        },
+        {
+          "UF[Nome UF]": "Alagoas"
+        },
+        {
+          "UF[Nome UF]": "Amapá"
+        },
+        {
+          "UF[Nome UF]": "Amazonas"
+        },
+        {
+          "UF[Nome UF]": "Bahia"
+        },
+        {
+          "UF[Nome UF]": "Ceará"
+        },
+        {
+          "UF[Nome UF]": "Distrito Federal"
+        },
+        {
+          "UF[Nome UF]": "Espírito Santo"
+        },
+        {
+          "UF[Nome UF]": "Goiás"
+        },
+        {
+          "UF[Nome UF]": "Maranhão"
+        },
+        {
+          "UF[Nome UF]": "Mato Grosso"
+        },
+        {
+          "UF[Nome UF]": "Mato Grosso do Sul"
+        },
+        {
+          "UF[Nome UF]": "Minas Gerais"
+        },
+        {
+          "UF[Nome UF]": "Não informado"
+        },
+        {
+          "UF[Nome UF]": "Não se aplica"
+        },
+        {
+          "UF[Nome UF]": "Pará"
+        },
+        {
+          "UF[Nome UF]": "Paraíba"
+        },
+        {
+          "UF[Nome UF]": "Paraná"
+        },
+        {
+          "UF[Nome UF]": "Pernambuco"
+        },
+        {
+          "UF[Nome UF]": "Piauí"
+        },
+        {
+          "UF[Nome UF]": "Rio de Janeiro"
+        },
+        {
+          "UF[Nome UF]": "Rio Grande do Norte"
+        },
+        {
+          "UF[Nome UF]": "Rio Grande do Sul"
+        },
+        {
+          "UF[Nome UF]": "Rondônia"
+        },
+        {
+          "UF[Nome UF]": "Roraima"
+        },
+        {
+          "UF[Nome UF]": "Santa Catarina"
+        },
+        {
+          "UF[Nome UF]": "São Paulo"
+        },
+        {
+          "UF[Nome UF]": "Sergipe"
+        },
+        {
+          "UF[Nome UF]": "Tocantins"
+        }
+      ],
+      "ms": 567,
+      "erro": null
+    }
+  ]
+}

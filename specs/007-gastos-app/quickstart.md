@@ -195,3 +195,92 @@ visuais, leitura com o Narrador.
     consulta, o DAX, as colunas, as linhas e o tempo.
   - **Primeira execução (`comum`):** `dataDosDados` devolveu "Dados de 02/12/2026" em cerca de
     1,1 s (`evidencias/paridade-comum.json`).
+
+### 2026-12-08: paridade pelos dados, plataforma e capacidade (T015, T020 e T024 em parte; T026; T029)
+
+- **Paridade (§3), lado dos dados**: `conferir_paridade.ps1` nas três páginas, sem filtro e com Função
+  "Saúde", tipo "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR." e partido "PL", contra os PDFs do relatório
+  exportados no mesmo dia (dados de 02/12/2026). Zero divergências. No Calendário, os 95 valores do
+  mapa de calor foram comparados por script em cada recorte, e `[Fatos do calendário]` some com filtro
+  de tipo. O cartão de qualidade ("49 de 49") bate com a `ctl_quality_checks` da execução `70a2e34d…`:
+  62 `passed`, 49 sem as verificações informativas. A única diferença, o cartão "por R$ 1 de cota" com
+  filtro de Função, vem do `reportLevelFilters` da exportação. Detalhe em `evidencias/paridade.md`.
+  **Falta a conferência visual no app publicado**, feita pelo engenheiro no navegador, para fechar T015,
+  T020 e T024.
+- **Plataforma (T026)**: Learn relido. Desde 2026-12-02, o "Fabric app" (tipo `AppBackend`) e as User Data
+  Functions aparecem na integração Git e nos deployment pipelines; a CLI segue sem service principal.
+  Vereditos em `evidencias/plataforma.md`: relatório melhor em 6, 10 e 12; empate em 7 e 11.
+- **Capacidade (T029)**: Capacity Metrics não instalado no tenant; ausência registrada, com o que dá para
+  afirmar pela arquitetura, em `evidencias/capacidade.md`.
+- **AppBackend no Git**: entrou por `d033b1f` e foi mantido por decisão do engenheiro; revisão na R4.
+
+### 2026-12-09: conferência no navegador, capturas e correção da dica (T015, T020, T024; T017, T021 e T025 em parte; T030 em parte)
+
+- **Paridade (§3), lado do app**: o engenheiro abriu o app publicado no ws-dev (dados de 02/12/2026) e
+  conferiu as três páginas contra `evidencias/paridade.md`, sem filtro e com Função "Saúde" e tipo
+  "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.". Zero divergências: Emendas ▲ 158% / R$ 71 / 66% e barras
+  de R$ 6,0 a R$ 31,5 Bi; com Saúde ▲ 100%, enquanto os cartões com `REMOVEFILTERS('Função')` ficam em
+  R$ 71 e 66%; Calendário "47%", ▲ 107%, R$ 49 mi → R$ 102 mi; com divulgação, "118%" e a frase da
+  eleição some; Confiança 85,1% Múltiplo, 51,7% Encontrado, "49 de 49" 02/12/2026 12:35, sanção 1,2%.
+  Com isso, T015, T020 e T024 estão fechadas.
+- **Capturas (§7)**: em vez do Playwright, o engenheiro capturou no navegador, porque o app exige login
+  do Entra. Arquivos `evidencias/app-emendas.png`, `app-calendario.png` e `app-confianca.png`, mais
+  `app-emendas-saude.png`, `app-calendario-divulgacao.png` e `app-dica.png` para a T030. Ficam
+  faltando as horas por página em `evidencias/esforco.md` para fechar T017, T021 e T025.
+- **Defeito encontrado e corrigido**: a dica do gráfico de Emendas mostrava "Bancada 0 · Individual
+  3.2187… · Relator 9.5065…", ou seja, o início de cada segmento na pilha, sem formato. A causa era a
+  dica em cruz que o `VegaVisual` injeta sozinho e que lê o campo `y` de cada série. Ela foi desligada
+  com a capacidade `disableLineChartCrosshairTooltip` nos três gráficos (`emendas-grafico.ts`,
+  `calendario-grafico.ts`, `confianca-grafico.ts`), e passa a valer a dica da spec, com valor pago e
+  variação formatados. Tipos e vitest das páginas passaram (11 testes). App republicado com
+  `npx rayfin up`, e a URL estática voltou a ser `raven-heron-c150dd8978`. A nova `app-dica.png` mostra
+  "2021 · Relator · R$ 6,4 Bi · ▼ 23%".
+- **Experiência (T030)**: rascunho em `evidencias/experiencia.md`. Fidelidade visual deu empate e
+  interatividade deu relatório melhor, por margem pequena. Os três itens de uso foram conferidos no
+  navegador: o destaque cruzado não tem efeito visível nos cartões, o relatório mostra só "Mostrar como
+  tabela" (exportação de dados desligada) e o app mostra "Copiar visual" e "Ver como tabela". T030 fechada.
+- **Acesso (§4, T016)**: o engenheiro abriu o app numa janela anônima, e ele pediu o login do Entra antes
+  de mostrar qualquer conteúdo (assets `protected`). O caso do usuário sem permissão no modelo não foi
+  testado no navegador, porque o tenant não tem usuário de teste. A detecção (HTTP 401/403, códigos
+  `Unauthorized`/`Forbidden` e dica de permissão do conector) e a mensagem de acesso negado sem números
+  estão cobertas por `src/consultas/cliente.spec.ts`. T016 fechada com essa ressalva.
+- **Desempenho (§5, T027)**: 5 rodadas por lado, cronometradas à mão. O app guarda o login só na memória
+  da página, então aba nova ou F5 pedem login. Por isso a medição foi a primeira visita de cada página
+  numa sessão nova, navegando por dentro: no app, entrada por `#maquete`; no relatório, Capa → "Visão
+  geral". Medianas do app × relatório: Emendas 1,13 × 1,51 s, Calendário 1,25 × 1,48 s, Confiança
+  1,32 × 1,57 s. SC-002 atendido nos dois. O veredito é empate com vantagem leve do app, porque a
+  diferença fica perto do erro do cronômetro. Detalhe em `evidencias/desempenho.md`.
+- **Acessibilidade (§6, T028)**: o engenheiro testou teclado e Narrador nos dois lados, e todos passaram.
+  Contraste e texto alternativo foram conferidos pelas definições. Um defeito no app: o link "Limpar" do
+  `DropdownSlicer` e as mensagens de erro saíam em Ember `#F02A32` sobre o grafite, com 4,3:1 em texto
+  pequeno. A correção foi o token `--color-alert-foreground` / `--color-brand-foreground` `#F3474F`
+  (4,9:1), coberto por `danpnhr.spec.ts`. O app foi republicado e o engenheiro conferiu o "Limpar". As
+  barras vermelhas contra o cartão ficaram com 2,6:1, como observação nos dois lados, porque toda barra
+  tem o valor em texto. Veredito: empate. Detalhe em `evidencias/acessibilidade.md`.
+- **Esforço (T017, T021, T025)**: as horas por página não foram anotadas, e o engenheiro decidiu não
+  estimá-las. O critério 5 ficou medido por linhas e arquivos e pelo que pesou em cada lado. No app, a
+  página tem de 262 a 440 linhas, mais 885 compartilhadas. No relatório, de 31 a 34 arquivos PBIR
+  gerados, mais o gerador de 1.185 linhas para as 8 páginas. Detalhe em `evidencias/esforco.md`.
+
+### 2026-12-09: comparação, ADR-007, README e verificações finais (T031–T035)
+
+- **Comparação (T031)**: `comparacao.md` com os 12 critérios, cada um com o que foi medido, evidência
+  dos dois lados, veredito e observação. Relatório melhor em 4 (3 interatividade, 6 CI/CD, 10
+  governança, 12 manutenção), app melhor em nenhum, 7 empates, e o critério 9 sem veredito porque o
+  Capacity Metrics não está instalado. O critério 5 ficou como empate: o tamanho escrito por página é da
+  mesma ordem, e o peso da manutenção conta só no 12. Recomendação: relatório como padrão; Fabric App
+  quando a experiência sai do que os visuais do Power BI fazem (a maquete da 008), e só em prd depois de
+  deploy por service principal, medição de capacidade e rótulos e auditoria confirmados.
+- **ADR-007 (T032)**: `docs/adr-007-fabric-app-x-relatorio.md`, com a exceção ao Princípio III restrita
+  ao ws-dev, o `AppBackend` no Git sem deploy e a recomendação da comparação.
+- **README (T033)**: seção "Consumo: relatório em prd, Fabric App em dev", links das specs 007 e 008 e as
+  pastas `apps/` e `tools/` na estrutura.
+- **Verificações (T035)**: `pytest tests/unit` com 211 testes passando; `validate_names.py workspace/`
+  com 27 itens e 0 violações; no app, `tsc -b` sem erro, `npm run build` em 8,5 s (bundle principal de
+  2,57 MB, 800 kB com gzip) e vitest com 229 testes passando e 1 ignorado. O `git status` não mostra
+  `.env`, `node_modules`, `dist` nem caches: `rayfin/.env*`, `rayfin/.deployments.json`, `node_modules` e
+  `dist` estão no `.gitignore` do app. O `rayfin/.lockfile.json` versionado tem só versões e hashes da CLI.
+- **Critérios de sucesso**: SC-001 (zero divergências), SC-002 (medianas de 1,1 a 1,6 s), SC-003 (11
+  critérios com veredito e recomendação) e SC-006 (capturas do app e PDFs do relatório em `evidencias/`)
+  atendidos. SC-005 tem a validação de segredos no PR. SC-004 depende do PR para `dev` até 2026-12-14
+  (T036).

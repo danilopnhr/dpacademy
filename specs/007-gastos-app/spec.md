@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Implemented (2026-12-09)
 
 **Input**: User description: "Planejar a criação de um Fabric App para comparar com o relatório que
 fizemos no Power BI." Decisões de 2026-12-02: três páginas do núcleo do relatório (Emendas,
