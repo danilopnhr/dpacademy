@@ -120,6 +120,15 @@ engano, o ID do tenant fica no histórico público, e nenhuma validação barra 
 `validate_names.py` aceita o nome, porque a regra do `AppBackend` existe. Nesse caso, remover a
 pasta `workspace/app-gastos-parlamentares.AppBackend/` com um commit em seguida.
 
+**Revisão de 2026-12-08: o `AppBackend` fica no Git.** O commit `d033b1f` da integração Git do ws-dev,
+que organizou o `workspace/` em pastas, levou junto `workspace/04-consumo/app-gastos-parlamentares.AppBackend/`
+para `dev`, e de lá foi para `main` no release #23. O engenheiro decidiu manter o item. O ID do tenant já
+estava no histórico público, e ele não é segredo. O item continua sem deploy: o `ci/deploy.py` não publica
+o tipo `AppBackend`, e o app segue publicado só no ws-dev, pela CLI. Os motivos 1 e 3 acima continuam
+valendo: o zip é artefato de build e não tem uso em prd. Na mesma data, a documentação passou a listar o
+"Fabric app" na integração Git e nos deployment pipelines, e a página `source-control` documenta as APIs
+de definição do tipo `AppBackend`. A CLI continua sem service principal (`evidencias/plataforma.md`).
+
 ## R5. Nomenclatura do item
 
 **Decision**: regra `app-<case>-<assunto>`, item `app-gastos-parlamentares`, registrada em

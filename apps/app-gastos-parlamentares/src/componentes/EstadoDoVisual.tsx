@@ -16,7 +16,7 @@ export function EstadoDoVisual({ resultado }: { resultado: Exclude<EstadoDaConsu
         );
     }
     return (
-        <p role="alert" className="text-300 text-destructive" title={"detalhe" in resultado ? resultado.detalhe : undefined}>
+        <p role="alert" className="text-300 text-alert-foreground" title={"detalhe" in resultado ? resultado.detalhe : undefined}>
             {resultado.mensagem}
         </p>
     );

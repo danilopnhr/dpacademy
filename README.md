@@ -29,8 +29,28 @@ Bronze e Silver são organizadas por fonte e compartilhadas entre os cases. Cada
 Gold, o seu modelo semântico e os seus relatórios. Especificações: ingestão em
 [specs/003-gastos-bronze-ingestion](specs/003-gastos-bronze-ingestion/spec.md), Silver em
 [specs/004-gastos-silver](specs/004-gastos-silver/spec.md), Gold e modelo semântico em
-[specs/005-gastos-gold](specs/005-gastos-gold/spec.md) e relatório em
-[specs/006-gastos-relatorio](specs/006-gastos-relatorio/spec.md).
+[specs/005-gastos-gold](specs/005-gastos-gold/spec.md), relatório em
+[specs/006-gastos-relatorio](specs/006-gastos-relatorio/spec.md), Fabric App em
+[specs/007-gastos-app](specs/007-gastos-app/spec.md) e maquete 3D em
+[specs/008-gastos-maquete](specs/008-gastos-maquete/spec.md).
+
+## Consumo: relatório em prd, Fabric App em dev
+
+| | Relatório `rpt-gastos-parlamentares` | Fabric App `app-gastos-parlamentares` |
+|---|---|---|
+| Onde | `ws-dev-dpacademy` e `ws-prd-dpacademy` | Só `ws-dev-dpacademy` |
+| Como publica | Git integration em dev; `deploy-prd` a cada merge em `main` | À mão, com `npx rayfin up` e login interativo (exceção ao Princípio III) |
+| Código | PBIR em `workspace/04-consumo/`, gerado por [`tools/relatorio/`](tools/relatorio/README.md) | React e TypeScript em [`apps/app-gastos-parlamentares/`](apps/app-gastos-parlamentares/) |
+| Páginas | Capa, visão geral, por partido e por deputado | Emendas, Calendário e Confiança no dado (as mesmas do relatório) e Brasil em maquete |
+| Dados | Medidas do `sm-gastos` | Consultas DAX às mesmas medidas, com a permissão de quem abre o app |
+
+O app existe para comparar as duas formas de consumo sobre o mesmo modelo. Nas três páginas
+equivalentes, ele empatou nos números (zero divergências), na aparência, no desempenho e na
+acessibilidade. O relatório ganhou em interatividade, CI/CD, governança e manutenção, e por isso
+continua sendo o consumo em produção. O app fica para experiências que os visuais do Power BI não
+fazem, como a maquete 3D. Detalhes em
+[specs/007-gastos-app/comparacao.md](specs/007-gastos-app/comparacao.md) e
+[ADR-007](docs/adr-007-fabric-app-x-relatorio.md).
 
 ## Ambientes e branches
 
@@ -65,6 +85,8 @@ python -m pytest tests/unit -q
 ```
 dpacademy/
 ├── workspace/        # itens do Fabric, gravados pela Git integration (não editar à mão)
+├── apps/             # código-fonte do Fabric App (publicado só no ws-dev)
+├── tools/            # gerador do relatório e scripts de publicação e conferência no ws-dev
 ├── .github/          # workflows pr-validation e deploy-prd, template de PR
 ├── ci/               # validador de nomes, deploy e configuração por ambiente
 ├── tests/            # testes unitários (pytest)

@@ -63,9 +63,9 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 
 - [X] T013 [US1] Consultas `emendasPorAnoGrupo` (`'Calendário'[Ano]`, `'Tipo de emenda'[Grupo emenda]`, `[Emendas pago]`, `[Emendas pago, variação vs ano anterior]`, filtro `'Função'[Função]`), `emendasApoio` (cinco medidas de apoio; apoio 2 e 3 sem o filtro de Função) e `notaAnoParcial` em `apps/app-gastos-parlamentares/src/consultas/emendas.ts`
 - [X] T014 [US1] Página `apps/app-gastos-parlamentares/src/paginas/Emendas.tsx`: título "O dinheiro das emendas mudou de rótulo" e subtítulo iguais aos do relatório, colunas empilhadas por grupo (Individual, Bancada, Comissão, Relator) com dica da variação, anotação em dezembro de 2022, último ano marcado como parcial (`[Nota do ano parcial]`), três cartões de apoio, filtro de Função na área de filtros, texto alternativo nos visuais
-- [ ] T015 [US1] Publicar com `npx rayfin up --item-name app-gastos-parlamentares` e validar a paridade (quickstart §3, Emendas) sem filtro e com um valor de Função; registrar divergências (esperado zero) em `specs/007-gastos-app/quickstart.md`
-- [ ] T016 [US1] Validar o acesso (quickstart §4): sem login pede o Entra; sem permissão no modelo mostra acesso negado; registrar em `specs/007-gastos-app/quickstart.md`
-- [ ] T017 [P] [US1] Evidências da página: `tools/relatorio/exportar_pdf.ps1 -Pagina emendas` → `specs/007-gastos-app/evidencias/relatorio-emendas.pdf`; captura do app pelo Playwright → `specs/007-gastos-app/evidencias/app-emendas.png`; horas gastas na página em `specs/007-gastos-app/evidencias/esforco.md`
+- [X] T015 [US1] Publicar com `npx rayfin up --item-name app-gastos-parlamentares` e validar a paridade (quickstart §3, Emendas) sem filtro e com um valor de Função; registrar divergências (esperado zero) em `specs/007-gastos-app/quickstart.md`
+- [X] T016 [US1] Validar o acesso (quickstart §4): sem login pede o Entra; sem permissão no modelo mostra acesso negado; registrar em `specs/007-gastos-app/quickstart.md`
+- [X] T017 [P] [US1] Evidências da página: `tools/relatorio/exportar_pdf.ps1 -Pagina emendas` → `specs/007-gastos-app/evidencias/relatorio-emendas.pdf`; captura do app pelo Playwright → `specs/007-gastos-app/evidencias/app-emendas.png`; horas gastas na página em `specs/007-gastos-app/evidencias/esforco.md`
 
 **Checkpoint**: MVP — primeira comparação lado a lado possível.
 
@@ -79,8 +79,8 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 
 - [X] T018 [US3] Consultas `mapaDeCalor` (`'Calendário'[Ano]`, `'Calendário'[Mês abreviado]` ordenado pelo número do mês, `[Valor da célula do mapa de calor]`, `[Cor de fundo do mapa de calor]`, `[Cor da fonte do mapa de calor]`, `[Variação vs mesmo mês do ano anterior]`), `divulgacao2021x2022` e `calendarioTextos` em `apps/app-gastos-parlamentares/src/consultas/calendario.ts`, com filtros `'Tipo de despesa'[Tipo despesa]`, `Partido[Partido]` e `UF[Nome UF]` (a divulgação ignora o tipo)
 - [X] T019 [US3] Página `apps/app-gastos-parlamentares/src/paginas/Calendario.tsx`: título "O gasto tem calendário", subtítulo `[Subtítulo do calendário]` e `[Fatos do calendário]`, matriz ano × mês com fundo e fonte das medidas de cor e dica da variação, colunas de divulgação 2021 × 2022 com o período eleitoral destacado, cartão do crescimento da divulgação, três filtros
-- [ ] T020 [US3] Publicar e validar a paridade (quickstart §3, Calendário) sem filtro, com tipo "divulgação" e com um partido; conferir que `[Fatos do calendário]` some com filtro de tipo; registrar em `specs/007-gastos-app/quickstart.md`
-- [ ] T021 [P] [US3] Evidências: `relatorio-calendario.pdf`, `app-calendario.png` e horas em `specs/007-gastos-app/evidencias/`
+- [X] T020 [US3] Publicar e validar a paridade (quickstart §3, Calendário) sem filtro, com tipo "divulgação" e com um partido; conferir que `[Fatos do calendário]` some com filtro de tipo; registrar em `specs/007-gastos-app/quickstart.md`
+- [X] T021 [P] [US3] Evidências: `relatorio-calendario.pdf`, `app-calendario.png` e horas em `specs/007-gastos-app/evidencias/`
 
 **Checkpoint**: Emendas e Calendário completos.
 
@@ -94,8 +94,8 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 
 - [X] T022 [US4] Consultas `pagoPorLocalidade`, `gastoPorSituacao` e `confiancaCartoes` em `apps/app-gastos-parlamentares/src/consultas/confianca.ts` (contrato do app, "Confiança no dado")
 - [X] T023 [US4] Página `apps/app-gastos-parlamentares/src/paginas/Confianca.tsx`: título `[Título da confiança]`, barras por nível de localidade e por situação do fornecedor, cartão de qualidade com a cor de `[Cor da qualidade]` e `[Data da última verificação]`, cartão de sanções com a ressalva de data, texto da fila de fornecedores
-- [ ] T024 [US4] Publicar e validar a paridade (quickstart §3, Confiança) e o cartão de qualidade contra `ctl_quality_checks` da última Gold de dev; registrar em `specs/007-gastos-app/quickstart.md`
-- [ ] T025 [P] [US4] Evidências: `relatorio-confianca.pdf`, `app-confianca.png` e horas em `specs/007-gastos-app/evidencias/`
+- [X] T024 [US4] Publicar e validar a paridade (quickstart §3, Confiança) e o cartão de qualidade contra `ctl_quality_checks` da última Gold de dev; registrar em `specs/007-gastos-app/quickstart.md`
+- [X] T025 [P] [US4] Evidências: `relatorio-confianca.pdf`, `app-confianca.png` e horas em `specs/007-gastos-app/evidencias/`
 
 **Checkpoint**: as três páginas do app com paridade de 100% (SC-001).
 
@@ -107,12 +107,12 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 
 **Independent Test**: cada critério de `specs/007-gastos-app/comparacao.md` aponta para uma evidência em `evidencias/`, uma medição ou um link datado.
 
-- [ ] T026 [P] [US2] Critérios que não dependem das páginas (6 versionamento e CI/CD, 7 publicação e compartilhamento, 10 governança e segurança, 11 custo e licenciamento, 12 manutenção) em `specs/007-gastos-app/evidencias/plataforma.md`, com links da documentação e data da verificação; pode começar depois da US1
-- [ ] T027 [P] [US2] Desempenho (quickstart §5): cinco aberturas de cada página no app e no relatório, mediana por página, em `specs/007-gastos-app/evidencias/desempenho.md` (SC-002)
-- [ ] T028 [P] [US2] Acessibilidade (quickstart §6) nos dois lados: teclado, contraste, texto alternativo e Narrador, em `specs/007-gastos-app/evidencias/acessibilidade.md`
-- [ ] T029 [P] [US2] Consumo de capacidade: CU do app (consultas e itens filhos) e do relatório no Capacity Metrics, se instalado; senão registrar a ausência, em `specs/007-gastos-app/evidencias/capacidade.md`
-- [ ] T030 [US2] Interatividade e fidelidade visual (critérios 2 e 3) a partir das capturas e do uso: filtros, dicas, destaque cruzado, detalhamento, exportação pelo leitor, fontes e cores, em `specs/007-gastos-app/evidencias/experiencia.md`
-- [ ] T031 [US2] Escrever `specs/007-gastos-app/comparacao.md`: os 12 critérios com evidência do relatório, evidência do app, veredito e observação; fidelidade dos números (critério 1) a partir de T015, T020 e T024; esforço (critério 5) de `evidencias/esforco.md` com linhas de código do app e arquivos de definição do relatório; tabela-resumo e recomendação de quando usar cada um
+- [X] T026 [P] [US2] Critérios que não dependem das páginas (6 versionamento e CI/CD, 7 publicação e compartilhamento, 10 governança e segurança, 11 custo e licenciamento, 12 manutenção) em `specs/007-gastos-app/evidencias/plataforma.md`, com links da documentação e data da verificação; pode começar depois da US1 — **concluída em 2026-12-08: `evidencias/plataforma.md`**
+- [X] T027 [P] [US2] Desempenho (quickstart §5): cinco aberturas de cada página no app e no relatório, mediana por página, em `specs/007-gastos-app/evidencias/desempenho.md` (SC-002)
+- [X] T028 [P] [US2] Acessibilidade (quickstart §6) nos dois lados: teclado, contraste, texto alternativo e Narrador, em `specs/007-gastos-app/evidencias/acessibilidade.md`
+- [X] T029 [P] [US2] Consumo de capacidade: CU do app (consultas e itens filhos) e do relatório no Capacity Metrics, se instalado; senão registrar a ausência, em `specs/007-gastos-app/evidencias/capacidade.md` — **concluída em 2026-12-08: Capacity Metrics não instalado; ausência e estimativa em `evidencias/capacidade.md`**
+- [X] T030 [US2] Interatividade e fidelidade visual (critérios 2 e 3) a partir das capturas e do uso: filtros, dicas, destaque cruzado, detalhamento, exportação pelo leitor, fontes e cores, em `specs/007-gastos-app/evidencias/experiencia.md`
+- [X] T031 [US2] Escrever `specs/007-gastos-app/comparacao.md`: os 12 critérios com evidência do relatório, evidência do app, veredito e observação; fidelidade dos números (critério 1) a partir de T015, T020 e T024; esforço (critério 5) de `evidencias/esforco.md` com linhas de código do app e arquivos de definição do relatório; tabela-resumo e recomendação de quando usar cada um
 
 **Checkpoint**: comparação completa (SC-003, SC-006).
 
@@ -120,10 +120,10 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 
 ## Phase 7: Polish & entrega
 
-- [ ] T032 [P] `docs/adr-007-fabric-app-x-relatorio.md`: contexto, exceção ao Princípio III restrita ao ws-dev, decisão e recomendação da comparação (ou o bloqueio, se T003 parou)
-- [ ] T033 [P] `README.md`: seção de consumo com o app em dev e o link para a comparação
-- [ ] T034 Completar o Registro em `specs/007-gastos-app/quickstart.md` e o status da `specs/007-gastos-app/spec.md`
-- [ ] T035 Rodar `.venv/Scripts/python -m pytest -q tests/unit`, `python ci/validate_names.py workspace/` e o build do app; conferir que `git status` não mostra `.env`, `node_modules` nem caches
+- [X] T032 [P] `docs/adr-007-fabric-app-x-relatorio.md`: contexto, exceção ao Princípio III restrita ao ws-dev, decisão e recomendação da comparação (ou o bloqueio, se T003 parou)
+- [X] T033 [P] `README.md`: seção de consumo com o app em dev e o link para a comparação
+- [X] T034 Completar o Registro em `specs/007-gastos-app/quickstart.md` e o status da `specs/007-gastos-app/spec.md`
+- [X] T035 Rodar `.venv/Scripts/python -m pytest -q tests/unit`, `python ci/validate_names.py workspace/` e o build do app; conferir que `git status` não mostra `.env`, `node_modules` nem caches
 - [ ] T036 PR `007-gastos-app` → `dev` (sem atribuição a ferramentas no título, na descrição ou nos commits); release `dev` → `main` só com código e docs, sem publicar nada em prd; depois, sincronizar `main` → `dev` com `-s ours`
 
 ---

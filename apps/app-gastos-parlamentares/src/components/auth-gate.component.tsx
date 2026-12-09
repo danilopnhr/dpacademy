@@ -54,7 +54,7 @@ export function AuthGate({ children }: AuthGateProps) {
                     {signInError && (
                         <p
                             role="alert"
-                            className="mt-4 text-300 leading-300 text-destructive"
+                            className="mt-4 text-300 leading-300 text-alert-foreground"
                         >
                             We couldn't sign you in: {signInError.message} Please try again and allow pop-ups for this site.
                         </p>

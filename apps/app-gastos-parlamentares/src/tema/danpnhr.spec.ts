@@ -42,6 +42,9 @@ describe("tema DANPNHR", () => {
         expect(token("color-border")).toBe(cores.linha);
         expect(token("color-brand")).toBe(cores.vermelho);
         expect(token("color-destructive")).toBe(cores.ember);
+        // texto pequeno em vermelho precisa de 4,5:1 no grafite (acessibilidade, T028)
+        expect(token("color-brand-foreground")).toBe(cores.alerta);
+        expect(token("color-alert-foreground")).toBe(cores.alerta);
         expect(token("color-danpnhr-obsidian")).toBe(cores.obsidian);
         expect(token("color-danpnhr-prata")).toBe(cores.prata);
         expect(token("color-danpnhr-gelo")).toBe(cores.gelo);
