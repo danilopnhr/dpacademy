@@ -213,3 +213,28 @@ visuais, leitura com o Narrador.
 - **Capacidade (T029)**: Capacity Metrics não instalado no tenant; ausência registrada, com o que dá para
   afirmar pela arquitetura, em `evidencias/capacidade.md`.
 - **AppBackend no Git**: entrou por `d033b1f` e foi mantido por decisão do engenheiro; revisão na R4.
+
+### 2026-12-09: conferência no navegador, capturas e correção da dica (T015, T020, T024; T017, T021 e T025 em parte; T030 em parte)
+
+- **Paridade (§3), lado do app**: o engenheiro abriu o app publicado no ws-dev (dados de 02/12/2026) e
+  conferiu as três páginas contra `evidencias/paridade.md`, sem filtro e com Função "Saúde" e tipo
+  "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.". Zero divergências: Emendas ▲ 158% / R$ 71 / 66% e barras
+  de R$ 6,0 a R$ 31,5 Bi; com Saúde ▲ 100%, enquanto os cartões com `REMOVEFILTERS('Função')` ficam em
+  R$ 71 e 66%; Calendário "47%", ▲ 107%, R$ 49 mi → R$ 102 mi; com divulgação, "118%" e a frase da
+  eleição some; Confiança 85,1% Múltiplo, 51,7% Encontrado, "49 de 49" 02/12/2026 12:35, sanção 1,2%.
+  Com isso, T015, T020 e T024 estão fechadas.
+- **Capturas (§7)**: em vez do Playwright, o engenheiro capturou no navegador, porque o app exige login
+  do Entra. Arquivos `evidencias/app-emendas.png`, `app-calendario.png` e `app-confianca.png`, mais
+  `app-emendas-saude.png`, `app-calendario-divulgacao.png` e `app-dica.png` para a T030. Ficam
+  faltando as horas por página em `evidencias/esforco.md` para fechar T017, T021 e T025.
+- **Defeito encontrado e corrigido**: a dica do gráfico de Emendas mostrava "Bancada 0 · Individual
+  3.2187… · Relator 9.5065…", ou seja, o início de cada segmento na pilha, sem formato. A causa era a
+  dica em cruz que o `VegaVisual` injeta sozinho e que lê o campo `y` de cada série. Ela foi desligada
+  com a capacidade `disableLineChartCrosshairTooltip` nos três gráficos (`emendas-grafico.ts`,
+  `calendario-grafico.ts`, `confianca-grafico.ts`), e passa a valer a dica da spec, com valor pago e
+  variação formatados. Tipos e vitest das páginas passaram (11 testes). App republicado com
+  `npx rayfin up`, e a URL estática voltou a ser `raven-heron-c150dd8978`. A nova `app-dica.png` mostra
+  "2021 · Relator · R$ 6,4 Bi · ▼ 23%".
+- **Experiência (T030)**: rascunho em `evidencias/experiencia.md`. Fidelidade visual deu empate e
+  interatividade deu relatório melhor. Ainda faltam três itens a confirmar no navegador: o destaque
+  cruzado e a exportação de dados no relatório, e "Ver como tabela" no app.
