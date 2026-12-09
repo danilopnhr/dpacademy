@@ -334,7 +334,7 @@ def segmentador(nome, x, y, w, h, ordem, tabela, col, cabecalho, alt):
             "objects": {
                 "data": [{"properties": {"mode": lit("Dropdown")}}],
                 "header": [{"properties": {"show": lit(True), "text": lit(cabecalho), "fontColor": cor(MUTED), "textSize": lit(9)}}],
-                "items": [{"properties": {"textSize": lit(10), "fontColor": cor(INK)}}],
+                "items": [{"properties": {"textSize": lit(10), "fontColor": cor(INK), "background": cor(SURFACE)}}],  # fundo da lista suspensa (sem ele abre branca)
                 "selection": [{"properties": {"selectAllCheckboxEnabled": lit(True), "singleSelect": lit(False)}}],
             },
             "visualContainerObjects": {**_container(alt, fundo=True),  # sem raio: 20 px cortam a lista suspensa
@@ -708,7 +708,7 @@ def seletor_ano(nome, x, y, w, h, ordem, padrao):
                         "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "c"}}, "Property": c}}],
                         "Values": [[{"Literal": {"Value": f"{padrao}L"}}]]}}}]}}}}],
                 "header": [{"properties": {"show": lit(True), "text": lit("Ano"), "fontColor": cor(MUTED), "textSize": lit(9)}}],
-                "items": [{"properties": {"textSize": lit(10), "fontColor": cor(INK)}}],
+                "items": [{"properties": {"textSize": lit(10), "fontColor": cor(INK), "background": cor(SURFACE)}}],  # fundo da lista suspensa (sem ele abre branca)
                 "selection": [{"properties": {"selectAllCheckboxEnabled": lit(False), "singleSelect": lit(True),
                                               "strictSingleSelect": lit(True)}}],
             },
@@ -828,7 +828,7 @@ def seletor_deputado(nome, x, y, w, h, ordem, padrao):
                         "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": c}}],
                         "Values": [[{"Literal": {"Value": "'" + padrao.replace("'", "''") + "'"}}]]}}}]}}}}],
                 "header": [{"properties": {"show": lit(True), "text": lit("Deputado"), "fontColor": cor(MUTED), "textSize": lit(9)}}],
-                "items": [{"properties": {"textSize": lit(10), "fontColor": cor(INK)}}],
+                "items": [{"properties": {"textSize": lit(10), "fontColor": cor(INK), "background": cor(SURFACE)}}],  # fundo da lista suspensa (sem ele abre branca)
                 "selection": [{"properties": {"selectAllCheckboxEnabled": lit(False), "singleSelect": lit(True),
                                               "strictSingleSelect": lit(True)}}],
             },
