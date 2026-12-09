@@ -10,8 +10,8 @@ de dev e dados de 02/12/2026.
   `app-calendario-divulgacao.png`, `app-confianca.png` e `app-dica.png`. O código está em
   `apps/app-gastos-parlamentares/src/`.
 
-Itens marcados **a confirmar** dependem de uso no navegador que ainda não foi feito. Saem daqui quando o
-engenheiro conferir.
+Os itens de uso (destaque cruzado e menus dos visuais) foram conferidos pelo engenheiro no navegador em
+2026-12-09.
 
 ## 2. Fidelidade visual
 
@@ -38,7 +38,7 @@ da marca. O relatório aproveita melhor a tela e tem a capa e as seções. Nenhu
 | Dicas | Nativas, com o formato das medidas e as dicas extras de variação ("vs ano anterior", "vs mesmo mês do ano anterior") | Dica da spec Vega com valor pago e variação já formatados (`app-dica.png`). No mapa de calor, `title` da célula com a variação | O visual do Fabric injetava uma dica em cruz que mostrava o início do segmento na pilha, sem formato. Corrigido em 2026-12-09 com `disableLineChartCrosshairTooltip`. **Relatório melhor**: no app, cada dica é código, e a do mapa de calor é a do navegador (aparece com atraso e sem estilo) |
 | Destaque cruzado | Ligado por padrão, mas sem efeito visível nestas páginas (conferido em 2026-12-09: clicar numa barra de Emendas não muda os cartões). As medidas dos cartões fixam ano, tipo e janela (`REMOVEFILTERS('Calendário')`, `'Tipo de emenda'[Grupo emenda] = "Individual"`), então o filtro do clique não as altera | Não há. As páginas não usam `InteractionManager`, e clicar numa barra não muda nada | **Empate nestas páginas.** Num visual cujas medidas respondam ao contexto, o relatório filtra sem código, e o app precisaria do `InteractionManager` |
 | Detalhamento (drill) | Não configurado nestas páginas, que não têm hierarquia nos eixos | Não há | Empate (não usado) |
-| Ver dados e exportar | O menu "…" do gráfico mostra só "Mostrar como tabela" (conferido em 2026-12-09). "Exportar dados" não aparece para o leitor: depende da configuração de exportação do relatório e do tenant, e o projeto não a ligou | Menu do contêiner com "Copiar visual" (padrão do `VisualContainer`) e "Ver como tabela" (**a confirmar**). Não exporta CSV/Excel | Empate se o app mostrar "Ver como tabela". O relatório pode ligar a exportação por configuração; o app, só com código |
+| Ver dados e exportar | O menu "…" do gráfico mostra só "Mostrar como tabela" (conferido em 2026-12-09). "Exportar dados" não aparece para o leitor: depende da configuração de exportação do relatório e do tenant, e o projeto não a ligou | Menu "…" do contêiner com "Copiar visual" e "Ver como tabela" (conferido em 2026-12-09), que o `VisualContainer` traz por padrão. Não exporta CSV/Excel | **Empate.** O relatório pode ligar a exportação por configuração; o app, só com código |
 | Exportar a página | PDF e PowerPoint pelo serviço; API ExportTo (usada nas evidências) | Só captura do navegador | **Relatório melhor** |
 | Assinaturas e alertas | Assinatura por e-mail e alertas do serviço | Não há | **Relatório melhor** |
 | Estados de carga e erro | Do próprio serviço | Cada visual tem estados próprios de carregando, erro e acesso negado (`EstadoDoVisual`), e uma consulta com falha não esconde as outras | App mais explícito, mas é código mantido pelo projeto |
@@ -50,7 +50,3 @@ do relatório é o que vem por configuração, sem código: dicas formatadas pel
 quando as medidas respondem ao contexto, exportação de dados se for ligada, exportação da página em PDF
 ou PowerPoint e assinaturas. O único defeito encontrado, a dica em cruz, veio de um padrão do próprio
 visual do Fabric e exigiu desligar uma capacidade.
-
-## A confirmar no navegador
-
-1. App: menu "…" do gráfico de Emendas, para ver se "Ver como tabela" aparece além de "Copiar visual".

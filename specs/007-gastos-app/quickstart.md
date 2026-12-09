@@ -236,5 +236,6 @@ visuais, leitura com o Narrador.
   `npx rayfin up`, e a URL estática voltou a ser `raven-heron-c150dd8978`. A nova `app-dica.png` mostra
   "2021 · Relator · R$ 6,4 Bi · ▼ 23%".
 - **Experiência (T030)**: rascunho em `evidencias/experiencia.md`. Fidelidade visual deu empate e
-  interatividade deu relatório melhor. Ainda faltam três itens a confirmar no navegador: o destaque
-  cruzado e a exportação de dados no relatório, e "Ver como tabela" no app.
+  interatividade deu relatório melhor, por margem pequena. Os três itens de uso foram conferidos no
+  navegador: o destaque cruzado não tem efeito visível nos cartões, o relatório mostra só "Mostrar como
+  tabela" (exportação de dados desligada) e o app mostra "Copiar visual" e "Ver como tabela". T030 fechada.
