@@ -261,3 +261,26 @@ visuais, leitura com o Narrador.
   estimá-las. O critério 5 ficou medido por linhas e arquivos e pelo que pesou em cada lado. No app, a
   página tem de 262 a 440 linhas, mais 885 compartilhadas. No relatório, de 31 a 34 arquivos PBIR
   gerados, mais o gerador de 1.185 linhas para as 8 páginas. Detalhe em `evidencias/esforco.md`.
+
+### 2026-12-09: comparação, ADR-007, README e verificações finais (T031–T035)
+
+- **Comparação (T031)**: `comparacao.md` com os 12 critérios, cada um com o que foi medido, evidência
+  dos dois lados, veredito e observação. Relatório melhor em 4 (3 interatividade, 6 CI/CD, 10
+  governança, 12 manutenção), app melhor em nenhum, 7 empates, e o critério 9 sem veredito porque o
+  Capacity Metrics não está instalado. O critério 5 ficou como empate: o tamanho escrito por página é da
+  mesma ordem, e o peso da manutenção conta só no 12. Recomendação: relatório como padrão; Fabric App
+  quando a experiência sai do que os visuais do Power BI fazem (a maquete da 008), e só em prd depois de
+  deploy por service principal, medição de capacidade e rótulos e auditoria confirmados.
+- **ADR-007 (T032)**: `docs/adr-007-fabric-app-x-relatorio.md`, com a exceção ao Princípio III restrita
+  ao ws-dev, o `AppBackend` no Git sem deploy e a recomendação da comparação.
+- **README (T033)**: seção "Consumo: relatório em prd, Fabric App em dev", links das specs 007 e 008 e as
+  pastas `apps/` e `tools/` na estrutura.
+- **Verificações (T035)**: `pytest tests/unit` com 211 testes passando; `validate_names.py workspace/`
+  com 27 itens e 0 violações; no app, `tsc -b` sem erro, `npm run build` em 8,5 s (bundle principal de
+  2,57 MB, 800 kB com gzip) e vitest com 229 testes passando e 1 ignorado. O `git status` não mostra
+  `.env`, `node_modules`, `dist` nem caches: `rayfin/.env*`, `rayfin/.deployments.json`, `node_modules` e
+  `dist` estão no `.gitignore` do app. O `rayfin/.lockfile.json` versionado tem só versões e hashes da CLI.
+- **Critérios de sucesso**: SC-001 (zero divergências), SC-002 (medianas de 1,1 a 1,6 s), SC-003 (11
+  critérios com veredito e recomendação) e SC-006 (capturas do app e PDFs do relatório em `evidencias/`)
+  atendidos. SC-005 tem a validação de segredos no PR. SC-004 depende do PR para `dev` até 2026-12-14
+  (T036).
