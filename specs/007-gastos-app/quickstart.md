@@ -195,3 +195,21 @@ visuais, leitura com o Narrador.
     consulta, o DAX, as colunas, as linhas e o tempo.
   - **Primeira execução (`comum`):** `dataDosDados` devolveu "Dados de 02/12/2026" em cerca de
     1,1 s (`evidencias/paridade-comum.json`).
+
+### 2026-12-08: paridade pelos dados, plataforma e capacidade (T015, T020 e T024 em parte; T026; T029)
+
+- **Paridade (§3), lado dos dados**: `conferir_paridade.ps1` nas três páginas, sem filtro e com Função
+  "Saúde", tipo "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR." e partido "PL", contra os PDFs do relatório
+  exportados no mesmo dia (dados de 02/12/2026). Zero divergências. No Calendário, os 95 valores do
+  mapa de calor foram comparados por script em cada recorte, e `[Fatos do calendário]` some com filtro
+  de tipo. O cartão de qualidade ("49 de 49") bate com a `ctl_quality_checks` da execução `70a2e34d…`:
+  62 `passed`, 49 sem as verificações informativas. A única diferença, o cartão "por R$ 1 de cota" com
+  filtro de Função, vem do `reportLevelFilters` da exportação. Detalhe em `evidencias/paridade.md`.
+  **Falta a conferência visual no app publicado**, feita pelo engenheiro no navegador, para fechar T015,
+  T020 e T024.
+- **Plataforma (T026)**: Learn relido. Desde 2026-12-02, o "Fabric app" (tipo `AppBackend`) e as User Data
+  Functions aparecem na integração Git e nos deployment pipelines; a CLI segue sem service principal.
+  Vereditos em `evidencias/plataforma.md`: relatório melhor em 6, 10 e 12; empate em 7 e 11.
+- **Capacidade (T029)**: Capacity Metrics não instalado no tenant; ausência registrada, com o que dá para
+  afirmar pela arquitetura, em `evidencias/capacidade.md`.
+- **AppBackend no Git**: entrou por `d033b1f` e foi mantido por decisão do engenheiro; revisão na R4.
