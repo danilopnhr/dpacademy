@@ -239,3 +239,8 @@ visuais, leitura com o Narrador.
   interatividade deu relatório melhor, por margem pequena. Os três itens de uso foram conferidos no
   navegador: o destaque cruzado não tem efeito visível nos cartões, o relatório mostra só "Mostrar como
   tabela" (exportação de dados desligada) e o app mostra "Copiar visual" e "Ver como tabela". T030 fechada.
+- **Acesso (§4, T016)**: o engenheiro abriu o app numa janela anônima, e ele pediu o login do Entra antes
+  de mostrar qualquer conteúdo (assets `protected`). O caso do usuário sem permissão no modelo não foi
+  testado no navegador, porque o tenant não tem usuário de teste. A detecção (HTTP 401/403, códigos
+  `Unauthorized`/`Forbidden` e dica de permissão do conector) e a mensagem de acesso negado sem números
+  estão cobertas por `src/consultas/cliente.spec.ts`. T016 fechada com essa ressalva.
