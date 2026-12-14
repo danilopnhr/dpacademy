@@ -21,6 +21,9 @@ RAIZ = Path(__file__).resolve().parents[2]
 if SAIDA.resolve().is_relative_to(RAIZ / "workspace"):
     sys.exit("a saída não pode ficar em workspace/: essa pasta só muda pelo commit da Git integration")
 TEMA = Path(__file__).with_name("tema-dpacademy.json")  # fonte do tema (DANPNHR Light Editorial)
+# Monograma DANPNHR (guia §3.2: monograma em cabeçalhos; .design system/logo.png recortado, 360 px de altura,
+# fundo transparente). Vai para StaticResources/RegisteredResources como Image.
+LOGO = Path(__file__).with_name("logo-danpnhr.png")
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report"
 # Identidade DANPNHR (.design system/DANPNHR_Design_System_Brand_Book.md), Dark Premium em todo o
 # relatório (§8, §12): página Obsidian, cartões Deep Graphite, texto Ice Silver, secundário em prata.
@@ -36,7 +39,7 @@ DESTAQUE = VERMELHO  # série ou barra prioritária (o resto em aço ou cinza m�
 SERIE = VERMELHO     # série única ou principal
 CINZA, CINZA_CLARO = ACO, MEDIO
 # Inter e Cinzel não são fontes do serviço do Power BI: quem não as tem instaladas vê Segoe UI e Georgia.
-# Títulos de página e manchetes em Inter SemiBold (H1 do guia, §5.2); Cinzel/Georgia só no wordmark e na capa.
+# Títulos de página e manchetes em Inter SemiBold (H1 do guia, §5.2); Georgia só no título da capa.
 DISPLAY = "Georgia"  # fonte do serviço: igual para todos (a Cinzel só aparecia para quem a tinha instalada)
 TEXTO = "'Inter', 'Segoe UI', helvetica, arial, sans-serif"
 FORTE = "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif"
@@ -1019,10 +1022,10 @@ def opcao_capa(prefixo, x, ordem, titulo, descricao, paginas, botao, destino):
 
 
 def pagina_capa():
-    """Capa Dark Premium (guia §8.4): wordmark, título com filete vermelho, subtítulo, data e as três visões.
+    """Capa Dark Premium (guia §8.4): monograma, título com filete vermelho, subtítulo, data e as três visões.
     O fundo Obsidian vem do page.json da capa (FUNDO_CAPA)."""
     return [
-        wordmark("capa_wordmark", 60, 50, 260, 44, 1, 20, PRATA),
+        logo("capa_logo", 60, 34, 84, 76, 1),  # só o monograma, sem o nome (decisão de 2026-12-14)
         cartao_data("capa_data", 1040, 58, 176, 32),
         forma("capa_filete", 52, 152, 2, 88, 2, VERMELHO, z=50),
         textbox("capa_secao", 64, 150, 900, 24, 2, [("RELATÓRIO", FORTE, 9, PRATA)]),
@@ -1054,16 +1057,26 @@ FUNDO_CAPA = {k: [{"properties": {"color": cor(OBSIDIAN), "transparency": lit(0)
 
 # --- páginas ---
 
-def wordmark(nome, x, y, w, h, ordem, tamanho, cor_texto, alinhamento=None):
-    """Wordmark DANPNHR em texto (guia §3.2: versão limpa para aplicações institucionais); sem imagem de logo."""
-    partes = [("DANPNHR", DISPLAY, tamanho, cor_texto)]
-    if alinhamento:
-        return textbox_alinhado(nome, x, y, w, h, ordem, partes, alinhamento=alinhamento, alt="DANPNHR")
-    return textbox(nome, x, y, w, h, ordem, partes, alt="DANPNHR")
+def logo(nome, x, y, w, h, ordem):
+    """Monograma DANPNHR (imagem registrada em RegisteredResources), ajustado à caixa sem distorcer."""
+    return {
+        "name": nome,
+        "position": _pos(x, y, w, h, ordem),
+        "visual": {
+            "visualType": "image",
+            "objects": {
+                "general": [{"properties": {"imageUrl": {"expr": {"ResourcePackageItem": {
+                    "PackageName": "RegisteredResources", "PackageType": 1, "ItemName": LOGO.name}}}}}],
+                "imageScaling": [{"properties": {"imageScalingType": lit("Fit")}}],
+            },
+            "visualContainerObjects": _container("Monograma DANPNHR"),
+            "drillFilterOtherVisuals": True,
+        },
+    }
 
 
 def faixa_e_rodape(prefixo, titulo_pagina, rodape, filtros=()):
-    """Cabeçalho em cartão grafite nas margens do conteúdo (wordmark, título da página, filtros, data) e rodapé técnico.
+    """Cabeçalho em cartão grafite nas margens do conteúdo (monograma, título da página, filtros, data) e rodapé técnico.
     filtros: (tabela, coluna, cabeçalho) de listas suspensas, alinhadas à direita antes da data."""
     largura = 180 if len(filtros) <= 2 else 132
     x0 = 980 - len(filtros) * largura - (len(filtros) - 1) * 8
@@ -1073,11 +1086,10 @@ def faixa_e_rodape(prefixo, titulo_pagina, rodape, filtros=()):
     _nav, _x_rodape = barra_navegacao(prefixo)
     return listas + [
         forma(f"{prefixo}_cabecalho", 32, 8, 1216, 64, 1, SURFACE, z=1),  # nas margens do conteúdo
-        # centrado no espaço entre a margem e o filete; a caixa de texto alinha no topo, então o y põe o
-        # centro do texto no centro do cartão (y 40)
-        wordmark(f"{prefixo}_wordmark", 32, 26, 164, 38, 1, 16, PRATA, alinhamento="center"),
-        forma(f"{prefixo}_filete", 196, 18, 2, 36, 2, VERMELHO, z=50),
-        textbox(f"{prefixo}_secao", 208, 11, 340 if filtros else 740, 50, 2,
+        # monograma centrado na altura do cartão (y 40), com o filete logo depois
+        logo(f"{prefixo}_logo", 52, 18, 48, 44, 1),
+        forma(f"{prefixo}_filete", 116, 18, 2, 36, 2, VERMELHO, z=50),
+        textbox(f"{prefixo}_secao", 128, 11, 420 if filtros else 820, 50, 2,
                 [("RELATÓRIO GASTOS PARLAMENTARES", FORTE, 8, ACCENT), (titulo_pagina, TITULO, 17, INK)]),
         botao_voltar(f"{prefixo}_voltar", 990, 20, 74, 32),
         cartao_data(f"{prefixo}_data", 1072, 20, 164, 32, fundo=OBSIDIAN),
@@ -1153,7 +1165,8 @@ def main() -> None:
             "reportVersionAtImport": {"visual": "2.4.0", "report": "3.0.0", "page": "2.3.0"},
             "type": "RegisteredResources"}},
         "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources",
-                              "items": [{"name": "tema-dpacademy.json", "path": "tema-dpacademy.json", "type": "CustomTheme"}]}],
+                              "items": [{"name": "tema-dpacademy.json", "path": "tema-dpacademy.json", "type": "CustomTheme"},
+                                        {"name": LOGO.name, "path": LOGO.name, "type": "Image"}]}],
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True,
                      "allowChangeFilterTypes": True, "useEnhancedTooltips": True,
                      # navegação nativa numa barra fina embaixo (só a capa é visível nela); o resto é pelos botões
@@ -1179,6 +1192,7 @@ def main() -> None:
     tema = raiz / "StaticResources" / "RegisteredResources" / "tema-dpacademy.json"
     tema.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(TEMA, tema)
+    shutil.copyfile(LOGO, tema.parent / LOGO.name)
     print(f"ok: {sum(1 for _ in raiz.rglob('*') if _.is_file())} arquivos em {raiz}")
 
 
