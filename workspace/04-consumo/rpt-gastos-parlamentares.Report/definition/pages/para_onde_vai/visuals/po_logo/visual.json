@@ -1,34 +1,42 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "capa_wordmark",
+  "name": "po_logo",
   "position": {
-    "x": 60,
-    "y": 50,
+    "x": 52,
+    "y": 18,
     "z": 100,
-    "width": 260,
+    "width": 48,
     "height": 44,
     "tabOrder": 100
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "image",
     "objects": {
       "general": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "DANPNHR",
-                    "textStyle": {
-                      "fontFamily": "Georgia",
-                      "fontSize": "20pt",
-                      "color": "#C5C9CE"
-                    }
-                  }
-                ]
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "logo-danpnhr.png"
+                }
               }
-            ]
+            }
+          }
+        }
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fit'"
+                }
+              }
+            }
           }
         }
       ]
@@ -40,7 +48,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'DANPNHR'"
+                  "Value": "'Monograma DANPNHR'"
                 }
               }
             }
