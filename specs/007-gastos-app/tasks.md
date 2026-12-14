@@ -124,7 +124,7 @@ e são ajustados à estrutura real do template `dataapp` registrada em T002 (con
 - [X] T033 [P] `README.md`: seção de consumo com o app em dev e o link para a comparação
 - [X] T034 Completar o Registro em `specs/007-gastos-app/quickstart.md` e o status da `specs/007-gastos-app/spec.md`
 - [X] T035 Rodar `.venv/Scripts/python -m pytest -q tests/unit`, `python ci/validate_names.py workspace/` e o build do app; conferir que `git status` não mostra `.env`, `node_modules` nem caches
-- [ ] T036 PR `007-gastos-app` → `dev` (sem atribuição a ferramentas no título, na descrição ou nos commits); release `dev` → `main` só com código e docs, sem publicar nada em prd; depois, sincronizar `main` → `dev` com `-s ours`
+- [X] T036 PR `007-gastos-app` → `dev` (sem atribuição a ferramentas no título, na descrição ou nos commits); release `dev` → `main` só com código e docs, sem publicar nada em prd; depois, sincronizar `main` → `dev` com `-s ours`
 
 ---
 

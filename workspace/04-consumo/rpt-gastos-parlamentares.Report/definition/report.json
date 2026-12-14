@@ -20,6 +20,11 @@
           "name": "tema-dpacademy.json",
           "path": "tema-dpacademy.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "logo-danpnhr.png",
+          "path": "logo-danpnhr.png",
+          "type": "Image"
         }
       ]
     }
