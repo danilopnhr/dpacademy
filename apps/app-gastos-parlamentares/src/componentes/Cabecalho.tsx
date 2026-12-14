@@ -1,5 +1,6 @@
 import type { ReactElement, Ref } from "react";
 
+import logoDanpnhr from "./logo-danpnhr.png";
 import { PilulaData } from "./PilulaData";
 
 interface CabecalhoProps {
@@ -11,7 +12,7 @@ interface CabecalhoProps {
 
 /**
  * Cabeçalho comum (contrato do relatório, "Comum a todas as páginas de conteúdo"): cartão grafite
- * com o wordmark DANPNHR em Cinzel prata, filete vermelho, "RELATÓRIO GASTOS PARLAMENTARES" e o nome da
+ * com o monograma DANPNHR (o mesmo PNG do relatório, tools/relatorio/logo-danpnhr.png), filete vermelho, "RELATÓRIO GASTOS PARLAMENTARES" e o nome da
  * página; à direita, os filtros da página e a pílula com a data dos dados. O app não tem capa,
  * então não há o botão "← Capa".
  */
@@ -19,7 +20,7 @@ export function Cabecalho({ pagina, areaDosFiltros }: CabecalhoProps): ReactElem
     return (
         <header className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-cartao border border-border bg-card px-5 py-3">
             <div className="flex items-center gap-4">
-                <p className="font-display text-500 font-semibold text-danpnhr-prata" translate="no">DANPNHR</p>
+                <img src={logoDanpnhr} alt="DANPNHR" className="h-10 w-auto" />
                 <span aria-hidden="true" className="h-9 w-[2px] bg-brand" />
                 <div className="leading-tight">
                     <p className="text-200 font-semibold tracking-wide text-muted-foreground">
