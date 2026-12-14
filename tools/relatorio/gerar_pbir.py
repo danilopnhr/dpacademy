@@ -39,7 +39,7 @@ DESTAQUE = VERMELHO  # série ou barra prioritária (o resto em aço ou cinza m�
 SERIE = VERMELHO     # série única ou principal
 CINZA, CINZA_CLARO = ACO, MEDIO
 # Inter e Cinzel não são fontes do serviço do Power BI: quem não as tem instaladas vê Segoe UI e Georgia.
-# Títulos de página e manchetes em Inter SemiBold (H1 do guia, §5.2); Cinzel/Georgia só no wordmark e na capa.
+# Títulos de página e manchetes em Inter SemiBold (H1 do guia, §5.2); Georgia só no título da capa.
 DISPLAY = "Georgia"  # fonte do serviço: igual para todos (a Cinzel só aparecia para quem a tinha instalada)
 TEXTO = "'Inter', 'Segoe UI', helvetica, arial, sans-serif"
 FORTE = "'Inter SemiBold', 'Segoe UI Semibold', helvetica, arial, sans-serif"
@@ -1022,13 +1022,10 @@ def opcao_capa(prefixo, x, ordem, titulo, descricao, paginas, botao, destino):
 
 
 def pagina_capa():
-    """Capa Dark Premium (guia §8.4): wordmark, título com filete vermelho, subtítulo, data e as três visões.
+    """Capa Dark Premium (guia §8.4): monograma, título com filete vermelho, subtítulo, data e as três visões.
     O fundo Obsidian vem do page.json da capa (FUNDO_CAPA)."""
     return [
-        # logo principal (guia §3.2): monograma e wordmark lado a lado
-        logo("capa_logo", 60, 36, 80, 72, 1),
-        forma("capa_logo_filete", 150, 50, 2, 44, 2, VERMELHO, z=50),
-        wordmark("capa_wordmark", 162, 52, 260, 44, 1, 20, PRATA),
+        logo("capa_logo", 60, 34, 84, 76, 1),  # só o monograma, sem o nome (decisão de 2026-12-14)
         cartao_data("capa_data", 1040, 58, 176, 32),
         forma("capa_filete", 52, 152, 2, 88, 2, VERMELHO, z=50),
         textbox("capa_secao", 64, 150, 900, 24, 2, [("RELATÓRIO", FORTE, 9, PRATA)]),
@@ -1059,14 +1056,6 @@ FUNDO_CAPA = {k: [{"properties": {"color": cor(OBSIDIAN), "transparency": lit(0)
 
 
 # --- páginas ---
-
-def wordmark(nome, x, y, w, h, ordem, tamanho, cor_texto, alinhamento=None):
-    """Wordmark DANPNHR em texto (guia §3.2), ao lado do monograma na capa."""
-    partes = [("DANPNHR", DISPLAY, tamanho, cor_texto)]
-    if alinhamento:
-        return textbox_alinhado(nome, x, y, w, h, ordem, partes, alinhamento=alinhamento, alt="DANPNHR")
-    return textbox(nome, x, y, w, h, ordem, partes, alt="DANPNHR")
-
 
 def logo(nome, x, y, w, h, ordem):
     """Monograma DANPNHR (imagem registrada em RegisteredResources), ajustado à caixa sem distorcer."""
