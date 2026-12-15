@@ -5,7 +5,9 @@ Comparação das três páginas equivalentes (Emendas, Calendário, Confiança n
 ws-dev (Direct Lake), com dados de 02/12/2026. Os critérios seguem
 [contracts/comparacao.md](./contracts/comparacao.md). As evidências estão em [evidencias/](./evidencias/).
 
-Fechada em 2026-12-09. O relatório é o da feature 006, já em prd. O app existe só no ws-dev (FR-007).
+Fechada em 2026-12-09 e revista em 2026-12-15: critério 9 medido no Capacity Metrics e critério 6 com o
+`fabric-cicd` 1.6.0. O relatório é o da feature 006, já em prd. O app existia só no ws-dev (FR-007); desde
+2026-12-15 também está em prd, publicado à mão ([ADR-008](../../docs/adr-008-fabric-app-em-prd.md)).
 
 ## Tabela-resumo
 
@@ -19,17 +21,18 @@ Fechada em 2026-12-09. O relatório é o da feature 006, já em prd. O app exist
 | 6 | Versionamento e CI/CD | Relatório melhor | [plataforma.md](./evidencias/plataforma.md) |
 | 7 | Publicação e compartilhamento | Empate, com ressalva | [plataforma.md](./evidencias/plataforma.md) |
 | 8 | Acessibilidade | Empate | [acessibilidade.md](./evidencias/acessibilidade.md) |
-| 9 | Consumo de capacidade | Sem veredito (não medido) | [capacidade.md](./evidencias/capacidade.md) |
+| 9 | Consumo de capacidade | Relatório melhor | [capacidade.md](./evidencias/capacidade.md) |
 | 10 | Governança e segurança | Relatório melhor | [plataforma.md](./evidencias/plataforma.md) |
 | 11 | Custo e licenciamento | Empate | [plataforma.md](./evidencias/plataforma.md) |
 | 12 | Manutenção | Relatório melhor | [plataforma.md](./evidencias/plataforma.md) |
 
-**Placar**: relatório melhor em 4 critérios, app melhor em nenhum, 7 empates e 1 sem veredito.
-Onze critérios têm evidência dos dois lados e veredito (SC-003).
+**Placar**: relatório melhor em 5 critérios, app melhor em nenhum e 7 empates. Em 2026-12-09 eram 4,
+nenhum, 7 e 1 sem veredito; o critério 9 ganhou veredito com a medição de 2026-12-15. Os doze critérios
+têm evidência dos dois lados e veredito (SC-003).
 
 O app não perde em nada que o leitor veja. Ele empata em números, aparência, velocidade e
 acessibilidade. O relatório ganha no que fica em volta da experiência: deploy automático, governança,
-manutenção e os recursos que vêm por configuração.
+manutenção, consumo de capacidade e os recursos que vêm por configuração.
 
 ## Critérios
 
@@ -106,11 +109,15 @@ manutenção e os recursos que vêm por configuração.
   lido em 2026-12-08.
 - **Relatório**: integração Git em `workspace/04-consumo/`, `deploy-prd` com `fabric-cicd` a cada merge em
   `main`, service principal no GitHub Actions, `test_relatorio_gastos.py` no PR.
-- **App**: o item entrou na integração Git (2026-12-08), mas guarda só o build (`static-app.zip`). O
-  `fabric-cicd` não publica o tipo `AppBackend`, e a CLI `rayfin` não aceita service principal. Testes de
-  contrato, tipos e build no PR.
+- **App**: o item entrou na integração Git (2026-12-08), mas guarda só o build (`static-app.zip`). A CLI
+  `rayfin` não aceita service principal. Testes de contrato, tipos e build no PR.
+- **Revisão de 2026-12-15**: o `fabric-cicd` 1.6.0 já publica `AppBackend` e `UserDataFunction`. Mesmo
+  assim, o zip do Git não serve para prd: o bundle traz gravados o endereço, os IDs e a chave publicável
+  do backend de dev, e o backend de prd só ganha ID e chave depois de criado. O app foi a prd por
+  `rayfin up` manual ([ADR-008](../../docs/adr-008-fabric-app-em-prd.md)).
 - **Veredito: relatório melhor.** Falta ao app o que o Princípio III exige: deploy reproduzível a partir de
-  `main` por uma identidade de automação. Por isso a feature abriu uma exceção restrita ao ws-dev.
+  `main` por uma identidade de automação. Por isso a feature abriu uma exceção restrita ao ws-dev, estendida
+  a prd pela ADR-008. O veredito não muda com o `fabric-cicd` 1.6.0.
 
 ### 7. Publicação e compartilhamento
 
@@ -137,13 +144,17 @@ manutenção e os recursos que vêm por configuração.
 
 ### 9. Consumo de capacidade
 
-- **Medido**: nada. O Capacity Metrics não está instalado no tenant (verificado em 2026-12-08).
-- **Relatório**: 9 a 11 visuais ligados ao modelo por página, com consultas agrupadas e em cache pelo
-  Power BI.
-- **App**: 3 a 6 consultas por página, mais a data dos dados. Consome também a UDF do conector e o
-  armazenamento dos estáticos (cerca de 1 MB).
-- **Sem veredito.** Pela arquitetura, a expectativa é de consumo parecido, com o custo da UDF a mais no
-  app. O roteiro para medir está em `capacidade.md`. A Trial termina por volta de 2026-12-28.
+- **Medido** (2026-12-15): CU(s) por sessão no Capacity Metrics, na Trial, abrindo as três páginas. Até
+  2026-12-09 nada foi medido, porque o Capacity Metrics não estava instalado.
+- **Relatório**: de 24 a 30 CU(s) por sessão (cinco sessões; média 24,3, ou 29,9 sem a primeira, que saiu
+  quase sem custo por cache), todas em consultas ao `sm-gastos`.
+- **App**: 72,5 CU(s) na única sessão com custo: 56,2 em consultas ao `sm-gastos` e 16,3 na UDF do
+  conector. As rodadas seguintes não fizeram consulta nova, porque o app guarda as respostas na sessão.
+- **Veredito: relatório melhor.** O app consumiu cerca de 2,5 a 3 vezes mais por sessão. Em dinheiro é
+  pouco (cerca de US$ 6 contra US$ 2 a cada mil sessões, pagamento por uso em Brazil South), mas numa F2
+  isso dá umas 8 sessões do app a cada 5 minutos, contra umas 20 do relatório.
+- **Observação**: o app teve uma sessão medida, e o relatório recarregou a página a cada rodada. A revisita
+  de páginas na mesma sessão não foi medida no relatório.
 
 ### 10. Governança e segurança
 
@@ -195,12 +206,12 @@ Neste projeto, ele continua sendo a camada de consumo em prd.
 - marca exigente, com fontes próprias e layout responsivo que o relatório não permite;
 - controle fino de quais consultas rodam e de como cada estado aparece.
 
-**Antes de levar um app a prd**, resolva o que hoje o prende ao ws-dev:
+**Antes de levar um app a prd**, confira o que ainda pesa contra ele:
 
-- deploy por identidade de automação, quando a CLI aceitar service principal ou quando o `fabric-cicd`
-  (ou os deployment pipelines do Fabric) publicarem o `AppBackend`;
-- medir o consumo no Capacity Metrics;
-- confirmar rótulos de sensibilidade e auditoria para o item.
+- deploy por identidade de automação: a CLI ainda não aceita service principal, e o build do frontend
+  fica preso ao backend do workspace onde foi publicado;
+- consumo: medido em 2026-12-15, cerca de 2,5 a 3 vezes o do relatório por sessão;
+- rótulos de sensibilidade e auditoria para o item, ainda não confirmados.
 
-Enquanto isso não muda, o app fica como experimento em dev, conforme a exceção ao Princípio III registrada
-na ADR-007.
+Este app foi a prd em 2026-12-15 mesmo assim, por decisão do engenheiro, com publicação manual e a exceção
+ao Princípio III estendida a prd ([ADR-008](../../docs/adr-008-fabric-app-em-prd.md)).

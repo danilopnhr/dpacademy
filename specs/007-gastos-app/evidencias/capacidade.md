@@ -1,8 +1,8 @@
 # Consumo de capacidade (T029, critério 9)
 
-**Medição: ausente.** O app Microsoft Fabric Capacity Metrics não está instalado no tenant. Em
-2026-12-08, a API do Power BI listou só os workspaces `ws-dev-dpacademy` e `ws-prd-dpacademy` e nenhum
-app instalado. Sem ele, não há CU por item nem por operação para comparar o app com o relatório.
+**Medição: feita em 2026-12-15** (seção [Medição](#medição-2026-12-15)). Em 2026-12-08 o app Microsoft
+Fabric Capacity Metrics ainda não estava instalado no tenant. As seções seguintes, até "Para medir
+depois", são a análise feita antes da medição.
 
 ## O que dá para afirmar sem a medição
 
@@ -30,5 +30,32 @@ página cinco vezes em cada lado, em janelas de horário separadas, e comparar, 
 tempo, o CU interativo do `sm-gastos` e o CU da UDF `app_gastos_parlamentares_connector`. A Trial
 termina por volta de 2026-12-28.
 
-**Veredito: sem veredito.** A medição não foi feita. Pela arquitetura, a expectativa é de consumo
-parecido, com o custo da UDF a mais no app.
+## Medição (2026-12-15)
+
+- **Ambiente**: Capacity Metrics instalado e conectado à capacidade Trial (FTL4). Os dois lados leram o
+  `sm-gastos` do ws-dev, com dados de 02/12/2026.
+- **Roteiro**: abrir Emendas, Calendário e Confiança no dado, cerca de 15 s cada. No relatório, cinco
+  rodadas, recarregando a página a cada uma (14:06–14:11 UTC). No app, login e cinco rodadas trocando de
+  aba (14:22–14:27 UTC).
+- **Leitura**: a API do modelo do Capacity Metrics devolve vazio nas tabelas de detalhe. As operações
+  foram exportadas da página de detalhe por ponto de tempo do relatório do Capacity Metrics e somadas por
+  janela de horário.
+
+| Lado | Sessões | CU(s) | Composição |
+|---|---|---|---|
+| Relatório | 5 | 1,76; 27,04; 36,78; 27,06; 28,80 (média 24,3; sem a primeira, 29,9) | consultas ao `sm-gastos` |
+| App | 1 | 72,52 | 56,24 em XMLA Read no `sm-gastos` + 16,28 na UDF `app_gastos_parlamentares_connector` |
+
+- A primeira rodada do relatório saiu quase sem custo, provavelmente por cache.
+- No app, as quatro rodadas depois da primeira não fizeram consulta nova. O app guarda as respostas na
+  sessão. Por isso só uma sessão do app tem custo, e o número dele é uma amostra só.
+- O `AppBackend` e o item do relatório não tiveram operação interativa própria na janela.
+- **Em dinheiro** (Brazil South, pagamento por uso, US$ 0,28 por CU-hora): cerca de US$ 5,6 a cada mil
+  sessões do app, contra cerca de US$ 2 a 2,3 do relatório.
+- **Em capacidade**: uma F2 tem 600 CU(s) por janela de 5 minutos. Sem contar as cargas de dados, isso dá
+  umas 8 sessões do app por janela, contra umas 20 do relatório.
+
+**Veredito: relatório melhor.** Por sessão, o app consumiu cerca de 2,5 a 3 vezes a capacidade do
+relatório: as consultas ao modelo custaram mais, e a UDF do conector se soma a elas. A vantagem do app é
+não repetir consultas dentro da sessão. A medição do relatório recarregou a página a cada rodada, então
+não mostra a revisita de páginas na mesma sessão.
