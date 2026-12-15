@@ -46,8 +46,8 @@ Gold, o seu modelo semântico e os seus relatórios. Especificações: ingestão
 
 O app existe para comparar as duas formas de consumo sobre o mesmo modelo. Nas três páginas
 equivalentes, ele empatou nos números (zero divergências), na aparência, no desempenho e na
-acessibilidade. O relatório ganhou em interatividade, CI/CD, governança e manutenção, e por isso
-continua sendo o consumo principal. O app fica para experiências que os visuais do Power BI não
+acessibilidade. O relatório ganhou em interatividade, CI/CD, consumo de capacidade, governança e
+manutenção, e por isso continua sendo o consumo principal. O app fica para experiências que os visuais do Power BI não
 fazem, como a maquete 3D. Desde 2026-12-15 ele também roda em prd, sobre o `sm-gastos` de prd, mas
 publicado à mão: o build do frontend fica preso ao backend do workspace onde foi publicado, e a CLI não
 aceita service principal. Por sessão, o app gastou cerca de três vezes a capacidade do relatório

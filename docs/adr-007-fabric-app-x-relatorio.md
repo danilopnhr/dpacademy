@@ -72,7 +72,9 @@ diz que ele "isn't currently supported". Sem identidade de automação, não há
 - Os commits pelo portal do ws-dev passam a incluir o `AppBackend`, que vai a `main` nos releases sem ser
   publicado em prd.
 - O consumo de capacidade ficou sem número: o Capacity Metrics não está instalado. A expectativa, pela
-  arquitetura, é de consumo parecido, com a User Data Function do conector a mais no app.
+  arquitetura, é de consumo parecido, com a User Data Function do conector a mais no app. (Medido em
+  2026-12-15: cerca de 2,5 a 3 vezes o do relatório por sessão; ver [ADR-008](adr-008-fabric-app-em-prd.md)
+  e o critério 9 da comparação.)
 
 ## Alternativas consideradas
 
