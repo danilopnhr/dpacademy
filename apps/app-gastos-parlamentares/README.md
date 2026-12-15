@@ -1,6 +1,6 @@
 # app-gastos-parlamentares
 
-Fabric App do case `gastos`, publicado só no ws-dev. Quatro páginas, todas lendo o modelo `sm-gastos`
+Fabric App do case `gastos`, publicado à mão no ws-dev e no ws-prd ([ADR-008](../../docs/adr-008-fabric-app-em-prd.md)). Quatro páginas, todas lendo o modelo `sm-gastos`
 (`src/paginas/paginas.ts`):
 
 | Página | Origem |
@@ -13,7 +13,24 @@ Fabric App do case `gastos`, publicado só no ws-dev. Quatro páginas, todas len
 - **Malha das UFs**: `src/paginas/maquete/malha-uf.json` vem da API de malhas v3 do IBGE, gerado por
   `python tools/app/baixar_malha_uf.py`, na raiz do repositório. O script recusa gravar sem as 27 siglas.
 - **Paridade**: `./tools/app/conferir_paridade.ps1 -Pagina <página>` grava os números do modelo para conferir o app.
-- **Publicar**: `npm run build` e `npx rayfin up --item-name app-gastos-parlamentares`.
+- **Publicar em dev**: `npm run build` e `npx rayfin up --item-name app-gastos-parlamentares`.
+
+### Publicar em prd
+
+O `rayfin/rayfin.yml` do repositório aponta para o ws-dev. A publicação em prd troca a configuração só
+durante o `rayfin up` e a desfaz em seguida. Faça depois de publicar e conferir em dev.
+
+1. `npx rayfin login` e `npx rayfin login status` (o login expira no mesmo dia).
+2. Copie para fora do repositório `rayfin/.env`, `.env.local` e `rayfin/.deployments.json`, e **mova**
+   `public/rayfin.config.json`. Se ele ficar, a CLI publica em prd o arquivo de dev.
+3. Em `rayfin/rayfin.yml`, no conector `smgastos`, troque `workspaceId` e `itemId` pelos do
+   `ws-prd-dpacademy` e do `sm-gastos` de prd. Em `allowedRedirectUris`, troque a URL de dev pela de prd
+   (`https://next-falls-01c21a7dc3-brazilsouth.webapp.fabricapps.net`).
+4. `npx rayfin up --workspace-id <ID do ws-prd> --item-name app-gastos-parlamentares -y`. A CLI
+   reaproveita o item de prd pelo nome.
+5. Restaure os arquivos do passo 2. Em `rayfin/.deployments.json`, volte `active` para
+   `ws-dev-dpacademy` e mantenha a entrada de prd. `git status` deve sair limpo.
+6. Abra a URL de prd e confira a data dos dados contra o relatório de prd.
 
 O restante deste arquivo é o README do template Fabric Apps - Analytics.
 
