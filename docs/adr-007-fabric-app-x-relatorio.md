@@ -1,6 +1,6 @@
 # ADR-007: Fabric App só no ws-dev, como comparação, e o relatório continua sendo o consumo em prd
 
-- **Status:** aceita
+- **Status:** aceita; decisão 1 revista pela [ADR-008](adr-008-fabric-app-em-prd.md) (app também em prd, publicado à mão)
 - **Data:** 2026-12-09
 - **Feature:** [007-gastos-app](../specs/007-gastos-app/spec.md) (research R1 a R8, [comparação](../specs/007-gastos-app/comparacao.md))
 
